@@ -1,0 +1,2927 @@
+{
+  "benchmark": "ESCAPE (NeurIPS 2025 Datasets & Benchmarks Track, Harvard Dataverse DOI: 10.7910/DVN/C69MCD, CC-BY-4.0 direct AMP pool)",
+  "zero_contact_verified": true,
+  "env_config": {
+    "python_version": "3.11.15",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch_version": "2.8.0+cu128",
+    "cuda_version": "12.8",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": false,
+    "cudnn_benchmark": false,
+    "float32_matmul_precision": "highest"
+  },
+  "n_dev_union_unique": 10588,
+  "n_escape_raw_ccby_amps": 3543,
+  "n_exact_dev_overlap_removed": 600,
+  "n_exact_dedup": 2943,
+  "n_le80_id": 2203,
+  "n_le60_id": 1491,
+  "n_official_testtab_exact_dedup": 581,
+  "gapped_nw_audit": {
+    "Low_Similarity_le80": {
+      "n_sampled": 200,
+      "median_gapped_nw_id": 0.4286,
+      "frac_exceeding_threshold": 0.0
+    },
+    "Low_Similarity_le60": {
+      "n_sampled": 200,
+      "median_gapped_nw_id": 0.3515,
+      "frac_exceeding_threshold": 0.035
+    }
+  },
+  "transimbamp_trained_on_escape": {
+    "Exact_Dedup_All": {
+      "n_samples": 2943,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6728,
+          "Macro4_PR_AUC": 0.4197,
+          "Macro3_ROC_AUC": 0.7371,
+          "Macro3_PR_AUC": 0.5569,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7681,
+              "PR_AUC": 0.9602,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5875,
+              "PR_AUC": 0.2839,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8556,
+              "PR_AUC": 0.4267,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4801,
+              "PR_AUC": 0.0078,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.7196,
+          "Macro4_PR_AUC": 0.4087,
+          "Macro3_ROC_AUC": 0.7248,
+          "Macro3_PR_AUC": 0.5404,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7346,
+              "PR_AUC": 0.9556,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5789,
+              "PR_AUC": 0.2659,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8608,
+              "PR_AUC": 0.3997,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.7039,
+              "PR_AUC": 0.0136,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6804,
+          "Macro4_PR_AUC": 0.3881,
+          "Macro3_ROC_AUC": 0.7237,
+          "Macro3_PR_AUC": 0.5146,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7335,
+              "PR_AUC": 0.9558,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5926,
+              "PR_AUC": 0.2813,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.845,
+              "PR_AUC": 0.3068,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5505,
+              "PR_AUC": 0.0084,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6849,
+          "Macro4_PR_AUC": 0.399,
+          "Macro3_ROC_AUC": 0.7323,
+          "Macro3_PR_AUC": 0.5292,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7736,
+              "PR_AUC": 0.9632,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5754,
+              "PR_AUC": 0.2702,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8479,
+              "PR_AUC": 0.3542,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5428,
+              "PR_AUC": 0.0085,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6305,
+          "Macro4_PR_AUC": 0.3877,
+          "Macro3_ROC_AUC": 0.7094,
+          "Macro3_PR_AUC": 0.5148,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7448,
+              "PR_AUC": 0.9581,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5538,
+              "PR_AUC": 0.2519,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8296,
+              "PR_AUC": 0.3344,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3937,
+              "PR_AUC": 0.0064,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.6139,
+          "Macro4_PR_AUC": 0.3943,
+          "Macro3_ROC_AUC": 0.7125,
+          "Macro3_PR_AUC": 0.5239,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7518,
+              "PR_AUC": 0.9619,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5505,
+              "PR_AUC": 0.2533,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8351,
+              "PR_AUC": 0.3565,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3179,
+              "PR_AUC": 0.0055,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.011,
+          "ci95_PR_AUC": [
+            -0.0011,
+            0.0219
+          ],
+          "p_boot_PR_AUC": 0.071,
+          "delta_ROC_AUC": -0.0467,
+          "ci95_ROC_AUC": [
+            -0.0703,
+            -0.0225
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.071,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0316,
+          "ci95_PR_AUC": [
+            0.0209,
+            0.0411
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": -0.0076,
+          "ci95_ROC_AUC": [
+            -0.0241,
+            0.0093
+          ],
+          "p_boot_ROC_AUC": 0.361,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.552
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0207,
+          "ci95_PR_AUC": [
+            0.0094,
+            0.0318
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": -0.0121,
+          "ci95_ROC_AUC": [
+            -0.0318,
+            0.0099
+          ],
+          "p_boot_ROC_AUC": 0.276,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.552
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0319,
+          "ci95_PR_AUC": [
+            0.018,
+            0.0462
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0423,
+          "ci95_ROC_AUC": [
+            0.0148,
+            0.0706
+          ],
+          "p_boot_ROC_AUC": 0.003,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.009
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0254,
+          "ci95_PR_AUC": [
+            0.0118,
+            0.0392
+          ],
+          "p_boot_PR_AUC": 0.001,
+          "delta_ROC_AUC": 0.059,
+          "ci95_ROC_AUC": [
+            0.0285,
+            0.0898
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.004
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0165,
+          "ci95_PR_AUC": [
+            0.0009,
+            0.0308
+          ],
+          "p_boot_PR_AUC": 0.042,
+          "delta_ROC_AUC": 0.0123,
+          "ci95_ROC_AUC": [
+            0.0031,
+            0.0217
+          ],
+          "p_boot_ROC_AUC": 0.01,
+          "p_boot_PR_AUC_holm": 0.042,
+          "p_boot_ROC_AUC_holm": 0.02
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0423,
+          "ci95_PR_AUC": [
+            0.028,
+            0.055
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0134,
+          "ci95_ROC_AUC": [
+            0.0048,
+            0.022
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.003
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0278,
+          "ci95_PR_AUC": [
+            0.0126,
+            0.0425
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0048,
+          "ci95_ROC_AUC": [
+            -0.0051,
+            0.0146
+          ],
+          "p_boot_ROC_AUC": 0.328,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.328
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0421,
+          "ci95_PR_AUC": [
+            0.0235,
+            0.0612
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0277,
+          "ci95_ROC_AUC": [
+            0.0157,
+            0.0396
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0331,
+          "ci95_PR_AUC": [
+            0.0148,
+            0.0513
+          ],
+          "p_boot_PR_AUC": 0.001,
+          "delta_ROC_AUC": 0.0246,
+          "ci95_ROC_AUC": [
+            0.0124,
+            0.0366
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      }
+    },
+    "Low_Similarity_le80": {
+      "n_samples": 2203,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6404,
+          "Macro4_PR_AUC": 0.3813,
+          "Macro3_ROC_AUC": 0.7098,
+          "Macro3_PR_AUC": 0.5059,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7419,
+              "PR_AUC": 0.9576,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5475,
+              "PR_AUC": 0.2442,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.84,
+              "PR_AUC": 0.3159,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.432,
+              "PR_AUC": 0.0074,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.7082,
+          "Macro4_PR_AUC": 0.3756,
+          "Macro3_ROC_AUC": 0.7,
+          "Macro3_PR_AUC": 0.4954,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7024,
+              "PR_AUC": 0.9514,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5416,
+              "PR_AUC": 0.2298,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.856,
+              "PR_AUC": 0.3049,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.7329,
+              "PR_AUC": 0.0164,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6579,
+          "Macro4_PR_AUC": 0.3612,
+          "Macro3_ROC_AUC": 0.6973,
+          "Macro3_PR_AUC": 0.4786,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.6984,
+              "PR_AUC": 0.9522,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5632,
+              "PR_AUC": 0.2489,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8304,
+              "PR_AUC": 0.2347,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5395,
+              "PR_AUC": 0.0088,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6667,
+          "Macro4_PR_AUC": 0.3735,
+          "Macro3_ROC_AUC": 0.7133,
+          "Macro3_PR_AUC": 0.4952,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7527,
+              "PR_AUC": 0.9598,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.551,
+              "PR_AUC": 0.2384,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8363,
+              "PR_AUC": 0.2872,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5268,
+              "PR_AUC": 0.0084,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6044,
+          "Macro4_PR_AUC": 0.3717,
+          "Macro3_ROC_AUC": 0.6945,
+          "Macro3_PR_AUC": 0.4935,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7162,
+              "PR_AUC": 0.9546,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5304,
+              "PR_AUC": 0.2287,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8368,
+              "PR_AUC": 0.2973,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.334,
+              "PR_AUC": 0.006,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.5851,
+          "Macro4_PR_AUC": 0.3744,
+          "Macro3_ROC_AUC": 0.6909,
+          "Macro3_PR_AUC": 0.4974,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7122,
+              "PR_AUC": 0.9574,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.533,
+              "PR_AUC": 0.2289,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8276,
+              "PR_AUC": 0.3058,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.2679,
+              "PR_AUC": 0.0055,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0057,
+          "ci95_PR_AUC": [
+            -0.0087,
+            0.0184
+          ],
+          "p_boot_PR_AUC": 0.47,
+          "delta_ROC_AUC": -0.0679,
+          "ci95_ROC_AUC": [
+            -0.0952,
+            -0.0423
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.662,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0201,
+          "ci95_PR_AUC": [
+            0.0083,
+            0.0323
+          ],
+          "p_boot_PR_AUC": 0.001,
+          "delta_ROC_AUC": -0.0175,
+          "ci95_ROC_AUC": [
+            -0.0359,
+            0.0012
+          ],
+          "p_boot_ROC_AUC": 0.067,
+          "p_boot_PR_AUC_holm": 0.005,
+          "p_boot_ROC_AUC_holm": 0.134
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0078,
+          "ci95_PR_AUC": [
+            -0.0047,
+            0.0195
+          ],
+          "p_boot_PR_AUC": 0.219,
+          "delta_ROC_AUC": -0.0263,
+          "ci95_ROC_AUC": [
+            -0.0546,
+            0.0021
+          ],
+          "p_boot_ROC_AUC": 0.069,
+          "p_boot_PR_AUC_holm": 0.657,
+          "p_boot_ROC_AUC_holm": 0.134
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0096,
+          "ci95_PR_AUC": [
+            -0.0041,
+            0.0232
+          ],
+          "p_boot_PR_AUC": 0.159,
+          "delta_ROC_AUC": 0.036,
+          "ci95_ROC_AUC": [
+            0.0013,
+            0.0694
+          ],
+          "p_boot_ROC_AUC": 0.043,
+          "p_boot_PR_AUC_holm": 0.636,
+          "p_boot_ROC_AUC_holm": 0.129
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0069,
+          "ci95_PR_AUC": [
+            -0.0065,
+            0.0226
+          ],
+          "p_boot_PR_AUC": 0.331,
+          "delta_ROC_AUC": 0.0552,
+          "ci95_ROC_AUC": [
+            0.0173,
+            0.0936
+          ],
+          "p_boot_ROC_AUC": 0.003,
+          "p_boot_PR_AUC_holm": 0.662,
+          "p_boot_ROC_AUC_holm": 0.012
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0106,
+          "ci95_PR_AUC": [
+            -0.0081,
+            0.0279
+          ],
+          "p_boot_PR_AUC": 0.29,
+          "delta_ROC_AUC": 0.0098,
+          "ci95_ROC_AUC": [
+            -0.0033,
+            0.023
+          ],
+          "p_boot_ROC_AUC": 0.136,
+          "p_boot_PR_AUC_holm": 0.764,
+          "p_boot_ROC_AUC_holm": 0.272
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0273,
+          "ci95_PR_AUC": [
+            0.0115,
+            0.0435
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0125,
+          "ci95_ROC_AUC": [
+            0.0008,
+            0.0238
+          ],
+          "p_boot_ROC_AUC": 0.038,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.152
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0107,
+          "ci95_PR_AUC": [
+            -0.006,
+            0.0264
+          ],
+          "p_boot_PR_AUC": 0.204,
+          "delta_ROC_AUC": -0.0035,
+          "ci95_ROC_AUC": [
+            -0.017,
+            0.0097
+          ],
+          "p_boot_ROC_AUC": 0.58,
+          "p_boot_PR_AUC_holm": 0.764,
+          "p_boot_ROC_AUC_holm": 0.58
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0124,
+          "ci95_PR_AUC": [
+            -0.006,
+            0.0302
+          ],
+          "p_boot_PR_AUC": 0.191,
+          "delta_ROC_AUC": 0.0153,
+          "ci95_ROC_AUC": [
+            0.0008,
+            0.0298
+          ],
+          "p_boot_ROC_AUC": 0.039,
+          "p_boot_PR_AUC_holm": 0.764,
+          "p_boot_ROC_AUC_holm": 0.152
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0085,
+          "ci95_PR_AUC": [
+            -0.0096,
+            0.0294
+          ],
+          "p_boot_PR_AUC": 0.375,
+          "delta_ROC_AUC": 0.0189,
+          "ci95_ROC_AUC": [
+            0.0029,
+            0.0349
+          ],
+          "p_boot_ROC_AUC": 0.015,
+          "p_boot_PR_AUC_holm": 0.764,
+          "p_boot_ROC_AUC_holm": 0.075
+        }
+      }
+    },
+    "Low_Similarity_le60": {
+      "n_samples": 1491,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6334,
+          "Macro4_PR_AUC": 0.3712,
+          "Macro3_ROC_AUC": 0.694,
+          "Macro3_PR_AUC": 0.4912,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.748,
+              "PR_AUC": 0.9491,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5253,
+              "PR_AUC": 0.2225,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8087,
+              "PR_AUC": 0.3019,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4517,
+              "PR_AUC": 0.0113,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.688,
+          "Macro4_PR_AUC": 0.3659,
+          "Macro3_ROC_AUC": 0.6754,
+          "Macro3_PR_AUC": 0.48,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.6972,
+              "PR_AUC": 0.9383,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.504,
+              "PR_AUC": 0.2043,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8251,
+              "PR_AUC": 0.2975,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.7258,
+              "PR_AUC": 0.0237,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6363,
+          "Macro4_PR_AUC": 0.352,
+          "Macro3_ROC_AUC": 0.6714,
+          "Macro3_PR_AUC": 0.4652,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.6873,
+              "PR_AUC": 0.942,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5382,
+              "PR_AUC": 0.2264,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.7887,
+              "PR_AUC": 0.227,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5311,
+              "PR_AUC": 0.0126,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6639,
+          "Macro4_PR_AUC": 0.3696,
+          "Macro3_ROC_AUC": 0.6952,
+          "Macro3_PR_AUC": 0.4882,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7493,
+              "PR_AUC": 0.9509,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5324,
+              "PR_AUC": 0.2245,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8038,
+              "PR_AUC": 0.2893,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5701,
+              "PR_AUC": 0.0137,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6107,
+          "Macro4_PR_AUC": 0.3655,
+          "Macro3_ROC_AUC": 0.673,
+          "Macro3_PR_AUC": 0.484,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7127,
+              "PR_AUC": 0.9451,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5001,
+              "PR_AUC": 0.2139,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8062,
+              "PR_AUC": 0.293,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4237,
+              "PR_AUC": 0.0101,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.5886,
+          "Macro4_PR_AUC": 0.3689,
+          "Macro3_ROC_AUC": 0.6693,
+          "Macro3_PR_AUC": 0.4888,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.701,
+              "PR_AUC": 0.9455,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5129,
+              "PR_AUC": 0.218,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.7939,
+              "PR_AUC": 0.303,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3465,
+              "PR_AUC": 0.009,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0053,
+          "ci95_PR_AUC": [
+            -0.0086,
+            0.019
+          ],
+          "p_boot_PR_AUC": 0.499,
+          "delta_ROC_AUC": -0.0546,
+          "ci95_ROC_AUC": [
+            -0.0802,
+            -0.0314
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0192,
+          "ci95_PR_AUC": [
+            0.0076,
+            0.0308
+          ],
+          "p_boot_PR_AUC": 0.002,
+          "delta_ROC_AUC": -0.0029,
+          "ci95_ROC_AUC": [
+            -0.022,
+            0.0169
+          ],
+          "p_boot_ROC_AUC": 0.799,
+          "p_boot_PR_AUC_holm": 0.01,
+          "p_boot_ROC_AUC_holm": 0.799
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0016,
+          "ci95_PR_AUC": [
+            -0.0106,
+            0.0143
+          ],
+          "p_boot_PR_AUC": 0.815,
+          "delta_ROC_AUC": -0.0305,
+          "ci95_ROC_AUC": [
+            -0.0584,
+            -0.0008
+          ],
+          "p_boot_ROC_AUC": 0.045,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.135
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0057,
+          "ci95_PR_AUC": [
+            -0.0084,
+            0.0205
+          ],
+          "p_boot_PR_AUC": 0.419,
+          "delta_ROC_AUC": 0.0227,
+          "ci95_ROC_AUC": [
+            -0.009,
+            0.0562
+          ],
+          "p_boot_ROC_AUC": 0.183,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.366
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0023,
+          "ci95_PR_AUC": [
+            -0.0127,
+            0.0182
+          ],
+          "p_boot_PR_AUC": 0.735,
+          "delta_ROC_AUC": 0.0448,
+          "ci95_ROC_AUC": [
+            0.0051,
+            0.0834
+          ],
+          "p_boot_ROC_AUC": 0.031,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.124
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0111,
+          "ci95_PR_AUC": [
+            -0.007,
+            0.0295
+          ],
+          "p_boot_PR_AUC": 0.248,
+          "delta_ROC_AUC": 0.0186,
+          "ci95_ROC_AUC": [
+            0.0023,
+            0.0349
+          ],
+          "p_boot_ROC_AUC": 0.027,
+          "p_boot_PR_AUC_holm": 0.992,
+          "p_boot_ROC_AUC_holm": 0.054
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.026,
+          "ci95_PR_AUC": [
+            0.0106,
+            0.0414
+          ],
+          "p_boot_PR_AUC": 0.002,
+          "delta_ROC_AUC": 0.0226,
+          "ci95_ROC_AUC": [
+            0.0074,
+            0.0375
+          ],
+          "p_boot_ROC_AUC": 0.007,
+          "p_boot_PR_AUC_holm": 0.01,
+          "p_boot_ROC_AUC_holm": 0.035
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0029,
+          "ci95_PR_AUC": [
+            -0.0133,
+            0.0192
+          ],
+          "p_boot_PR_AUC": 0.754,
+          "delta_ROC_AUC": -0.0012,
+          "ci95_ROC_AUC": [
+            -0.0167,
+            0.0139
+          ],
+          "p_boot_ROC_AUC": 0.866,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.866
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0072,
+          "ci95_PR_AUC": [
+            -0.0116,
+            0.0262
+          ],
+          "p_boot_PR_AUC": 0.467,
+          "delta_ROC_AUC": 0.021,
+          "ci95_ROC_AUC": [
+            0.0037,
+            0.0396
+          ],
+          "p_boot_ROC_AUC": 0.014,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.042
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0023,
+          "ci95_PR_AUC": [
+            -0.0176,
+            0.0231
+          ],
+          "p_boot_PR_AUC": 0.812,
+          "delta_ROC_AUC": 0.0247,
+          "ci95_ROC_AUC": [
+            0.0054,
+            0.0432
+          ],
+          "p_boot_ROC_AUC": 0.009,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.036
+        }
+      }
+    },
+    "Official_TestTab_Exact_Dedup": {
+      "n_samples": 581,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.5361,
+          "Macro4_PR_AUC": 0.4043,
+          "Macro3_ROC_AUC": 0.7074,
+          "Macro3_PR_AUC": 0.5382,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7111,
+              "PR_AUC": 0.935,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5632,
+              "PR_AUC": 0.2705,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8478,
+              "PR_AUC": 0.4091,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.0225,
+              "PR_AUC": 0.0026,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.6585,
+          "Macro4_PR_AUC": 0.3929,
+          "Macro3_ROC_AUC": 0.6967,
+          "Macro3_PR_AUC": 0.5219,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.6713,
+              "PR_AUC": 0.9292,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5632,
+              "PR_AUC": 0.2548,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8554,
+              "PR_AUC": 0.3815,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.544,
+              "PR_AUC": 0.006,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.5848,
+          "Macro4_PR_AUC": 0.3823,
+          "Macro3_ROC_AUC": 0.6942,
+          "Macro3_PR_AUC": 0.5085,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.6659,
+              "PR_AUC": 0.9284,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5747,
+              "PR_AUC": 0.2827,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.842,
+              "PR_AUC": 0.3146,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.2565,
+              "PR_AUC": 0.0034,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6443,
+          "Macro4_PR_AUC": 0.3986,
+          "Macro3_ROC_AUC": 0.7169,
+          "Macro3_PR_AUC": 0.53,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7273,
+              "PR_AUC": 0.941,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5651,
+              "PR_AUC": 0.2768,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8582,
+              "PR_AUC": 0.3722,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4266,
+              "PR_AUC": 0.0044,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.5556,
+          "Macro4_PR_AUC": 0.3791,
+          "Macro3_ROC_AUC": 0.6895,
+          "Macro3_PR_AUC": 0.5044,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7087,
+              "PR_AUC": 0.9398,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5333,
+              "PR_AUC": 0.2456,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8266,
+              "PR_AUC": 0.3278,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.1537,
+              "PR_AUC": 0.003,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.5724,
+          "Macro4_PR_AUC": 0.3912,
+          "Macro3_ROC_AUC": 0.6936,
+          "Macro3_PR_AUC": 0.5205,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7165,
+              "PR_AUC": 0.9421,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5275,
+              "PR_AUC": 0.2519,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8367,
+              "PR_AUC": 0.3675,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.209,
+              "PR_AUC": 0.0032,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0114,
+          "ci95_PR_AUC": [
+            -0.0139,
+            0.0352
+          ],
+          "p_boot_PR_AUC": 0.39,
+          "delta_ROC_AUC": -0.1224,
+          "ci95_ROC_AUC": [
+            -0.1884,
+            0.0165
+          ],
+          "p_boot_ROC_AUC": 0.196,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.784
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.022,
+          "ci95_PR_AUC": [
+            -0.0021,
+            0.0477
+          ],
+          "p_boot_PR_AUC": 0.073,
+          "delta_ROC_AUC": -0.0486,
+          "ci95_ROC_AUC": [
+            -0.063,
+            0.0202
+          ],
+          "p_boot_ROC_AUC": 0.219,
+          "p_boot_PR_AUC_holm": 0.365,
+          "p_boot_ROC_AUC_holm": 0.784
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0057,
+          "ci95_PR_AUC": [
+            -0.0214,
+            0.0319
+          ],
+          "p_boot_PR_AUC": 0.687,
+          "delta_ROC_AUC": -0.1082,
+          "ci95_ROC_AUC": [
+            -0.1301,
+            -0.0026
+          ],
+          "p_boot_ROC_AUC": 0.041,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.205
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0252,
+          "ci95_PR_AUC": [
+            -0.0064,
+            0.0608
+          ],
+          "p_boot_PR_AUC": 0.123,
+          "delta_ROC_AUC": -0.0194,
+          "ci95_ROC_AUC": [
+            -0.0408,
+            0.0281
+          ],
+          "p_boot_ROC_AUC": 0.302,
+          "p_boot_PR_AUC_holm": 0.492,
+          "p_boot_ROC_AUC_holm": 0.784
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0131,
+          "ci95_PR_AUC": [
+            -0.0182,
+            0.0504
+          ],
+          "p_boot_PR_AUC": 0.422,
+          "delta_ROC_AUC": -0.0363,
+          "ci95_ROC_AUC": [
+            -0.0699,
+            0.0241
+          ],
+          "p_boot_ROC_AUC": 0.235,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.784
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0163,
+          "ci95_PR_AUC": [
+            -0.0158,
+            0.0456
+          ],
+          "p_boot_PR_AUC": 0.34,
+          "delta_ROC_AUC": 0.0107,
+          "ci95_ROC_AUC": [
+            -0.0104,
+            0.0308
+          ],
+          "p_boot_ROC_AUC": 0.343,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.945
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0297,
+          "ci95_PR_AUC": [
+            -0.0027,
+            0.0592
+          ],
+          "p_boot_PR_AUC": 0.071,
+          "delta_ROC_AUC": 0.0132,
+          "ci95_ROC_AUC": [
+            -0.0049,
+            0.031
+          ],
+          "p_boot_ROC_AUC": 0.14,
+          "p_boot_PR_AUC_holm": 0.355,
+          "p_boot_ROC_AUC_holm": 0.7
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0082,
+          "ci95_PR_AUC": [
+            -0.0268,
+            0.041
+          ],
+          "p_boot_PR_AUC": 0.656,
+          "delta_ROC_AUC": -0.0095,
+          "ci95_ROC_AUC": [
+            -0.0314,
+            0.0111
+          ],
+          "p_boot_ROC_AUC": 0.36,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.945
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0338,
+          "ci95_PR_AUC": [
+            -0.0082,
+            0.078
+          ],
+          "p_boot_PR_AUC": 0.122,
+          "delta_ROC_AUC": 0.0178,
+          "ci95_ROC_AUC": [
+            -0.0097,
+            0.0462
+          ],
+          "p_boot_ROC_AUC": 0.202,
+          "p_boot_PR_AUC_holm": 0.488,
+          "p_boot_ROC_AUC_holm": 0.808
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0177,
+          "ci95_PR_AUC": [
+            -0.0238,
+            0.0627
+          ],
+          "p_boot_PR_AUC": 0.418,
+          "delta_ROC_AUC": 0.0138,
+          "ci95_ROC_AUC": [
+            -0.013,
+            0.0424
+          ],
+          "p_boot_ROC_AUC": 0.315,
+          "p_boot_PR_AUC_holm": 1.0,
+          "p_boot_ROC_AUC_holm": 0.945
+        }
+      }
+    }
+  },
+  "multiamp_trained_on_escape": {
+    "Exact_Dedup_All": {
+      "n_samples": 2943,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.7058,
+          "Macro4_PR_AUC": 0.4512,
+          "Macro3_ROC_AUC": 0.7774,
+          "Macro3_PR_AUC": 0.5919,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.8206,
+              "PR_AUC": 0.9684,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6427,
+              "PR_AUC": 0.3426,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8689,
+              "PR_AUC": 0.4646,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4909,
+              "PR_AUC": 0.0292,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.7309,
+          "Macro4_PR_AUC": 0.4451,
+          "Macro3_ROC_AUC": 0.7665,
+          "Macro3_PR_AUC": 0.5754,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.82,
+              "PR_AUC": 0.9677,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6246,
+              "PR_AUC": 0.3178,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8549,
+              "PR_AUC": 0.4407,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.624,
+              "PR_AUC": 0.0542,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.7163,
+          "Macro4_PR_AUC": 0.4297,
+          "Macro3_ROC_AUC": 0.7634,
+          "Macro3_PR_AUC": 0.5556,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.8137,
+              "PR_AUC": 0.9683,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6301,
+              "PR_AUC": 0.3232,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8464,
+              "PR_AUC": 0.3753,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5748,
+              "PR_AUC": 0.0522,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.7307,
+          "Macro4_PR_AUC": 0.43,
+          "Macro3_ROC_AUC": 0.76,
+          "Macro3_PR_AUC": 0.5681,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7936,
+              "PR_AUC": 0.9637,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6367,
+              "PR_AUC": 0.3278,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8496,
+              "PR_AUC": 0.4128,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.6429,
+              "PR_AUC": 0.0155,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6863,
+          "Macro4_PR_AUC": 0.4045,
+          "Macro3_ROC_AUC": 0.7568,
+          "Macro3_PR_AUC": 0.5345,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.8143,
+              "PR_AUC": 0.9681,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5902,
+              "PR_AUC": 0.2818,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8658,
+              "PR_AUC": 0.3536,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4749,
+              "PR_AUC": 0.0144,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.6657,
+          "Macro4_PR_AUC": 0.4068,
+          "Macro3_ROC_AUC": 0.7394,
+          "Macro3_PR_AUC": 0.5397,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7729,
+              "PR_AUC": 0.9601,
+              "n_pos": 2646,
+              "pos_rate": 0.8991
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6116,
+              "PR_AUC": 0.3131,
+              "n_pos": 599,
+              "pos_rate": 0.2035
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8337,
+              "PR_AUC": 0.3459,
+              "n_pos": 205,
+              "pos_rate": 0.0697
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4447,
+              "PR_AUC": 0.008,
+              "n_pos": 23,
+              "pos_rate": 0.0078
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0061,
+          "ci95_PR_AUC": [
+            -0.006,
+            0.0223
+          ],
+          "p_boot_PR_AUC": 0.247,
+          "delta_ROC_AUC": -0.0251,
+          "ci95_ROC_AUC": [
+            -0.0391,
+            -0.011
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.247,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0215,
+          "ci95_PR_AUC": [
+            0.0077,
+            0.0385
+          ],
+          "p_boot_PR_AUC": 0.004,
+          "delta_ROC_AUC": -0.0105,
+          "ci95_ROC_AUC": [
+            -0.0274,
+            0.0082
+          ],
+          "p_boot_ROC_AUC": 0.273,
+          "p_boot_PR_AUC_holm": 0.009,
+          "p_boot_ROC_AUC_holm": 0.273
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0212,
+          "ci95_PR_AUC": [
+            0.0057,
+            0.0455
+          ],
+          "p_boot_PR_AUC": 0.003,
+          "delta_ROC_AUC": -0.0249,
+          "ci95_ROC_AUC": [
+            -0.044,
+            -0.005
+          ],
+          "p_boot_ROC_AUC": 0.014,
+          "p_boot_PR_AUC_holm": 0.009,
+          "p_boot_ROC_AUC_holm": 0.028
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0467,
+          "ci95_PR_AUC": [
+            0.0314,
+            0.0671
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0195,
+          "ci95_ROC_AUC": [
+            0.0049,
+            0.0346
+          ],
+          "p_boot_ROC_AUC": 0.008,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.024
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0445,
+          "ci95_PR_AUC": [
+            0.0272,
+            0.0736
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.04,
+          "ci95_ROC_AUC": [
+            0.0223,
+            0.0594
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0165,
+          "ci95_PR_AUC": [
+            0.0011,
+            0.0317
+          ],
+          "p_boot_PR_AUC": 0.033,
+          "delta_ROC_AUC": 0.0109,
+          "ci95_ROC_AUC": [
+            0.0021,
+            0.0195
+          ],
+          "p_boot_ROC_AUC": 0.012,
+          "p_boot_PR_AUC_holm": 0.033,
+          "p_boot_ROC_AUC_holm": 0.012
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0363,
+          "ci95_PR_AUC": [
+            0.0182,
+            0.0531
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.014,
+          "ci95_ROC_AUC": [
+            0.006,
+            0.0224
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.003
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0237,
+          "ci95_PR_AUC": [
+            0.0081,
+            0.0395
+          ],
+          "p_boot_PR_AUC": 0.003,
+          "delta_ROC_AUC": 0.0174,
+          "ci95_ROC_AUC": [
+            0.0059,
+            0.0294
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.006,
+          "p_boot_ROC_AUC_holm": 0.003
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0573,
+          "ci95_PR_AUC": [
+            0.0388,
+            0.0747
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0206,
+          "ci95_ROC_AUC": [
+            0.0113,
+            0.0303
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0522,
+          "ci95_PR_AUC": [
+            0.0337,
+            0.0707
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.038,
+          "ci95_ROC_AUC": [
+            0.026,
+            0.0504
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      }
+    },
+    "Low_Similarity_le80": {
+      "n_samples": 2203,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6644,
+          "Macro4_PR_AUC": 0.3854,
+          "Macro3_ROC_AUC": 0.7406,
+          "Macro3_PR_AUC": 0.5115,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.8004,
+              "PR_AUC": 0.9654,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5768,
+              "PR_AUC": 0.253,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8448,
+              "PR_AUC": 0.316,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4357,
+              "PR_AUC": 0.0072,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.7053,
+          "Macro4_PR_AUC": 0.3771,
+          "Macro3_ROC_AUC": 0.7386,
+          "Macro3_PR_AUC": 0.4994,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.8064,
+              "PR_AUC": 0.9679,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5717,
+              "PR_AUC": 0.2381,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8376,
+              "PR_AUC": 0.292,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.6053,
+              "PR_AUC": 0.0105,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6854,
+          "Macro4_PR_AUC": 0.3651,
+          "Macro3_ROC_AUC": 0.7317,
+          "Macro3_PR_AUC": 0.4838,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7918,
+              "PR_AUC": 0.9654,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.578,
+              "PR_AUC": 0.2429,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8252,
+              "PR_AUC": 0.243,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5467,
+              "PR_AUC": 0.0089,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.7017,
+          "Macro4_PR_AUC": 0.3863,
+          "Macro3_ROC_AUC": 0.728,
+          "Macro3_PR_AUC": 0.5113,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7684,
+              "PR_AUC": 0.9596,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5961,
+              "PR_AUC": 0.2636,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8194,
+              "PR_AUC": 0.3106,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.623,
+              "PR_AUC": 0.0111,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6555,
+          "Macro4_PR_AUC": 0.3727,
+          "Macro3_ROC_AUC": 0.7237,
+          "Macro3_PR_AUC": 0.494,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7954,
+              "PR_AUC": 0.9645,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5314,
+              "PR_AUC": 0.2335,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8442,
+              "PR_AUC": 0.2839,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4509,
+              "PR_AUC": 0.0089,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.6249,
+          "Macro4_PR_AUC": 0.373,
+          "Macro3_ROC_AUC": 0.7006,
+          "Macro3_PR_AUC": 0.4948,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7402,
+              "PR_AUC": 0.9555,
+              "n_pos": 1986,
+              "pos_rate": 0.9015
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5599,
+              "PR_AUC": 0.2691,
+              "n_pos": 451,
+              "pos_rate": 0.2047
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8018,
+              "PR_AUC": 0.2596,
+              "n_pos": 156,
+              "pos_rate": 0.0708
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3977,
+              "PR_AUC": 0.0078,
+              "n_pos": 18,
+              "pos_rate": 0.0082
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0083,
+          "ci95_PR_AUC": [
+            -0.0057,
+            0.0225
+          ],
+          "p_boot_PR_AUC": 0.272,
+          "delta_ROC_AUC": -0.0409,
+          "ci95_ROC_AUC": [
+            -0.057,
+            -0.0245
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.544,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0204,
+          "ci95_PR_AUC": [
+            0.0072,
+            0.0346
+          ],
+          "p_boot_PR_AUC": 0.005,
+          "delta_ROC_AUC": -0.021,
+          "ci95_ROC_AUC": [
+            -0.0404,
+            -0.0012
+          ],
+          "p_boot_ROC_AUC": 0.032,
+          "p_boot_PR_AUC_holm": 0.025,
+          "p_boot_ROC_AUC_holm": 0.064
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": -0.0008,
+          "ci95_PR_AUC": [
+            -0.0143,
+            0.0122
+          ],
+          "p_boot_PR_AUC": 0.896,
+          "delta_ROC_AUC": -0.0373,
+          "ci95_ROC_AUC": [
+            -0.0619,
+            -0.0121
+          ],
+          "p_boot_ROC_AUC": 0.005,
+          "p_boot_PR_AUC_holm": 0.896,
+          "p_boot_ROC_AUC_holm": 0.015
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0127,
+          "ci95_PR_AUC": [
+            -0.0003,
+            0.0255
+          ],
+          "p_boot_PR_AUC": 0.055,
+          "delta_ROC_AUC": 0.0089,
+          "ci95_ROC_AUC": [
+            -0.0097,
+            0.0281
+          ],
+          "p_boot_ROC_AUC": 0.359,
+          "p_boot_PR_AUC_holm": 0.22,
+          "p_boot_ROC_AUC_holm": 0.359
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0124,
+          "ci95_PR_AUC": [
+            -0.002,
+            0.0274
+          ],
+          "p_boot_PR_AUC": 0.083,
+          "delta_ROC_AUC": 0.0395,
+          "ci95_ROC_AUC": [
+            0.0164,
+            0.0627
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.249,
+          "p_boot_ROC_AUC_holm": 0.004
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0121,
+          "ci95_PR_AUC": [
+            -0.0063,
+            0.0313
+          ],
+          "p_boot_PR_AUC": 0.21,
+          "delta_ROC_AUC": 0.0021,
+          "ci95_ROC_AUC": [
+            -0.008,
+            0.0126
+          ],
+          "p_boot_ROC_AUC": 0.731,
+          "p_boot_PR_AUC_holm": 0.42,
+          "p_boot_ROC_AUC_holm": 0.731
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0277,
+          "ci95_PR_AUC": [
+            0.0103,
+            0.0466
+          ],
+          "p_boot_PR_AUC": 0.004,
+          "delta_ROC_AUC": 0.0089,
+          "ci95_ROC_AUC": [
+            -0.0017,
+            0.0192
+          ],
+          "p_boot_ROC_AUC": 0.098,
+          "p_boot_PR_AUC_holm": 0.02,
+          "p_boot_ROC_AUC_holm": 0.234
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0002,
+          "ci95_PR_AUC": [
+            -0.0174,
+            0.0179
+          ],
+          "p_boot_PR_AUC": 0.952,
+          "delta_ROC_AUC": 0.0126,
+          "ci95_ROC_AUC": [
+            -0.0019,
+            0.0277
+          ],
+          "p_boot_ROC_AUC": 0.078,
+          "p_boot_PR_AUC_holm": 0.952,
+          "p_boot_ROC_AUC_holm": 0.234
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0175,
+          "ci95_PR_AUC": [
+            0.0012,
+            0.0351
+          ],
+          "p_boot_PR_AUC": 0.038,
+          "delta_ROC_AUC": 0.017,
+          "ci95_ROC_AUC": [
+            0.0058,
+            0.0282
+          ],
+          "p_boot_ROC_AUC": 0.006,
+          "p_boot_PR_AUC_holm": 0.152,
+          "p_boot_ROC_AUC_holm": 0.024
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0167,
+          "ci95_PR_AUC": [
+            -0.0021,
+            0.0368
+          ],
+          "p_boot_PR_AUC": 0.071,
+          "delta_ROC_AUC": 0.04,
+          "ci95_ROC_AUC": [
+            0.0242,
+            0.0557
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.213,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      }
+    },
+    "Low_Similarity_le60": {
+      "n_samples": 1491,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6354,
+          "Macro4_PR_AUC": 0.3722,
+          "Macro3_ROC_AUC": 0.7138,
+          "Macro3_PR_AUC": 0.4928,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7833,
+              "PR_AUC": 0.9526,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5507,
+              "PR_AUC": 0.2316,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8074,
+              "PR_AUC": 0.2943,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4003,
+              "PR_AUC": 0.0103,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.6783,
+          "Macro4_PR_AUC": 0.3615,
+          "Macro3_ROC_AUC": 0.7108,
+          "Macro3_PR_AUC": 0.4771,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7809,
+              "PR_AUC": 0.9522,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5498,
+              "PR_AUC": 0.2157,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8015,
+              "PR_AUC": 0.2634,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5809,
+              "PR_AUC": 0.0149,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6614,
+          "Macro4_PR_AUC": 0.3528,
+          "Macro3_ROC_AUC": 0.6989,
+          "Macro3_PR_AUC": 0.466,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7616,
+              "PR_AUC": 0.9509,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5522,
+              "PR_AUC": 0.2219,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.7829,
+              "PR_AUC": 0.2252,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.549,
+              "PR_AUC": 0.0131,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6898,
+          "Macro4_PR_AUC": 0.3816,
+          "Macro3_ROC_AUC": 0.7064,
+          "Macro3_PR_AUC": 0.5029,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7578,
+              "PR_AUC": 0.9466,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5679,
+              "PR_AUC": 0.2434,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.7935,
+              "PR_AUC": 0.3186,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.6398,
+              "PR_AUC": 0.0176,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6338,
+          "Macro4_PR_AUC": 0.3676,
+          "Macro3_ROC_AUC": 0.6998,
+          "Macro3_PR_AUC": 0.4857,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7807,
+              "PR_AUC": 0.9524,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5078,
+              "PR_AUC": 0.2231,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8109,
+              "PR_AUC": 0.2815,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4359,
+              "PR_AUC": 0.0132,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.6101,
+          "Macro4_PR_AUC": 0.3661,
+          "Macro3_ROC_AUC": 0.6736,
+          "Macro3_PR_AUC": 0.4842,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7129,
+              "PR_AUC": 0.9378,
+              "n_pos": 1307,
+              "pos_rate": 0.8766
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5452,
+              "PR_AUC": 0.2503,
+              "n_pos": 303,
+              "pos_rate": 0.2032
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.7627,
+              "PR_AUC": 0.2644,
+              "n_pos": 141,
+              "pos_rate": 0.0946
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4197,
+              "PR_AUC": 0.0119,
+              "n_pos": 18,
+              "pos_rate": 0.0121
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0107,
+          "ci95_PR_AUC": [
+            -0.0031,
+            0.0244
+          ],
+          "p_boot_PR_AUC": 0.139,
+          "delta_ROC_AUC": -0.0429,
+          "ci95_ROC_AUC": [
+            -0.0617,
+            -0.0245
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.556,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0194,
+          "ci95_PR_AUC": [
+            0.007,
+            0.0342
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": -0.026,
+          "ci95_ROC_AUC": [
+            -0.0457,
+            -0.0064
+          ],
+          "p_boot_ROC_AUC": 0.016,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.048
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": -0.0094,
+          "ci95_PR_AUC": [
+            -0.022,
+            0.0033
+          ],
+          "p_boot_PR_AUC": 0.159,
+          "delta_ROC_AUC": -0.0543,
+          "ci95_ROC_AUC": [
+            -0.0823,
+            -0.0247
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.556,
+          "p_boot_ROC_AUC_holm": 0.0025
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0046,
+          "ci95_PR_AUC": [
+            -0.0096,
+            0.0172
+          ],
+          "p_boot_PR_AUC": 0.607,
+          "delta_ROC_AUC": 0.0016,
+          "ci95_ROC_AUC": [
+            -0.0194,
+            0.0233
+          ],
+          "p_boot_ROC_AUC": 0.88,
+          "p_boot_PR_AUC_holm": 0.816,
+          "p_boot_ROC_AUC_holm": 0.88
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0061,
+          "ci95_PR_AUC": [
+            -0.0082,
+            0.0197
+          ],
+          "p_boot_PR_AUC": 0.408,
+          "delta_ROC_AUC": 0.0253,
+          "ci95_ROC_AUC": [
+            0.0011,
+            0.0499
+          ],
+          "p_boot_ROC_AUC": 0.04,
+          "p_boot_PR_AUC_holm": 0.816,
+          "p_boot_ROC_AUC_holm": 0.08
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0158,
+          "ci95_PR_AUC": [
+            -0.0027,
+            0.0344
+          ],
+          "p_boot_PR_AUC": 0.097,
+          "delta_ROC_AUC": 0.003,
+          "ci95_ROC_AUC": [
+            -0.0104,
+            0.0162
+          ],
+          "p_boot_ROC_AUC": 0.676,
+          "p_boot_PR_AUC_holm": 0.388,
+          "p_boot_ROC_AUC_holm": 0.84
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0268,
+          "ci95_PR_AUC": [
+            0.0102,
+            0.0459
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0149,
+          "ci95_ROC_AUC": [
+            0.0013,
+            0.0288
+          ],
+          "p_boot_ROC_AUC": 0.029,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.116
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": -0.01,
+          "ci95_PR_AUC": [
+            -0.0258,
+            0.0066
+          ],
+          "p_boot_PR_AUC": 0.282,
+          "delta_ROC_AUC": 0.0074,
+          "ci95_ROC_AUC": [
+            -0.0097,
+            0.0237
+          ],
+          "p_boot_ROC_AUC": 0.42,
+          "p_boot_PR_AUC_holm": 0.846,
+          "p_boot_ROC_AUC_holm": 0.84
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0072,
+          "ci95_PR_AUC": [
+            -0.0101,
+            0.0247
+          ],
+          "p_boot_PR_AUC": 0.46,
+          "delta_ROC_AUC": 0.014,
+          "ci95_ROC_AUC": [
+            0.0011,
+            0.028
+          ],
+          "p_boot_ROC_AUC": 0.035,
+          "p_boot_PR_AUC_holm": 0.846,
+          "p_boot_ROC_AUC_holm": 0.116
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0087,
+          "ci95_PR_AUC": [
+            -0.0098,
+            0.0271
+          ],
+          "p_boot_PR_AUC": 0.35,
+          "delta_ROC_AUC": 0.0402,
+          "ci95_ROC_AUC": [
+            0.0222,
+            0.059
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.846,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      }
+    },
+    "Official_TestTab_Exact_Dedup": {
+      "n_samples": 581,
+      "models": {
+        "HADR-AMP (Locked Top-3)": {
+          "Macro4_ROC_AUC": 0.6492,
+          "Macro4_PR_AUC": 0.4448,
+          "Macro3_ROC_AUC": 0.7729,
+          "Macro3_PR_AUC": 0.592,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7717,
+              "PR_AUC": 0.9477,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6489,
+              "PR_AUC": 0.3349,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8979,
+              "PR_AUC": 0.4932,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.2781,
+              "PR_AUC": 0.0035,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "RF-STL + Phys-kNN": {
+          "Macro4_ROC_AUC": 0.6921,
+          "Macro4_PR_AUC": 0.4292,
+          "Macro3_ROC_AUC": 0.7607,
+          "Macro3_PR_AUC": 0.5706,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7722,
+              "PR_AUC": 0.9499,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6352,
+              "PR_AUC": 0.3053,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8747,
+              "PR_AUC": 0.4567,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.4862,
+              "PR_AUC": 0.0049,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Fused-ML-kNN": {
+          "Macro4_ROC_AUC": 0.6554,
+          "Macro4_PR_AUC": 0.4184,
+          "Macro3_ROC_AUC": 0.7587,
+          "Macro3_PR_AUC": 0.5568,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7746,
+              "PR_AUC": 0.952,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6452,
+              "PR_AUC": 0.3242,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8562,
+              "PR_AUC": 0.3941,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3454,
+              "PR_AUC": 0.0034,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Phys+ESM-MLP": {
+          "Macro4_ROC_AUC": 0.6834,
+          "Macro4_PR_AUC": 0.4196,
+          "Macro3_ROC_AUC": 0.7305,
+          "Macro3_PR_AUC": 0.5576,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7253,
+              "PR_AUC": 0.9344,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6314,
+              "PR_AUC": 0.338,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8347,
+              "PR_AUC": 0.4003,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.5423,
+              "PR_AUC": 0.0055,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "Phys+ESM-XGB": {
+          "Macro4_ROC_AUC": 0.6509,
+          "Macro4_PR_AUC": 0.3968,
+          "Macro3_ROC_AUC": 0.7427,
+          "Macro3_PR_AUC": 0.5277,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7762,
+              "PR_AUC": 0.956,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.5741,
+              "PR_AUC": 0.2668,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8779,
+              "PR_AUC": 0.3601,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.3756,
+              "PR_AUC": 0.0041,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        },
+        "ESM2-650M-MTL": {
+          "Macro4_ROC_AUC": 0.5931,
+          "Macro4_PR_AUC": 0.4116,
+          "Macro3_ROC_AUC": 0.7202,
+          "Macro3_PR_AUC": 0.5478,
+          "per_task": {
+            "Antibacterial": {
+              "ROC_AUC": 0.7071,
+              "PR_AUC": 0.9316,
+              "n_pos": 511,
+              "pos_rate": 0.8795
+            },
+            "Antifungal": {
+              "ROC_AUC": 0.6062,
+              "PR_AUC": 0.3162,
+              "n_pos": 125,
+              "pos_rate": 0.2151
+            },
+            "Antiviral": {
+              "ROC_AUC": 0.8474,
+              "PR_AUC": 0.3955,
+              "n_pos": 42,
+              "pos_rate": 0.0723
+            },
+            "Antiparasitic": {
+              "ROC_AUC": 0.2116,
+              "PR_AUC": 0.0032,
+              "n_pos": 2,
+              "pos_rate": 0.0034
+            }
+          }
+        }
+      },
+      "paired_bootstrap_4task_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0156,
+          "ci95_PR_AUC": [
+            -0.0103,
+            0.0464
+          ],
+          "p_boot_PR_AUC": 0.215,
+          "delta_ROC_AUC": -0.0429,
+          "ci95_ROC_AUC": [
+            -0.0887,
+            0.0222
+          ],
+          "p_boot_ROC_AUC": 0.292,
+          "p_boot_PR_AUC_holm": 0.252,
+          "p_boot_ROC_AUC_holm": 1.0
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0264,
+          "ci95_PR_AUC": [
+            -0.004,
+            0.0593
+          ],
+          "p_boot_PR_AUC": 0.091,
+          "delta_ROC_AUC": -0.0062,
+          "ci95_ROC_AUC": [
+            -0.0362,
+            0.027
+          ],
+          "p_boot_ROC_AUC": 0.883,
+          "p_boot_PR_AUC_holm": 0.252,
+          "p_boot_ROC_AUC_holm": 1.0
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0253,
+          "ci95_PR_AUC": [
+            -0.0027,
+            0.0546
+          ],
+          "p_boot_PR_AUC": 0.068,
+          "delta_ROC_AUC": -0.0343,
+          "ci95_ROC_AUC": [
+            -0.0605,
+            0.0543
+          ],
+          "p_boot_ROC_AUC": 0.257,
+          "p_boot_PR_AUC_holm": 0.252,
+          "p_boot_ROC_AUC_holm": 1.0
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0481,
+          "ci95_PR_AUC": [
+            0.0159,
+            0.0818
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": -0.0018,
+          "ci95_ROC_AUC": [
+            -0.041,
+            0.0432
+          ],
+          "p_boot_ROC_AUC": 0.959,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 1.0
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0332,
+          "ci95_PR_AUC": [
+            -0.0024,
+            0.0682
+          ],
+          "p_boot_PR_AUC": 0.063,
+          "delta_ROC_AUC": 0.0561,
+          "ci95_ROC_AUC": [
+            0.0302,
+            0.083
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.252,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      },
+      "paired_bootstrap_3major_vs_hadr": {
+        "RF-STL + Phys-kNN": {
+          "delta_PR_AUC": 0.0213,
+          "ci95_PR_AUC": [
+            -0.0127,
+            0.0562
+          ],
+          "p_boot_PR_AUC": 0.208,
+          "delta_ROC_AUC": 0.0122,
+          "ci95_ROC_AUC": [
+            -0.0086,
+            0.0327
+          ],
+          "p_boot_ROC_AUC": 0.256,
+          "p_boot_PR_AUC_holm": 0.256,
+          "p_boot_ROC_AUC_holm": 0.296
+        },
+        "Fused-ML-kNN": {
+          "delta_PR_AUC": 0.0352,
+          "ci95_PR_AUC": [
+            -0.0053,
+            0.0734
+          ],
+          "p_boot_PR_AUC": 0.094,
+          "delta_ROC_AUC": 0.0142,
+          "ci95_ROC_AUC": [
+            -0.0054,
+            0.0348
+          ],
+          "p_boot_ROC_AUC": 0.148,
+          "p_boot_PR_AUC_holm": 0.256,
+          "p_boot_ROC_AUC_holm": 0.296
+        },
+        "Phys+ESM-MLP": {
+          "delta_PR_AUC": 0.0344,
+          "ci95_PR_AUC": [
+            -0.0025,
+            0.0673
+          ],
+          "p_boot_PR_AUC": 0.064,
+          "delta_ROC_AUC": 0.0424,
+          "ci95_ROC_AUC": [
+            0.0168,
+            0.0713
+          ],
+          "p_boot_ROC_AUC": 0.002,
+          "p_boot_PR_AUC_holm": 0.256,
+          "p_boot_ROC_AUC_holm": 0.008
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0643,
+          "ci95_PR_AUC": [
+            0.0213,
+            0.1025
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0302,
+          "ci95_ROC_AUC": [
+            0.0091,
+            0.053
+          ],
+          "p_boot_ROC_AUC": 0.005,
+          "p_boot_PR_AUC_holm": 0.0025,
+          "p_boot_ROC_AUC_holm": 0.015
+        },
+        "ESM2-650M-MTL": {
+          "delta_PR_AUC": 0.0442,
+          "ci95_PR_AUC": [
+            -0.0032,
+            0.0853
+          ],
+          "p_boot_PR_AUC": 0.064,
+          "delta_ROC_AUC": 0.0526,
+          "ci95_ROC_AUC": [
+            0.0246,
+            0.0836
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.256,
+          "p_boot_ROC_AUC_holm": 0.0025
+        }
+      }
+    }
+  }
+}

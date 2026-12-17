@@ -1,0 +1,389 @@
+﻿GPU Device: NVIDIA GeForce RTX 5070 Laptop GPU | PyTorch: 2.8.0+cu128 | Seeds (5): [42, 1024, 2024, 2025, 2026]
+Homology & ESM-2 Metadata: {
+  "transimbamp": {
+    "esm2_test_latency_sec": 9.141,
+    "esm2_test_throughput_seq_per_sec": 210.4,
+    "orig_split_max_identity_cov80": {
+      "mean": 0.6838454008102417,
+      "std": 0.25354188680648804,
+      "median": 0.75,
+      "q25": 0.45773810148239136,
+      "q75": 0.9230769276618958,
+      "frac_gt_60": 0.6344253770150806,
+      "frac_gt_80": 0.44773790951638065,
+      "frac_gt_90": 0.313052522100884
+    },
+    "orig_split_max_identity_global": {
+      "mean": 0.6667841076850891,
+      "median": 0.7288135886192322,
+      "frac_gt_80": 0.4248569942797712
+    },
+    "homology_80_partition": {
+      "n_train": 4845,
+      "n_test": 1615,
+      "n_clusters": 3945,
+      "verified_max_cross_identity": 0.800000011920929
+    },
+    "homology_60_partition": {
+      "n_train": 4845,
+      "n_test": 1615,
+      "n_clusters": 2683,
+      "verified_max_cross_identity": 0.6000000238418579
+    }
+  },
+  "multiamp": {
+    "esm2_test_latency_sec": 2.808,
+    "esm2_test_throughput_seq_per_sec": 244.0,
+    "orig_split_max_identity_cov80": {
+      "mean": 0.6553634405136108,
+      "std": 0.21218276023864746,
+      "median": 0.7083333134651184,
+      "q25": 0.47999998927116394,
+      "q75": 0.8461538553237915,
+      "frac_gt_60": 0.6145985401459854,
+      "frac_gt_80": 0.3532846715328467,
+      "frac_gt_90": 0.06423357664233577
+    },
+    "orig_split_max_identity_global": {
+      "mean": 0.6324220299720764,
+      "median": 0.6857143044471741,
+      "frac_gt_80": 0.310948905109489
+    },
+    "homology_80_partition": {
+      "n_train": 5134,
+      "n_test": 1711,
+      "n_clusters": 4922,
+      "verified_max_cross_identity": 0.800000011920929
+    },
+    "homology_60_partition": {
+      "n_train": 5134,
+      "n_test": 1711,
+      "n_clusters": 3095,
+      "verified_max_cross_identity": 0.6000000238418579
+    }
+  }
+}
+
+==================== DATASET: TRANSIMBAMP ====================
+5-Fold CV OOF Overall (HADR-AMP): {'Macro_ROC_AUC': 0.9091, 'Macro_PR_AUC': 0.6979, 'Macro_F1': 0.6606, 'Macro_MCC': 0.5919, 'Micro_ROC_AUC': 0.9463, 'Micro_PR_AUC': 0.877, 'Hamming_Loss': 0.1083, 'LRAP': 0.9054}
+  Fold 1: AUC=0.9064, AUPRC=0.6921, F1=0.6575, MCC=0.6024, MicroAUC=0.9444, MicroAUPRC=0.8738, HLoss=0.1005, LRAP=0.8975
+  Fold 2: AUC=0.9077, AUPRC=0.7197, F1=0.6839, MCC=0.6191, MicroAUC=0.9435, MicroAUPRC=0.8659, HLoss=0.1001, LRAP=0.9043
+  Fold 3: AUC=0.9012, AUPRC=0.6849, F1=0.6575, MCC=0.5914, MicroAUC=0.9445, MicroAUPRC=0.8754, HLoss=0.1030, LRAP=0.8935
+  Fold 4: AUC=0.9092, AUPRC=0.6990, F1=0.6502, MCC=0.5902, MicroAUC=0.9449, MicroAUPRC=0.8775, HLoss=0.1011, LRAP=0.9063
+  Fold 5: AUC=0.9241, AUPRC=0.7309, F1=0.6969, MCC=0.6438, MicroAUC=0.9545, MicroAUPRC=0.8947, HLoss=0.0917, LRAP=0.9254
+
+--- Table 2 & 3: Global Metrics (Mean ± Std across 5 Independent Seeds) ---
+Phys-kNN                 | Macro-AUC=0.8714±0.0020 | Macro-AUPRC=0.6582±0.0026 | Macro-F1=0.6158±0.0085 | Macro-MCC=0.5320±0.0083 | Micro-AUPRC=0.8419±0.0013 | HLoss=0.1222±0.0018 | LRAP=0.8749±0.0010
+ESM2-kNN                 | Macro-AUC=0.8770±0.0030 | Macro-AUPRC=0.6530±0.0035 | Macro-F1=0.6043±0.0038 | Macro-MCC=0.5212±0.0049 | Micro-AUPRC=0.8426±0.0007 | HLoss=0.1289±0.0066 | LRAP=0.8837±0.0011
+RF-STL                   | Macro-AUC=0.8784±0.0025 | Macro-AUPRC=0.6507±0.0029 | Macro-F1=0.6050±0.0072 | Macro-MCC=0.5177±0.0080 | Micro-AUPRC=0.8277±0.0005 | HLoss=0.1295±0.0078 | LRAP=0.8756±0.0019
+RF-STL + Phys-kNN        | Macro-AUC=0.8847±0.0026 | Macro-AUPRC=0.6709±0.0036 | Macro-F1=0.6195±0.0059 | Macro-MCC=0.5383±0.0046 | Micro-AUPRC=0.8499±0.0015 | HLoss=0.1244±0.0077 | LRAP=0.8793±0.0012
+XGB-STL                  | Macro-AUC=0.8767±0.0020 | Macro-AUPRC=0.6514±0.0054 | Macro-F1=0.6009±0.0070 | Macro-MCC=0.5110±0.0072 | Micro-AUPRC=0.8295±0.0019 | HLoss=0.1375±0.0068 | LRAP=0.8746±0.0022
+LGBM-CC                  | Macro-AUC=0.8708±0.0025 | Macro-AUPRC=0.6470±0.0062 | Macro-F1=0.6109±0.0090 | Macro-MCC=0.5208±0.0075 | Micro-AUPRC=0.7740±0.0077 | HLoss=0.1278±0.0050 | LRAP=0.8603±0.0026
+MLP-Phys-MTL             | Macro-AUC=0.8691±0.0031 | Macro-AUPRC=0.6358±0.0040 | Macro-F1=0.5867±0.0026 | Macro-MCC=0.4981±0.0051 | Micro-AUPRC=0.8196±0.0028 | HLoss=0.1382±0.0025 | LRAP=0.8673±0.0027
+MultiAMP-CNN             | Macro-AUC=0.8682±0.0031 | Macro-AUPRC=0.6209±0.0047 | Macro-F1=0.5815±0.0085 | Macro-MCC=0.4944±0.0062 | Micro-AUPRC=0.8235±0.0025 | HLoss=0.1381±0.0071 | LRAP=0.8696±0.0026
+BiLSTM-Att-MTL           | Macro-AUC=0.8579±0.0030 | Macro-AUPRC=0.6077±0.0070 | Macro-F1=0.5690±0.0092 | Macro-MCC=0.4723±0.0103 | Micro-AUPRC=0.8089±0.0063 | HLoss=0.1437±0.0096 | LRAP=0.8598±0.0049
+TransImb-MTL             | Macro-AUC=0.8640±0.0039 | Macro-AUPRC=0.6117±0.0032 | Macro-F1=0.5703±0.0090 | Macro-MCC=0.4745±0.0111 | Micro-AUPRC=0.7981±0.0028 | HLoss=0.1485±0.0082 | LRAP=0.8608±0.0035
+ESM2-650M-MTL            | Macro-AUC=0.8933±0.0016 | Macro-AUPRC=0.6571±0.0020 | Macro-F1=0.6200±0.0040 | Macro-MCC=0.5383±0.0059 | Micro-AUPRC=0.8475±0.0018 | HLoss=0.1266±0.0034 | LRAP=0.8839±0.0018
+PLM-Phys-CrossAttn       | Macro-AUC=0.8903±0.0038 | Macro-AUPRC=0.6553±0.0070 | Macro-F1=0.6180±0.0062 | Macro-MCC=0.5392±0.0068 | Micro-AUPRC=0.8432±0.0041 | HLoss=0.1243±0.0046 | LRAP=0.8850±0.0019
+HADR-AMP (w/o ICR)       | Macro-AUC=0.8887±0.0060 | Macro-AUPRC=0.6560±0.0083 | Macro-F1=0.6234±0.0085 | Macro-MCC=0.5400±0.0103 | Micro-AUPRC=0.8401±0.0058 | HLoss=0.1248±0.0012 | LRAP=0.8829±0.0033
+HADR-AMP                 | Macro-AUC=0.9041±0.0061 | Macro-AUPRC=0.6842±0.0064 | Macro-F1=0.6368±0.0077 | Macro-MCC=0.5644±0.0121 | Micro-AUPRC=0.8712±0.0058 | HLoss=0.1118±0.0028 | LRAP=0.8963±0.0027
+
+--- Table 9a: Paired Peptide-Row Bootstrap (B=2,000) 95% CIs & Holm-Bonferroni p-values (vs HADR-AMP Full) ---
+  vs HADR-AMP (w/o ICR)    : dAUPRC=+0.0217 [0.0107, 0.0337] (p=0.0005, p_holm=0.0065) | dAUC=+0.0116 [0.0063, 0.0167] (p=0.0005, p_holm=0.0065)
+  vs PLM-Phys-CrossAttn    : dAUPRC=+0.0187 [0.0072, 0.0285] (p=0.0005, p_holm=0.0065) | dAUC=+0.0078 [0.0024, 0.0134] (p=0.0050, p_holm=0.0065)
+  vs ESM2-650M-MTL         : dAUPRC=+0.0334 [0.0149, 0.0499] (p=0.0005, p_holm=0.0065) | dAUC=+0.0123 [0.0052, 0.0191] (p=0.0005, p_holm=0.0065)
+  vs RF-STL + Phys-kNN     : dAUPRC=+0.0190 [0.0044, 0.0318] (p=0.0120, p_holm=0.0120) | dAUC=+0.0221 [0.0154, 0.0295] (p=0.0005, p_holm=0.0065)
+  vs RF-STL                : dAUPRC=+0.0403 [0.0228, 0.0569] (p=0.0005, p_holm=0.0065) | dAUC=+0.0266 [0.0192, 0.0338] (p=0.0005, p_holm=0.0065)
+  vs TransImb-MTL          : dAUPRC=+0.0692 [0.05, 0.0878] (p=0.0005, p_holm=0.0065) | dAUC=+0.0360 [0.0264, 0.0456] (p=0.0005, p_holm=0.0065)
+  vs MultiAMP-CNN          : dAUPRC=+0.0566 [0.0359, 0.0763] (p=0.0005, p_holm=0.0065) | dAUC=+0.0300 [0.0203, 0.0396] (p=0.0005, p_holm=0.0065)
+  vs Phys-kNN              : dAUPRC=+0.0281 [0.0169, 0.0378] (p=0.0005, p_holm=0.0065) | dAUC=+0.0335 [0.0254, 0.0421] (p=0.0005, p_holm=0.0065)
+  vs ESM2-kNN              : dAUPRC=+0.0389 [0.0216, 0.0552] (p=0.0005, p_holm=0.0065) | dAUC=+0.0278 [0.0202, 0.0361] (p=0.0005, p_holm=0.0065)
+  vs XGB-STL               : dAUPRC=+0.0351 [0.0196, 0.0506] (p=0.0005, p_holm=0.0065) | dAUC=+0.0280 [0.0204, 0.0354] (p=0.0005, p_holm=0.0065)
+  vs LGBM-CC               : dAUPRC=+0.0241 [0.0093, 0.0398] (p=0.0010, p_holm=0.0065) | dAUC=+0.0217 [0.0147, 0.0287] (p=0.0005, p_holm=0.0065)
+  vs MLP-Phys-MTL          : dAUPRC=+0.0396 [0.0233, 0.0571] (p=0.0005, p_holm=0.0065) | dAUC=+0.0275 [0.0196, 0.035] (p=0.0005, p_holm=0.0065)
+  vs BiLSTM-Att-MTL        : dAUPRC=+0.0666 [0.0457, 0.0862] (p=0.0005, p_holm=0.0065) | dAUC=+0.0391 [0.0298, 0.0491] (p=0.0005, p_holm=0.0065)
+
+--- Table 9b: Paired Peptide-Row Bootstrap (B=2,000) 95% CIs (vs HADR-AMP w/o ICR Parametric) ---
+  vs Phys-kNN              : dAUPRC=+0.0064 [-0.0104, 0.0208] (p=0.5000, p_holm=1.0000) | dAUC=+0.0218 [0.0106, 0.0339] (p=0.0005, p_holm=0.0060)
+  vs ESM2-kNN              : dAUPRC=+0.0172 [-0.0011, 0.0326] (p=0.0740, p_holm=0.5180) | dAUC=+0.0162 [0.0074, 0.0252] (p=0.0005, p_holm=0.0060)
+  vs RF-STL                : dAUPRC=+0.0186 [0.0014, 0.0329] (p=0.0320, p_holm=0.2560) | dAUC=+0.0150 [0.0056, 0.0245] (p=0.0005, p_holm=0.0060)
+  vs RF-STL + Phys-kNN     : dAUPRC=-0.0026 [-0.0193, 0.0107] (p=0.6310, p_holm=1.0000) | dAUC=+0.0105 [0.001, 0.0207] (p=0.0320, p_holm=0.0960)
+  vs XGB-STL               : dAUPRC=+0.0134 [-0.0028, 0.0264] (p=0.0980, p_holm=0.5880) | dAUC=+0.0164 [0.0084, 0.0245] (p=0.0005, p_holm=0.0060)
+  vs LGBM-CC               : dAUPRC=+0.0024 [-0.0134, 0.017] (p=0.7950, p_holm=1.0000) | dAUC=+0.0101 [0.0025, 0.0177] (p=0.0110, p_holm=0.0440)
+  vs MLP-Phys-MTL          : dAUPRC=+0.0187 [0.004, 0.0344] (p=0.0150, p_holm=0.1350) | dAUC=+0.0200 [0.0119, 0.0281] (p=0.0005, p_holm=0.0060)
+  vs MultiAMP-CNN          : dAUPRC=+0.0349 [0.0151, 0.0538] (p=0.0005, p_holm=0.0060) | dAUC=+0.0184 [0.0084, 0.0283] (p=0.0005, p_holm=0.0060)
+  vs BiLSTM-Att-MTL        : dAUPRC=+0.0494 [0.0286, 0.067] (p=0.0005, p_holm=0.0060) | dAUC=+0.0306 [0.0205, 0.0413] (p=0.0005, p_holm=0.0060)
+  vs TransImb-MTL          : dAUPRC=+0.0475 [0.0303, 0.0634] (p=0.0005, p_holm=0.0060) | dAUC=+0.0244 [0.0149, 0.0338] (p=0.0005, p_holm=0.0060)
+  vs ESM2-650M-MTL         : dAUPRC=+0.0118 [-0.0068, 0.0257] (p=0.2200, p_holm=1.0000) | dAUC=+0.0007 [-0.007, 0.0076] (p=0.8320, p_holm=0.8320)
+  vs PLM-Phys-CrossAttn    : dAUPRC=-0.0030 [-0.0159, 0.0072] (p=0.4750, p_holm=1.0000) | dAUC=-0.0039 [-0.0091, 0.0015] (p=0.1620, p_holm=0.3240)
+
+--- Per-Task ROC-AUC, PR-AUC & MCC (5-Seed Mean) ---
+  AntiGramp      : Phys-kNN=AUC:0.9154/AP:0.8783/MCC:0.6672 | ESM2-kNN=AUC:0.9230/AP:0.8831/MCC:0.6934 | RF-STL=AUC:0.9119/AP:0.8722/MCC:0.6558 | RF-STL + Phys-kNN=AUC:0.9210/AP:0.8856/MCC:0.6660 | XGB-STL=AUC:0.9096/AP:0.8729/MCC:0.6511 | LGBM-CC=AUC:0.8971/AP:0.8544/MCC:0.6729 | MLP-Phys-MTL=AUC:0.9072/AP:0.8681/MCC:0.6651 | MultiAMP-CNN=AUC:0.9093/AP:0.8574/MCC:0.6623 | BiLSTM-Att-MTL=AUC:0.9035/AP:0.8554/MCC:0.6510 | TransImb-MTL=AUC:0.9070/AP:0.8602/MCC:0.6561 | ESM2-650M-MTL=AUC:0.9286/AP:0.8892/MCC:0.7102 | PLM-Phys-CrossAttn=AUC:0.9264/AP:0.8827/MCC:0.7074 | HADR-AMP (w/o ICR)=AUC:0.9230/AP:0.8803/MCC:0.7215 | HADR-AMP=AUC:0.9407/AP:0.9075/MCC:0.7364 | 
+  AntiGramn      : Phys-kNN=AUC:0.9166/AP:0.8810/MCC:0.6717 | ESM2-kNN=AUC:0.9232/AP:0.8827/MCC:0.6869 | RF-STL=AUC:0.9130/AP:0.8722/MCC:0.6641 | RF-STL + Phys-kNN=AUC:0.9219/AP:0.8874/MCC:0.6757 | XGB-STL=AUC:0.9120/AP:0.8706/MCC:0.6702 | LGBM-CC=AUC:0.8916/AP:0.8468/MCC:0.6750 | MLP-Phys-MTL=AUC:0.9076/AP:0.8682/MCC:0.6666 | MultiAMP-CNN=AUC:0.9090/AP:0.8578/MCC:0.6641 | BiLSTM-Att-MTL=AUC:0.9024/AP:0.8539/MCC:0.6511 | TransImb-MTL=AUC:0.9076/AP:0.8607/MCC:0.6618 | ESM2-650M-MTL=AUC:0.9307/AP:0.8852/MCC:0.7219 | PLM-Phys-CrossAttn=AUC:0.9263/AP:0.8829/MCC:0.7190 | HADR-AMP (w/o ICR)=AUC:0.9247/AP:0.8845/MCC:0.7264 | HADR-AMP=AUC:0.9404/AP:0.9054/MCC:0.7354 | 
+  Antifungal     : Phys-kNN=AUC:0.8962/AP:0.8664/MCC:0.6138 | ESM2-kNN=AUC:0.8909/AP:0.8636/MCC:0.6021 | RF-STL=AUC:0.8844/AP:0.8492/MCC:0.5919 | RF-STL + Phys-kNN=AUC:0.8984/AP:0.8693/MCC:0.6165 | XGB-STL=AUC:0.8743/AP:0.8338/MCC:0.5624 | LGBM-CC=AUC:0.8721/AP:0.8337/MCC:0.5644 | MLP-Phys-MTL=AUC:0.8705/AP:0.8303/MCC:0.5411 | MultiAMP-CNN=AUC:0.8832/AP:0.8399/MCC:0.5796 | BiLSTM-Att-MTL=AUC:0.8650/AP:0.8155/MCC:0.5392 | TransImb-MTL=AUC:0.8612/AP:0.8116/MCC:0.5095 | ESM2-650M-MTL=AUC:0.8927/AP:0.8655/MCC:0.6040 | PLM-Phys-CrossAttn=AUC:0.8951/AP:0.8688/MCC:0.6129 | HADR-AMP (w/o ICR)=AUC:0.8934/AP:0.8668/MCC:0.5957 | HADR-AMP=AUC:0.9143/AP:0.8924/MCC:0.6480 | 
+  Antiviral      : Phys-kNN=AUC:0.9303/AP:0.8941/MCC:0.7176 | ESM2-kNN=AUC:0.9287/AP:0.8780/MCC:0.7021 | RF-STL=AUC:0.9256/AP:0.8866/MCC:0.7118 | RF-STL + Phys-kNN=AUC:0.9348/AP:0.9018/MCC:0.7350 | XGB-STL=AUC:0.9250/AP:0.8791/MCC:0.6992 | LGBM-CC=AUC:0.9134/AP:0.8616/MCC:0.6976 | MLP-Phys-MTL=AUC:0.9139/AP:0.8626/MCC:0.6801 | MultiAMP-CNN=AUC:0.9148/AP:0.8808/MCC:0.7147 | BiLSTM-Att-MTL=AUC:0.9102/AP:0.8586/MCC:0.6761 | TransImb-MTL=AUC:0.9127/AP:0.8534/MCC:0.6732 | ESM2-650M-MTL=AUC:0.9367/AP:0.8891/MCC:0.7164 | PLM-Phys-CrossAttn=AUC:0.9343/AP:0.8834/MCC:0.7236 | HADR-AMP (w/o ICR)=AUC:0.9309/AP:0.8735/MCC:0.7250 | HADR-AMP=AUC:0.9432/AP:0.9115/MCC:0.7482 | 
+  Anticancer     : Phys-kNN=AUC:0.8489/AP:0.6044/MCC:0.4751 | ESM2-kNN=AUC:0.8503/AP:0.5655/MCC:0.4438 | RF-STL=AUC:0.8709/AP:0.6018/MCC:0.4754 | RF-STL + Phys-kNN=AUC:0.8691/AP:0.6260/MCC:0.4945 | XGB-STL=AUC:0.8779/AP:0.6191/MCC:0.4656 | LGBM-CC=AUC:0.8795/AP:0.6280/MCC:0.4816 | MLP-Phys-MTL=AUC:0.8561/AP:0.5978/MCC:0.4693 | MultiAMP-CNN=AUC:0.8517/AP:0.5882/MCC:0.4497 | BiLSTM-Att-MTL=AUC:0.8326/AP:0.5318/MCC:0.4083 | TransImb-MTL=AUC:0.8346/AP:0.5402/MCC:0.4129 | ESM2-650M-MTL=AUC:0.8637/AP:0.5839/MCC:0.4559 | PLM-Phys-CrossAttn=AUC:0.8584/AP:0.6003/MCC:0.4628 | HADR-AMP (w/o ICR)=AUC:0.8625/AP:0.6024/MCC:0.4608 | HADR-AMP=AUC:0.8782/AP:0.6288/MCC:0.4896 | 
+  Antimammal     : Phys-kNN=AUC:0.8666/AP:0.3172/MCC:0.3669 | ESM2-kNN=AUC:0.8702/AP:0.3343/MCC:0.3461 | RF-STL=AUC:0.8732/AP:0.2869/MCC:0.3014 | RF-STL + Phys-kNN=AUC:0.8807/AP:0.3209/MCC:0.3432 | XGB-STL=AUC:0.8789/AP:0.3019/MCC:0.3277 | LGBM-CC=AUC:0.8795/AP:0.3234/MCC:0.3237 | MLP-Phys-MTL=AUC:0.8715/AP:0.2642/MCC:0.2766 | MultiAMP-CNN=AUC:0.8655/AP:0.2368/MCC:0.2862 | BiLSTM-Att-MTL=AUC:0.8723/AP:0.2449/MCC:0.2631 | TransImb-MTL=AUC:0.8750/AP:0.2327/MCC:0.3012 | ESM2-650M-MTL=AUC:0.9023/AP:0.3147/MCC:0.3509 | PLM-Phys-CrossAttn=AUC:0.8916/AP:0.2881/MCC:0.3350 | HADR-AMP (w/o ICR)=AUC:0.8858/AP:0.2858/MCC:0.3243 | HADR-AMP=AUC:0.8974/AP:0.3212/MCC:0.3490 | 
+  Antiparasite   : Phys-kNN=AUC:0.7256/AP:0.1660/MCC:0.2120 | ESM2-kNN=AUC:0.7525/AP:0.1637/MCC:0.1742 | RF-STL=AUC:0.7702/AP:0.1861/MCC:0.2234 | RF-STL + Phys-kNN=AUC:0.7671/AP:0.2050/MCC:0.2372 | XGB-STL=AUC:0.7591/AP:0.1823/MCC:0.2009 | LGBM-CC=AUC:0.7622/AP:0.1813/MCC:0.2303 | MLP-Phys-MTL=AUC:0.7569/AP:0.1592/MCC:0.1878 | MultiAMP-CNN=AUC:0.7439/AP:0.0852/MCC:0.1043 | BiLSTM-Att-MTL=AUC:0.7192/AP:0.0938/MCC:0.1175 | TransImb-MTL=AUC:0.7503/AP:0.1232/MCC:0.1070 | ESM2-650M-MTL=AUC:0.7988/AP:0.1720/MCC:0.2087 | PLM-Phys-CrossAttn=AUC:0.8002/AP:0.1807/MCC:0.2137 | HADR-AMP (w/o ICR)=AUC:0.8006/AP:0.1986/MCC:0.2264 | HADR-AMP=AUC:0.8147/AP:0.2223/MCC:0.2443 | 
+
+--- Table 4: Controlled Continuous Biophysical Encoding Study (Q-PLE vs Alternatives, 5 Seeds) ---
+  Linear-288 (w/o ICR)               (Params=1049.52K) | Macro-AUC=0.8851±0.0047 | Macro-AUPRC=0.6560±0.0081 | Macro-F1=0.6193±0.0071 | Macro-MCC=0.5352±0.0040
+  Domain-5 (w/o ICR)                 (Params=1646.25K) | Macro-AUC=0.8861±0.0068 | Macro-AUPRC=0.6509±0.0086 | Macro-F1=0.6136±0.0038 | Macro-MCC=0.5309±0.0057
+  Periodic-Fourier (w/o ICR)         (Params=1640.49K) | Macro-AUC=0.8825±0.0049 | Macro-AUPRC=0.6472±0.0039 | Macro-F1=0.6118±0.0045 | Macro-MCC=0.5265±0.0043
+  Uniform-PLE (w/o ICR)              (Params=1639.34K) | Macro-AUC=0.8870±0.0050 | Macro-AUPRC=0.6527±0.0062 | Macro-F1=0.6205±0.0072 | Macro-MCC=0.5395±0.0063
+  Quantile-PLE (Ours, w/o ICR)       (Params=1639.34K) | Macro-AUC=0.8887±0.0060 | Macro-AUPRC=0.6560±0.0083 | Macro-F1=0.6234±0.0085 | Macro-MCC=0.5400±0.0103
+  Linear-288 (w/ DM-ICR)             (Params=1049.52K) | Macro-AUC=0.8995±0.0021 | Macro-AUPRC=0.6763±0.0043 | Macro-F1=0.6312±0.0062 | Macro-MCC=0.5582±0.0097
+  Domain-5 (w/ DM-ICR)               (Params=1646.25K) | Macro-AUC=0.8996±0.0048 | Macro-AUPRC=0.6728±0.0056 | Macro-F1=0.6285±0.0087 | Macro-MCC=0.5504±0.0133
+  Periodic-Fourier (w/ DM-ICR)       (Params=1640.49K) | Macro-AUC=0.8962±0.0044 | Macro-AUPRC=0.6672±0.0040 | Macro-F1=0.6276±0.0085 | Macro-MCC=0.5482±0.0081
+  Uniform-PLE (w/ DM-ICR)            (Params=1639.34K) | Macro-AUC=0.9058±0.0025 | Macro-AUPRC=0.6864±0.0023 | Macro-F1=0.6376±0.0035 | Macro-MCC=0.5682±0.0039
+  Quantile-PLE (Ours, w/ DM-ICR)     (Params=1639.34K) | Macro-AUC=0.9041±0.0061 | Macro-AUPRC=0.6842±0.0064 | Macro-F1=0.6368±0.0077 | Macro-MCC=0.5644±0.0121
+
+--- Table 5: Controlled Retrieval Manifold & Multi-Label Propagation Study (5 Seeds) ---
+  Phys-kNN (Standalone)                      | Macro-AUC=0.8714±0.0020 | Macro-AUPRC=0.6582±0.0026 | Macro-F1=0.6158±0.0085 | Macro-MCC=0.5320±0.0083
+  ESM2-kNN (Standalone)                      | Macro-AUC=0.8770±0.0030 | Macro-AUPRC=0.6530±0.0035 | Macro-F1=0.6043±0.0038 | Macro-MCC=0.5212±0.0049
+  RF-STL + Phys-kNN                          | Macro-AUC=0.8847±0.0026 | Macro-AUPRC=0.6709±0.0036 | Macro-F1=0.6195±0.0059 | Macro-MCC=0.5383±0.0046
+  Parametric-Only (w/o Retrieval)            | Macro-AUC=0.8887±0.0060 | Macro-AUPRC=0.6560±0.0083 | Macro-F1=0.6234±0.0085 | Macro-MCC=0.5400±0.0103
+  Static-Label-GCN (LCGR-style)              | Macro-AUC=0.8902±0.0036 | Macro-AUPRC=0.6559±0.0067 | Macro-F1=0.6204±0.0064 | Macro-MCC=0.5391±0.0067
+  Post-hoc Fixed Phys-kNN                    | Macro-AUC=0.9009±0.0036 | Macro-AUPRC=0.6780±0.0043 | Macro-F1=0.6352±0.0098 | Macro-MCC=0.5591±0.0078
+  Single-Manifold Biophysical ICR            | Macro-AUC=0.9009±0.0062 | Macro-AUPRC=0.6820±0.0053 | Macro-F1=0.6345±0.0070 | Macro-MCC=0.5633±0.0090
+  Single-Manifold Evolutionary ESM-2 ICR     | Macro-AUC=0.8956±0.0028 | Macro-AUPRC=0.6711±0.0045 | Macro-F1=0.6290±0.0064 | Macro-MCC=0.5535±0.0054
+  DM-ICR (w/o Label-Context Emb)             | Macro-AUC=0.9030±0.0062 | Macro-AUPRC=0.6798±0.0085 | Macro-F1=0.6324±0.0108 | Macro-MCC=0.5599±0.0098
+  Dual-Manifold ICR + Label-Context (Ours)   | Macro-AUC=0.9041±0.0061 | Macro-AUPRC=0.6842±0.0064 | Macro-F1=0.6368±0.0077 | Macro-MCC=0.5644±0.0121
+
+--- Table 6: Controlled Homology-Density Gate Arbitration Study (5 Seeds) ---
+  Unweighted Naive Average (w/o PA-HD-Gate)  | Macro-AUC=0.9003±0.0030 | Macro-AUPRC=0.6849±0.0028 | Macro-F1=0.6379±0.0047 | Macro-MCC=0.5680±0.0025
+  Unconstrained MLP Gate (w/o Prior Anchor)  | Macro-AUC=0.9061±0.0016 | Macro-AUPRC=0.6835±0.0029 | Macro-F1=0.6323±0.0094 | Macro-MCC=0.5637±0.0069
+  Static Prior Anchor (w/o Density Mod)      | Macro-AUC=0.9024±0.0068 | Macro-AUPRC=0.6827±0.0078 | Macro-F1=0.6416±0.0056 | Macro-MCC=0.5669±0.0066
+  PA-HD-Gate (w/o Homology-Dropout)          | Macro-AUC=0.9039±0.0061 | Macro-AUPRC=0.6837±0.0065 | Macro-F1=0.6407±0.0038 | Macro-MCC=0.5688±0.0081
+  PA-HD-Gate + Homology-Dropout (Ours)       | Macro-AUC=0.9041±0.0061 | Macro-AUPRC=0.6842±0.0064 | Macro-F1=0.6368±0.0077 | Macro-MCC=0.5644±0.0121
+
+--- Table 7: Clean Decoupled 8-Step Ablation Study (5 Seeds) ---
+  HADR-AMP (Full)                            | Macro-AUC=0.9041±0.0061 | Macro-AUPRC=0.6842±0.0064 | Macro-F1=0.6368±0.0077 | Macro-MCC=0.5644±0.0121
+  w/o PA-HD-Gate (Unweighted Average)        | Macro-AUC=0.9003±0.0030 | Macro-AUPRC=0.6849±0.0028 | Macro-F1=0.6379±0.0047 | Macro-MCC=0.5680±0.0025
+  w/o Label-Context Value Embedding          | Macro-AUC=0.9030±0.0062 | Macro-AUPRC=0.6798±0.0085 | Macro-F1=0.6324±0.0108 | Macro-MCC=0.5599±0.0098
+  w/o UW-AFL (Standard BCE Loss)             | Macro-AUC=0.9047±0.0038 | Macro-AUPRC=0.6871±0.0064 | Macro-F1=0.6333±0.0045 | Macro-MCC=0.5647±0.0043
+  w/o ESM-2 Stream (Biophysical-Only)        | Macro-AUC=0.8947±0.0070 | Macro-AUPRC=0.6731±0.0066 | Macro-F1=0.6241±0.0109 | Macro-MCC=0.5431±0.0124
+  w/o Q-PLE (Linear Biophysical Encoder)     | Macro-AUC=0.8995±0.0021 | Macro-AUPRC=0.6763±0.0043 | Macro-F1=0.6312±0.0062 | Macro-MCC=0.5582±0.0097
+  w/o Biophysical Stream (ESM2-Only)         | Macro-AUC=0.8940±0.0012 | Macro-AUPRC=0.6602±0.0020 | Macro-F1=0.6156±0.0037 | Macro-MCC=0.5369±0.0046
+  w/o Dual-Manifold ICR (Parametric-Only)    | Macro-AUC=0.8887±0.0060 | Macro-AUPRC=0.6560±0.0083 | Macro-F1=0.6234±0.0085 | Macro-MCC=0.5400±0.0103
+
+--- Table 8a: 5-Seed Homology-Isolated Generalization Evaluation (Homology-80% & Homology-60% OOD) ---
+  [Homology_80] (Train=4845, Test=1615):
+    RF-STL                   -> PR-AUC=0.5880±0.0045 | ROC-AUC=0.8452±0.0035 | MCC=0.4413±0.0105 | F1=0.5241
+    RF-STL + Phys-kNN        -> PR-AUC=0.6013±0.0027 | ROC-AUC=0.8529±0.0027 | MCC=0.4642±0.0101 | F1=0.5497
+    TransImb-MTL             -> PR-AUC=0.5512±0.0065 | ROC-AUC=0.8285±0.0086 | MCC=0.4085±0.0124 | F1=0.5203
+    ESM2-650M-MTL            -> PR-AUC=0.6121±0.0025 | ROC-AUC=0.8711±0.0027 | MCC=0.4721±0.0108 | F1=0.5657
+    PLM-Phys-CrossAttn       -> PR-AUC=0.6012±0.0065 | ROC-AUC=0.8567±0.0055 | MCC=0.4669±0.0095 | F1=0.5634
+    HADR-AMP (w/o ICR)       -> PR-AUC=0.6058±0.0073 | ROC-AUC=0.8635±0.0078 | MCC=0.4826±0.0038 | F1=0.5748
+    HADR-AMP (Full)          -> PR-AUC=0.6211±0.0014 | ROC-AUC=0.8751±0.0012 | MCC=0.4947±0.0102 | F1=0.5807
+  [Homology_60] (Train=4845, Test=1615):
+    RF-STL                   -> PR-AUC=0.5605±0.0031 | ROC-AUC=0.8120±0.0018 | MCC=0.3830±0.0024 | F1=0.4722
+    RF-STL + Phys-kNN        -> PR-AUC=0.5644±0.0028 | ROC-AUC=0.8223±0.0035 | MCC=0.3844±0.0108 | F1=0.4854
+    TransImb-MTL             -> PR-AUC=0.5330±0.0063 | ROC-AUC=0.8107±0.0060 | MCC=0.3656±0.0071 | F1=0.4870
+    ESM2-650M-MTL            -> PR-AUC=0.5668±0.0031 | ROC-AUC=0.8423±0.0033 | MCC=0.4193±0.0098 | F1=0.5221
+    PLM-Phys-CrossAttn       -> PR-AUC=0.5564±0.0041 | ROC-AUC=0.8336±0.0040 | MCC=0.4075±0.0119 | F1=0.5120
+    HADR-AMP (w/o ICR)       -> PR-AUC=0.5707±0.0056 | ROC-AUC=0.8418±0.0044 | MCC=0.4251±0.0097 | F1=0.5219
+    HADR-AMP (Full)          -> PR-AUC=0.5836±0.0031 | ROC-AUC=0.8532±0.0019 | MCC=0.4218±0.0150 | F1=0.5142
+
+--- Table 8b: Homology-Regime Stratified Performance across Test-to-Train Max Identity ---
+  Remote (<50% ID)         (n=527): {'RF-STL': {'Macro_ROC_AUC': 0.7588, 'Macro_PR_AUC': 0.4497, 'Macro_MCC': 0.216}, 'Phys-kNN': {'Macro_ROC_AUC': 0.7282, 'Macro_PR_AUC': 0.43, 'Macro_MCC': 0.2423}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.7561, 'Macro_PR_AUC': 0.455, 'Macro_MCC': 0.2338}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8241, 'Macro_PR_AUC': 0.5087, 'Macro_MCC': 0.3457}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.7934, 'Macro_PR_AUC': 0.4823, 'Macro_MCC': 0.2951}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8069, 'Macro_PR_AUC': 0.494, 'Macro_MCC': 0.3827}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8165, 'Macro_PR_AUC': 0.5062, 'Macro_MCC': 0.3634}}
+  Moderate (50-70% ID)     (n=366): {'RF-STL': {'Macro_ROC_AUC': 0.8977, 'Macro_PR_AUC': 0.6573, 'Macro_MCC': 0.5253}, 'Phys-kNN': {'Macro_ROC_AUC': 0.8697, 'Macro_PR_AUC': 0.6414, 'Macro_MCC': 0.489}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8921, 'Macro_PR_AUC': 0.6702, 'Macro_MCC': 0.5279}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.9187, 'Macro_PR_AUC': 0.6726, 'Macro_MCC': 0.5825}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.9311, 'Macro_PR_AUC': 0.69, 'Macro_MCC': 0.5678}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.9238, 'Macro_PR_AUC': 0.6735, 'Macro_MCC': 0.5875}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9243, 'Macro_PR_AUC': 0.6828, 'Macro_MCC': 0.6023}}
+  High (70-85% ID)         (n=285): {'RF-STL': {'Macro_ROC_AUC': 0.8828, 'Macro_PR_AUC': 0.6877, 'Macro_MCC': 0.4949}, 'Phys-kNN': {'Macro_ROC_AUC': 0.8825, 'Macro_PR_AUC': 0.7095, 'Macro_MCC': 0.5097}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8886, 'Macro_PR_AUC': 0.7069, 'Macro_MCC': 0.5354}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.89, 'Macro_PR_AUC': 0.6866, 'Macro_MCC': 0.5422}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8988, 'Macro_PR_AUC': 0.7081, 'Macro_MCC': 0.5745}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.884, 'Macro_PR_AUC': 0.6745, 'Macro_MCC': 0.5193}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8984, 'Macro_PR_AUC': 0.7083, 'Macro_MCC': 0.5858}}
+  Subfamily (>=85% ID)     (n=745): {'RF-STL': {'Macro_ROC_AUC': 0.9313, 'Macro_PR_AUC': 0.7196, 'Macro_MCC': 0.6194}, 'Phys-kNN': {'Macro_ROC_AUC': 0.9381, 'Macro_PR_AUC': 0.7473, 'Macro_MCC': 0.6505}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.9409, 'Macro_PR_AUC': 0.7506, 'Macro_MCC': 0.656}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.9317, 'Macro_PR_AUC': 0.7204, 'Macro_MCC': 0.6187}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.944, 'Macro_PR_AUC': 0.7394, 'Macro_MCC': 0.6553}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.9389, 'Macro_PR_AUC': 0.7418, 'Macro_MCC': 0.6523}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9483, 'Macro_PR_AUC': 0.759, 'Macro_MCC': 0.6716}}
+
+--- Table 10a: Peptide Length Stratification Analysis ---
+  Short (L <= 20 aa) (n=701): {'RF-STL': {'Macro_ROC_AUC': 0.8919076179417946, 'Macro_PR_AUC': 0.6434959162530198, 'Macro_F1': 0.5673250729508165, 'Macro_MCC': 0.5041737269749037, 'Micro_PR_AUC': 0.8300901327961622}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8893620692943104, 'Macro_PR_AUC': 0.676540017862543, 'Macro_F1': 0.6000341106049766, 'Macro_MCC': 0.5547020936611801, 'Micro_PR_AUC': 0.8496877215560446}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.8994385514845309, 'Macro_PR_AUC': 0.6266815536240669, 'Macro_F1': 0.5191434209125764, 'Macro_MCC': 0.4539526055495978, 'Micro_PR_AUC': 0.8428849704916168}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.8811846583393906, 'Macro_PR_AUC': 0.5890595928799384, 'Macro_F1': 0.5517308213112776, 'Macro_MCC': 0.4672970189574482, 'Micro_PR_AUC': 0.8077819216944667}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8954067833500947, 'Macro_PR_AUC': 0.6407122766578591, 'Macro_F1': 0.5856584649227886, 'Macro_MCC': 0.5014398963428529, 'Micro_PR_AUC': 0.8271767909234662}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.9083568414824901, 'Macro_PR_AUC': 0.6665089723268844, 'Macro_F1': 0.6039617964562211, 'Macro_MCC': 0.5297872448755375, 'Micro_PR_AUC': 0.8497557225988479}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.902152889899349, 'Macro_PR_AUC': 0.6416452466803868, 'Macro_F1': 0.6068667726727391, 'Macro_MCC': 0.5318328989112499, 'Micro_PR_AUC': 0.8347731137094624}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9208600272646158, 'Macro_PR_AUC': 0.6859071611533675, 'Macro_F1': 0.6207810818603743, 'Macro_MCC': 0.5624274581041949, 'Micro_PR_AUC': 0.8713685399548301}}
+  Medium (21 <= L <= 40 aa) (n=662): {'RF-STL': {'Macro_ROC_AUC': 0.8364763979990933, 'Macro_PR_AUC': 0.6263975000136233, 'Macro_F1': 0.5446072249340034, 'Macro_MCC': 0.43662384792581904, 'Micro_PR_AUC': 0.8217390612314088}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8483621070955797, 'Macro_PR_AUC': 0.6458066674478742, 'Macro_F1': 0.5708203887546447, 'Macro_MCC': 0.4783340161113018, 'Micro_PR_AUC': 0.8467218719569433}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.8295189389567522, 'Macro_PR_AUC': 0.6007430854971256, 'Macro_F1': 0.4943449981322539, 'Macro_MCC': 0.4028209154096782, 'Micro_PR_AUC': 0.838060821514143}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.8204540728977383, 'Macro_PR_AUC': 0.5860477723419139, 'Macro_F1': 0.5646850337178291, 'Macro_MCC': 0.4200595335538863, 'Micro_PR_AUC': 0.8047515090602864}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8485691595368526, 'Macro_PR_AUC': 0.615014846789828, 'Macro_F1': 0.6024648779868863, 'Macro_MCC': 0.4752673740262055, 'Micro_PR_AUC': 0.8421156475953181}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8496904564573847, 'Macro_PR_AUC': 0.6371835918844322, 'Macro_F1': 0.6154027585312184, 'Macro_MCC': 0.49343563331401147, 'Micro_PR_AUC': 0.8455409713767754}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8440716212214765, 'Macro_PR_AUC': 0.6330529009041282, 'Macro_F1': 0.6111022584791694, 'Macro_MCC': 0.4826910069883847, 'Micro_PR_AUC': 0.8312615130784452}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8596284115292387, 'Macro_PR_AUC': 0.6580123036288864, 'Macro_F1': 0.6256289387197173, 'Macro_MCC': 0.5144224247088213, 'Micro_PR_AUC': 0.8613629230301577}}
+  Long (L > 40 aa) (n=560): {'RF-STL': {'Macro_ROC_AUC': 0.865291428929522, 'Macro_PR_AUC': 0.5235063434672018, 'Macro_F1': 0.4086547432811659, 'Macro_MCC': 0.36175374320785075, 'Micro_PR_AUC': 0.8598480837293979}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8721555615342181, 'Macro_PR_AUC': 0.547027991105485, 'Macro_F1': 0.4159235185017454, 'Macro_MCC': 0.3642224161261688, 'Micro_PR_AUC': 0.8780999136201734}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.8554413209912666, 'Macro_PR_AUC': 0.5277520821663294, 'Macro_F1': 0.4383150792579778, 'Macro_MCC': 0.38457846812764884, 'Micro_PR_AUC': 0.862773454173856}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.8580178853126946, 'Macro_PR_AUC': 0.5324843277613855, 'Macro_F1': 0.45736806140123154, 'Macro_MCC': 0.3768623883341285, 'Micro_PR_AUC': 0.8539651436298537}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.9134365694715, 'Macro_PR_AUC': 0.6198409034341952, 'Macro_F1': 0.5514171375927498, 'Macro_MCC': 0.48968612577050225, 'Micro_PR_AUC': 0.9065487757359995}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.9165188741805347, 'Macro_PR_AUC': 0.5881405350449473, 'Macro_F1': 0.5558874749123868, 'Macro_MCC': 0.4977745686170935, 'Micro_PR_AUC': 0.909500740374986}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.9183991019056322, 'Macro_PR_AUC': 0.5919321201461815, 'Macro_F1': 0.5799997132738443, 'Macro_MCC': 0.5241447934489271, 'Micro_PR_AUC': 0.9100442012437093}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9205885839830306, 'Macro_PR_AUC': 0.6140654251876836, 'Macro_F1': 0.568137557401224, 'Macro_MCC': 0.5160198815377143, 'Micro_PR_AUC': 0.9191993157249989}}
+
+--- Table 10b: 5-Domain Biophysical Feature Group Leave-One-Out ---
+  w/o AAC (20-D)                : {'Macro_ROC_AUC': 0.8894865298903214, 'Macro_PR_AUC': 0.6608275817123909, 'Macro_F1': 0.6207606703501167, 'Macro_MCC': 0.5339293932799853}
+  w/o CKSAAGP (75-D)            : {'Macro_ROC_AUC': 0.8904300810859149, 'Macro_PR_AUC': 0.6534978208253245, 'Macro_F1': 0.6178384442964501, 'Macro_MCC': 0.5384196739792263}
+  w/o Autocorr (32-D)           : {'Macro_ROC_AUC': 0.8871823468841165, 'Macro_PR_AUC': 0.6519926747509147, 'Macro_F1': 0.6192144734314579, 'Macro_MCC': 0.5363112010624513}
+  w/o CTD (147-D)               : {'Macro_ROC_AUC': 0.8844668491418065, 'Macro_PR_AUC': 0.6507590499122664, 'Macro_F1': 0.6120204921695906, 'Macro_MCC': 0.5311526056954408}
+  w/o Macroscopic Indices (14-D): {'Macro_ROC_AUC': 0.8882098666002486, 'Macro_PR_AUC': 0.6578791770621486, 'Macro_F1': 0.6129531790323213, 'Macro_MCC': 0.5289589213713675}
+
+--- Hyperparameter Sensitivity (Q-PLE Bins B & Retrieval Top-K) ---
+  Q-PLE Bins B: {"4": {"Macro_ROC_AUC": 0.9017313440257559, "Macro_PR_AUC": 0.671014029843371, "Macro_F1": 0.625143016651127, "Macro_MCC": 0.5526388048836852}, "8": {"Macro_ROC_AUC": 0.9072678171776566, "Macro_PR_AUC": 0.6846953016246358, "Macro_F1": 0.6387468477128017, "Macro_MCC": 0.570116783178408}, "12": {"Macro_ROC_AUC": 0.9076970053180071, "Macro_PR_AUC": 0.6893668326543941, "Macro_F1": 0.6390760761246088, "Macro_MCC": 0.5753722926090047}, "16": {"Macro_ROC_AUC": 0.9078399366911878, "Macro_PR_AUC": 0.6899321669043305, "Macro_F1": 0.6417989242153254, "Macro_MCC": 0.5736530979727176}}
+  Retrieval Top-K: {"10": {"Macro_ROC_AUC": 0.9070673677053976, "Macro_PR_AUC": 0.6887226362382933, "Macro_F1": 0.6403940476994151, "Macro_MCC": 0.573833703947809}, "20": {"Macro_ROC_AUC": 0.9058787000180742, "Macro_PR_AUC": 0.6867439291423142, "Macro_F1": 0.6373011374708007, "Macro_MCC": 0.5736975465434584}, "32": {"Macro_ROC_AUC": 0.9084197169183753, "Macro_PR_AUC": 0.6866627912622422, "Macro_F1": 0.6405644622284742, "Macro_MCC": 0.570717589427739}, "50": {"Macro_ROC_AUC": 0.9085629419973683, "Macro_PR_AUC": 0.6891348311665543, "Macro_F1": 0.6429880378046525, "Macro_MCC": 0.5792604014602435}}
+
+--- Table 11a: De Novo In-Silico Deep Mutational Scanning (Real ESM-2 650M + 288-D Biophysical Re-Inference) ---
+  Parent transimbamp_TE581 (L=28, WT=GGLRSLGRKILRAWKKYGPIIVPIIRIG, mu_H=0.629, Q=7.0) -> WT p(AB)=0.7740, WT p(MC)=0.5452
+    -> Mutant P19D   (GGLRSLGRKILRAWKKYGDIIVPIIRIG): p(AB)=0.7602 (-0.0138), p(MC)=0.0812 (-0.4640), SelectivityGain=+0.4502, mu_H=0.6653, Q=6.0
+    -> Mutant I27D   (GGLRSLGRKILRAWKKYGPIIVPIIRDG): p(AB)=0.8541 (+0.0801), p(MC)=0.0886 (-0.4567), SelectivityGain=+0.5367, mu_H=0.6429, Q=6.0
+    -> Mutant P23E   (GGLRSLGRKILRAWKKYGPIIVEIIRIG): p(AB)=0.8245 (+0.0505), p(MC)=0.0983 (-0.4469), SelectivityGain=+0.4974, mu_H=0.6515, Q=6.0
+  Parent transimbamp_TE1791 (L=26, WT=GLFGKLIKKFGRKAISYAVKKARGKH, mu_H=0.3995, Q=9.1) -> WT p(AB)=0.4598, WT p(MC)=0.0721
+  Parent transimbamp_TE1424 (L=18, WT=KWKLFKKIPKFLHLAKKF, mu_H=0.4717, Q=7.1) -> WT p(AB)=0.0390, WT p(MC)=0.0039
+  Parent transimbamp_TE1392 (L=21, WT=RWCVYAYVRIRGVLVRYRRCW, mu_H=0.4066, Q=6.0) -> WT p(AB)=0.9462, WT p(MC)=0.0113
+    -> Mutant R1H    (HWCVYAYVRIRGVLVRYRRCW): p(AB)=0.9084 (-0.0378), p(MC)=0.0069 (-0.0043), SelectivityGain=-0.0335, mu_H=0.3052, Q=5.1
+    -> Mutant W2H    (RHCVYAYVRIRGVLVRYRRCW): p(AB)=0.9384 (-0.0078), p(MC)=0.0070 (-0.0043), SelectivityGain=-0.0035, mu_H=0.4016, Q=6.1
+    -> Mutant I10A   (RWCVYAYVRARGVLVRYRRCW): p(AB)=0.9128 (-0.0335), p(MC)=0.0071 (-0.0042), SelectivityGain=-0.0293, mu_H=0.3704, Q=6.0
+  Parent transimbamp_TE239 (L=22, WT=FIHHIFRGIVHAGRSIGRFLTG, mu_H=0.7016, Q=3.3) -> WT p(AB)=0.7762, WT p(MC)=0.0221
+    -> Mutant L20T   (FIHHIFRGIVHAGRSIGRFTTG): p(AB)=0.7881 (+0.0119), p(MC)=0.0048 (-0.0173), SelectivityGain=+0.0292, mu_H=0.6602, Q=3.3
+    -> Mutant L20S   (FIHHIFRGIVHAGRSIGRFSTG): p(AB)=0.7765 (+0.0003), p(MC)=0.0049 (-0.0172), SelectivityGain=+0.0176, mu_H=0.6555, Q=3.3
+    -> Mutant F19N   (FIHHIFRGIVHAGRSIGRNLTG): p(AB)=0.8077 (+0.0315), p(MC)=0.0051 (-0.0171), SelectivityGain=+0.0485, mu_H=0.6708, Q=3.3
+
+--- Table 11b: Computational Efficiency & Stage Breakdown on RTX 5070 Laptop GPU ---
+  _stage_breakdown              : {'batch_vs_single_max_abs_diff': 0.0038325339555740356, 'cpu_feature_extract_ms_per_seq_1core': 0.3076, 'cpu_feature_extract_seq_per_sec_1core': 3251.3, 'cpu_feature_extract_seq_per_sec_16threads_est': 39016.2, 'pcie_transfer_batch1923_ms': 0.957}
+  MLP-Phys-MTL                  : {'params_K': 94.66, 'params_M': 0.095, 'infer_ms_per_batch': 0.19, 'throughput_peptides_per_sec': 9938447.7}
+  MultiAMP-CNN                  : {'params_K': 338.31, 'params_M': 0.338, 'infer_ms_per_batch': 19.2, 'throughput_peptides_per_sec': 100136.1}
+  BiLSTM-Att-MTL                : {'params_K': 265.54, 'params_M': 0.266, 'infer_ms_per_batch': 12.52, 'throughput_peptides_per_sec': 153636.8}
+  TransImb-MTL                  : {'params_K': 507.46, 'params_M': 0.507, 'infer_ms_per_batch': 55.04, 'throughput_peptides_per_sec': 34937.4}
+  ESM2-650M-MTL (Head Only)     : {'params_K': 396.55, 'params_M': 0.397, 'infer_ms_per_batch': 0.16, 'throughput_peptides_per_sec': 11892725.7}
+  PLM-Phys-CrossAttn            : {'params_K': 2284.04, 'params_M': 2.284, 'infer_ms_per_batch': 3.42, 'throughput_peptides_per_sec': 562753.0}
+  HADR-AMP (w/o ICR)            : {'params_K': 1639.34, 'params_M': 1.639, 'infer_ms_per_batch': 1.08, 'throughput_peptides_per_sec': 1788629.7}
+  HADR-AMP (Full w/ DM-ICR)     : {'params_K': 1639.34, 'params_M': 1.639, 'infer_ms_per_batch': 8.9, 'throughput_peptides_per_sec': 216074.0}
+
+==================== DATASET: MULTIAMP ====================
+5-Fold CV OOF Overall (HADR-AMP): {'Macro_ROC_AUC': 0.8685, 'Macro_PR_AUC': 0.689, 'Macro_F1': 0.6433, 'Macro_MCC': 0.5201, 'Micro_ROC_AUC': 0.9304, 'Micro_PR_AUC': 0.8743, 'Hamming_Loss': 0.1339, 'LRAP': 0.9157}
+  Fold 1: AUC=0.8531, AUPRC=0.6600, F1=0.6281, MCC=0.5117, MicroAUC=0.9252, MicroAUPRC=0.8679, HLoss=0.1407, LRAP=0.9205
+  Fold 2: AUC=0.8554, AUPRC=0.6905, F1=0.6477, MCC=0.5494, MicroAUC=0.9253, MicroAUPRC=0.8672, HLoss=0.1258, LRAP=0.9050
+  Fold 3: AUC=0.8840, AUPRC=0.7200, F1=0.6767, MCC=0.5755, MicroAUC=0.9346, MicroAUPRC=0.8789, HLoss=0.1226, LRAP=0.9152
+  Fold 4: AUC=0.8816, AUPRC=0.7082, F1=0.6578, MCC=0.5384, MicroAUC=0.9331, MicroAUPRC=0.8798, HLoss=0.1273, LRAP=0.9219
+  Fold 5: AUC=0.8717, AUPRC=0.7051, F1=0.6636, MCC=0.5450, MicroAUC=0.9341, MicroAUPRC=0.8793, HLoss=0.1318, LRAP=0.9161
+
+--- Table 2 & 3: Global Metrics (Mean ± Std across 5 Independent Seeds) ---
+Phys-kNN                 | Macro-AUC=0.8306±0.0042 | Major5-AUC=0.8776±0.0031 (AP5=0.7867) | Macro-AUPRC=0.6808±0.0087 | Macro-F1=0.6167±0.0133 | Macro-MCC=0.4859±0.0167 | Micro-AUPRC=0.8695±0.0028 | HLoss=0.1412±0.0074 | LRAP=0.9135±0.0026
+ESM2-kNN                 | Macro-AUC=0.8236±0.0040 | Major5-AUC=0.8514±0.0018 (AP5=0.7258) | Macro-AUPRC=0.6287±0.0040 | Macro-F1=0.5825±0.0041 | Macro-MCC=0.4291±0.0055 | Micro-AUPRC=0.8447±0.0012 | HLoss=0.1651±0.0070 | LRAP=0.9051±0.0023
+RF-STL                   | Macro-AUC=0.8340±0.0042 | Major5-AUC=0.8627±0.0017 (AP5=0.7594) | Macro-AUPRC=0.6465±0.0026 | Macro-F1=0.5955±0.0073 | Macro-MCC=0.4585±0.0065 | Micro-AUPRC=0.8511±0.0016 | HLoss=0.1471±0.0070 | LRAP=0.9079±0.0019
+RF-STL + Phys-kNN        | Macro-AUC=0.8464±0.0044 | Major5-AUC=0.8825±0.0021 (AP5=0.7954) | Macro-AUPRC=0.6820±0.0054 | Macro-F1=0.6262±0.0156 | Macro-MCC=0.5039±0.0110 | Micro-AUPRC=0.8701±0.0020 | HLoss=0.1334±0.0020 | LRAP=0.9175±0.0015
+XGB-STL                  | Macro-AUC=0.8222±0.0074 | Major5-AUC=0.8453±0.0020 (AP5=0.7387) | Macro-AUPRC=0.6309±0.0071 | Macro-F1=0.6004±0.0245 | Macro-MCC=0.4569±0.0204 | Micro-AUPRC=0.8354±0.0023 | HLoss=0.1545±0.0064 | LRAP=0.9010±0.0028
+LGBM-CC                  | Macro-AUC=0.8106±0.0025 | Major5-AUC=0.8326±0.0020 (AP5=0.7144) | Macro-AUPRC=0.6094±0.0158 | Macro-F1=0.5833±0.0156 | Macro-MCC=0.4370±0.0146 | Micro-AUPRC=0.7713±0.0308 | HLoss=0.1589±0.0061 | LRAP=0.8720±0.0089
+MLP-Phys-MTL             | Macro-AUC=0.8204±0.0090 | Major5-AUC=0.8385±0.0052 (AP5=0.7340) | Macro-AUPRC=0.6308±0.0107 | Macro-F1=0.5850±0.0130 | Macro-MCC=0.4372±0.0164 | Micro-AUPRC=0.8313±0.0074 | HLoss=0.1605±0.0056 | LRAP=0.8941±0.0058
+MultiAMP-CNN             | Macro-AUC=0.8177±0.0069 | Major5-AUC=0.8420±0.0047 (AP5=0.7362) | Macro-AUPRC=0.6364±0.0025 | Macro-F1=0.5922±0.0110 | Macro-MCC=0.4536±0.0115 | Micro-AUPRC=0.8368±0.0104 | HLoss=0.1516±0.0049 | LRAP=0.8991±0.0081
+BiLSTM-Att-MTL           | Macro-AUC=0.8013±0.0096 | Major5-AUC=0.8219±0.0041 (AP5=0.6893) | Macro-AUPRC=0.5864±0.0058 | Macro-F1=0.5464±0.0139 | Macro-MCC=0.3998±0.0130 | Micro-AUPRC=0.8151±0.0057 | HLoss=0.1609±0.0033 | LRAP=0.8940±0.0056
+TransImb-MTL             | Macro-AUC=0.8034±0.0065 | Major5-AUC=0.8197±0.0027 (AP5=0.6848) | Macro-AUPRC=0.5905±0.0061 | Macro-F1=0.5689±0.0073 | Macro-MCC=0.4087±0.0068 | Micro-AUPRC=0.7995±0.0027 | HLoss=0.1892±0.0119 | LRAP=0.8872±0.0032
+ESM2-650M-MTL            | Macro-AUC=0.8189±0.0032 | Major5-AUC=0.8510±0.0025 (AP5=0.7247) | Macro-AUPRC=0.6253±0.0070 | Macro-F1=0.5899±0.0130 | Macro-MCC=0.4490±0.0173 | Micro-AUPRC=0.8379±0.0033 | HLoss=0.1592±0.0058 | LRAP=0.9055±0.0034
+PLM-Phys-CrossAttn       | Macro-AUC=0.8443±0.0042 | Major5-AUC=0.8609±0.0035 (AP5=0.7555) | Macro-AUPRC=0.6519±0.0085 | Macro-F1=0.6161±0.0116 | Macro-MCC=0.4819±0.0164 | Micro-AUPRC=0.8497±0.0032 | HLoss=0.1431±0.0030 | LRAP=0.9122±0.0040
+HADR-AMP (w/o ICR)       | Macro-AUC=0.8187±0.0086 | Major5-AUC=0.8420±0.0078 (AP5=0.7373) | Macro-AUPRC=0.6355±0.0107 | Macro-F1=0.6046±0.0122 | Macro-MCC=0.4535±0.0142 | Micro-AUPRC=0.8272±0.0074 | HLoss=0.1589±0.0074 | LRAP=0.8987±0.0035
+HADR-AMP                 | Macro-AUC=0.8724±0.0025 | Major5-AUC=0.8954±0.0014 (AP5=0.8144) | Macro-AUPRC=0.7090±0.0062 | Macro-F1=0.6474±0.0063 | Macro-MCC=0.5297±0.0066 | Micro-AUPRC=0.8853±0.0020 | HLoss=0.1266±0.0019 | LRAP=0.9250±0.0017
+RF-Orig245 (Full-Train)  | Macro-AUC=0.8563±0.0038 | Major5-AUC=0.8854±0.0013 (AP5=0.7953) | Macro-AUPRC=0.6846±0.0024 | Macro-F1=0.5447±0.0038 | Macro-MCC=0.4559±0.0023 | Micro-AUPRC=0.8711±0.0008 | HLoss=0.1254±0.0007 | LRAP=0.9178±0.0015
+
+--- Table 9a: Paired Peptide-Row Bootstrap (B=2,000) 95% CIs & Holm-Bonferroni p-values (vs HADR-AMP Full) ---
+  vs HADR-AMP (w/o ICR)    : dAUPRC=+0.0630 [0.0357, 0.0877] (p=0.0005, p_holm=0.0065) | dAUC=+0.0472 [0.0303, 0.0667] (p=0.0005, p_holm=0.0065)
+  vs PLM-Phys-CrossAttn    : dAUPRC=+0.0335 [0.0135, 0.0536] (p=0.0005, p_holm=0.0065) | dAUC=+0.0187 [0.0076, 0.0308] (p=0.0020, p_holm=0.0065)
+  vs ESM2-650M-MTL         : dAUPRC=+0.0812 [0.0588, 0.1055] (p=0.0005, p_holm=0.0065) | dAUC=+0.0546 [0.0375, 0.0753] (p=0.0005, p_holm=0.0065)
+  vs RF-STL + Phys-kNN     : dAUPRC=+0.0352 [0.0167, 0.0533] (p=0.0005, p_holm=0.0065) | dAUC=+0.0304 [0.0163, 0.0438] (p=0.0005, p_holm=0.0065)
+  vs RF-STL                : dAUPRC=+0.0688 [0.0366, 0.102] (p=0.0005, p_holm=0.0065) | dAUC=+0.0416 [0.0242, 0.0572] (p=0.0005, p_holm=0.0065)
+  vs TransImb-MTL          : dAUPRC=+0.1007 [0.0698, 0.1299] (p=0.0005, p_holm=0.0065) | dAUC=+0.0608 [0.0373, 0.0859] (p=0.0005, p_holm=0.0065)
+  vs MultiAMP-CNN          : dAUPRC=+0.0525 [0.0222, 0.082] (p=0.0010, p_holm=0.0065) | dAUC=+0.0431 [0.0205, 0.0646] (p=0.0005, p_holm=0.0065)
+  vs Phys-kNN              : dAUPRC=+0.0318 [0.0188, 0.0447] (p=0.0005, p_holm=0.0065) | dAUC=+0.0438 [0.0278, 0.0614] (p=0.0005, p_holm=0.0065)
+  vs ESM2-kNN              : dAUPRC=+0.0884 [0.0658, 0.1114] (p=0.0005, p_holm=0.0065) | dAUC=+0.0552 [0.0362, 0.0748] (p=0.0005, p_holm=0.0065)
+  vs XGB-STL               : dAUPRC=+0.0785 [0.0504, 0.1064] (p=0.0005, p_holm=0.0065) | dAUC=+0.0526 [0.0375, 0.0674] (p=0.0005, p_holm=0.0065)
+  vs LGBM-CC               : dAUPRC=+0.0794 [0.0489, 0.1096] (p=0.0005, p_holm=0.0065) | dAUC=+0.0546 [0.0396, 0.0694] (p=0.0005, p_holm=0.0065)
+  vs MLP-Phys-MTL          : dAUPRC=+0.0654 [0.0402, 0.0938] (p=0.0005, p_holm=0.0065) | dAUC=+0.0391 [0.0244, 0.0535] (p=0.0005, p_holm=0.0065)
+  vs BiLSTM-Att-MTL        : dAUPRC=+0.0885 [0.0599, 0.1143] (p=0.0005, p_holm=0.0065) | dAUC=+0.0498 [0.03, 0.0687] (p=0.0005, p_holm=0.0065)
+
+--- Table 9b: Paired Peptide-Row Bootstrap (B=2,000) 95% CIs (vs HADR-AMP w/o ICR Parametric) ---
+  vs Phys-kNN              : dAUPRC=-0.0312 [-0.0595, -0.0006] (p=0.0450, p_holm=0.4050) | dAUC=-0.0034 [-0.0314, 0.0221] (p=0.7810, p_holm=1.0000)
+  vs ESM2-kNN              : dAUPRC=+0.0254 [-0.0014, 0.0565] (p=0.0670, p_holm=0.5360) | dAUC=+0.0080 [-0.0103, 0.0267] (p=0.4130, p_holm=1.0000)
+  vs RF-STL                : dAUPRC=+0.0059 [-0.0164, 0.0316] (p=0.5960, p_holm=1.0000) | dAUC=-0.0055 [-0.0266, 0.0131] (p=0.5850, p_holm=1.0000)
+  vs RF-STL + Phys-kNN     : dAUPRC=-0.0277 [-0.0511, -0.004] (p=0.0230, p_holm=0.2530) | dAUC=-0.0168 [-0.0418, 0.0054] (p=0.1380, p_holm=1.0000)
+  vs XGB-STL               : dAUPRC=+0.0156 [-0.0057, 0.0386] (p=0.1480, p_holm=0.8040) | dAUC=+0.0054 [-0.018, 0.0256] (p=0.6540, p_holm=1.0000)
+  vs LGBM-CC               : dAUPRC=+0.0164 [-0.005, 0.0397] (p=0.1340, p_holm=0.8040) | dAUC=+0.0074 [-0.0137, 0.0254] (p=0.4710, p_holm=1.0000)
+  vs MLP-Phys-MTL          : dAUPRC=+0.0037 [-0.0232, 0.0327] (p=0.6840, p_holm=1.0000) | dAUC=-0.0049 [-0.0265, 0.0149] (p=0.6220, p_holm=1.0000)
+  vs MultiAMP-CNN          : dAUPRC=-0.0105 [-0.043, 0.0232] (p=0.5710, p_holm=1.0000) | dAUC=-0.0041 [-0.029, 0.0208] (p=0.7090, p_holm=1.0000)
+  vs BiLSTM-Att-MTL        : dAUPRC=+0.0281 [-0.0027, 0.061] (p=0.0720, p_holm=0.5360) | dAUC=+0.0047 [-0.0203, 0.0275] (p=0.7390, p_holm=1.0000)
+  vs TransImb-MTL          : dAUPRC=+0.0378 [0.0028, 0.0714] (p=0.0340, p_holm=0.3400) | dAUC=+0.0136 [-0.0151, 0.0429] (p=0.3550, p_holm=1.0000)
+  vs ESM2-650M-MTL         : dAUPRC=+0.0182 [-0.0099, 0.0503] (p=0.1730, p_holm=0.8040) | dAUC=+0.0074 [-0.0107, 0.0236] (p=0.4150, p_holm=1.0000)
+  vs PLM-Phys-CrossAttn    : dAUPRC=-0.0295 [-0.0534, -0.005] (p=0.0150, p_holm=0.1800) | dAUC=-0.0284 [-0.0482, -0.0109] (p=0.0020, p_holm=0.0240)
+
+--- Per-Task ROC-AUC, PR-AUC & MCC (5-Seed Mean) ---
+  Antibacterial  : Phys-kNN=AUC:0.9057/AP:0.9645/MCC:0.5927 | ESM2-kNN=AUC:0.8750/AP:0.9505/MCC:0.5521 | RF-STL=AUC:0.8786/AP:0.9492/MCC:0.5646 | RF-STL + Phys-kNN=AUC:0.9022/AP:0.9591/MCC:0.6203 | XGB-STL=AUC:0.8615/AP:0.9387/MCC:0.5572 | LGBM-CC=AUC:0.8484/AP:0.9364/MCC:0.5711 | MLP-Phys-MTL=AUC:0.8640/AP:0.9426/MCC:0.5807 | MultiAMP-CNN=AUC:0.8732/AP:0.9449/MCC:0.6015 | BiLSTM-Att-MTL=AUC:0.8521/AP:0.9379/MCC:0.5722 | TransImb-MTL=AUC:0.8457/AP:0.9350/MCC:0.5699 | ESM2-650M-MTL=AUC:0.8926/AP:0.9572/MCC:0.6086 | PLM-Phys-CrossAttn=AUC:0.8911/AP:0.9543/MCC:0.6387 | HADR-AMP (w/o ICR)=AUC:0.8691/AP:0.9423/MCC:0.5925 | HADR-AMP=AUC:0.9224/AP:0.9719/MCC:0.6662 | RF-Orig245 (Full-Train)=AUC:0.8995/AP:0.9595/MCC:0.6197 | 
+  MammalianCells : Phys-kNN=AUC:0.8486/AP:0.7878/MCC:0.5207 | ESM2-kNN=AUC:0.8355/AP:0.7561/MCC:0.5133 | RF-STL=AUC:0.8461/AP:0.7845/MCC:0.5061 | RF-STL + Phys-kNN=AUC:0.8553/AP:0.7963/MCC:0.5313 | XGB-STL=AUC:0.8329/AP:0.7753/MCC:0.5033 | LGBM-CC=AUC:0.8267/AP:0.7493/MCC:0.4951 | MLP-Phys-MTL=AUC:0.8163/AP:0.7515/MCC:0.4590 | MultiAMP-CNN=AUC:0.8217/AP:0.7519/MCC:0.4822 | BiLSTM-Att-MTL=AUC:0.7995/AP:0.7167/MCC:0.4515 | TransImb-MTL=AUC:0.8036/AP:0.7105/MCC:0.4618 | ESM2-650M-MTL=AUC:0.8357/AP:0.7464/MCC:0.5097 | PLM-Phys-CrossAttn=AUC:0.8392/AP:0.7636/MCC:0.5040 | HADR-AMP (w/o ICR)=AUC:0.8264/AP:0.7486/MCC:0.4680 | HADR-AMP=AUC:0.8618/AP:0.8042/MCC:0.5462 | RF-Orig245 (Full-Train)=AUC:0.8656/AP:0.8172/MCC:0.5496 | 
+  Antifungal     : Phys-kNN=AUC:0.8520/AP:0.7642/MCC:0.5216 | ESM2-kNN=AUC:0.8069/AP:0.6999/MCC:0.4138 | RF-STL=AUC:0.8459/AP:0.7248/MCC:0.5101 | RF-STL + Phys-kNN=AUC:0.8604/AP:0.7669/MCC:0.5391 | XGB-STL=AUC:0.8085/AP:0.6740/MCC:0.4394 | LGBM-CC=AUC:0.7944/AP:0.6704/MCC:0.4189 | MLP-Phys-MTL=AUC:0.8027/AP:0.6917/MCC:0.4042 | MultiAMP-CNN=AUC:0.8080/AP:0.7025/MCC:0.4328 | BiLSTM-Att-MTL=AUC:0.7831/AP:0.6554/MCC:0.4100 | TransImb-MTL=AUC:0.7726/AP:0.6396/MCC:0.3779 | ESM2-650M-MTL=AUC:0.7982/AP:0.6773/MCC:0.4376 | PLM-Phys-CrossAttn=AUC:0.8155/AP:0.7180/MCC:0.4625 | HADR-AMP (w/o ICR)=AUC:0.7890/AP:0.6765/MCC:0.4002 | HADR-AMP=AUC:0.8726/AP:0.7900/MCC:0.5379 | RF-Orig245 (Full-Train)=AUC:0.8618/AP:0.7872/MCC:0.5311 | 
+  Antiviral      : Phys-kNN=AUC:0.9017/AP:0.7433/MCC:0.5898 | ESM2-kNN=AUC:0.8867/AP:0.7268/MCC:0.5703 | RF-STL=AUC:0.8937/AP:0.7217/MCC:0.5848 | RF-STL + Phys-kNN=AUC:0.9141/AP:0.7706/MCC:0.6403 | XGB-STL=AUC:0.8770/AP:0.7207/MCC:0.6113 | LGBM-CC=AUC:0.8486/AP:0.6454/MCC:0.5868 | MLP-Phys-MTL=AUC:0.8673/AP:0.6934/MCC:0.5817 | MultiAMP-CNN=AUC:0.8707/AP:0.7308/MCC:0.6043 | BiLSTM-Att-MTL=AUC:0.8662/AP:0.6860/MCC:0.5799 | TransImb-MTL=AUC:0.8810/AP:0.6960/MCC:0.5844 | ESM2-650M-MTL=AUC:0.8897/AP:0.7459/MCC:0.6294 | PLM-Phys-CrossAttn=AUC:0.8871/AP:0.7351/MCC:0.6291 | HADR-AMP (w/o ICR)=AUC:0.8531/AP:0.6783/MCC:0.5730 | HADR-AMP=AUC:0.9195/AP:0.7923/MCC:0.6741 | RF-Orig245 (Full-Train)=AUC:0.9127/AP:0.7558/MCC:0.5609 | 
+  Anticancer     : Phys-kNN=AUC:0.8798/AP:0.6738/MCC:0.5351 | ESM2-kNN=AUC:0.8531/AP:0.4958/MCC:0.3738 | RF-STL=AUC:0.8490/AP:0.6169/MCC:0.5035 | RF-STL + Phys-kNN=AUC:0.8806/AP:0.6841/MCC:0.5489 | XGB-STL=AUC:0.8469/AP:0.5849/MCC:0.4871 | LGBM-CC=AUC:0.8447/AP:0.5704/MCC:0.4477 | MLP-Phys-MTL=AUC:0.8420/AP:0.5908/MCC:0.4735 | MultiAMP-CNN=AUC:0.8364/AP:0.5507/MCC:0.4467 | BiLSTM-Att-MTL=AUC:0.8084/AP:0.4507/MCC:0.3413 | TransImb-MTL=AUC:0.7954/AP:0.4431/MCC:0.3368 | ESM2-650M-MTL=AUC:0.8390/AP:0.4970/MCC:0.3901 | PLM-Phys-CrossAttn=AUC:0.8716/AP:0.6063/MCC:0.4763 | HADR-AMP (w/o ICR)=AUC:0.8724/AP:0.6408/MCC:0.4930 | HADR-AMP=AUC:0.9008/AP:0.7138/MCC:0.5953 | RF-Orig245 (Full-Train)=AUC:0.8877/AP:0.6567/MCC:0.4793 | 
+  Antiparasitic  : Phys-kNN=AUC:0.5957/AP:0.1513/MCC:0.1552 | ESM2-kNN=AUC:0.6845/AP:0.1429/MCC:0.1513 | RF-STL=AUC:0.6906/AP:0.0817/MCC:0.0821 | RF-STL + Phys-kNN=AUC:0.6659/AP:0.1150/MCC:0.1438 | XGB-STL=AUC:0.7065/AP:0.0918/MCC:0.1429 | LGBM-CC=AUC:0.7005/AP:0.0845/MCC:0.1025 | MLP-Phys-MTL=AUC:0.7303/AP:0.1151/MCC:0.1240 | MultiAMP-CNN=AUC:0.6959/AP:0.1378/MCC:0.1538 | BiLSTM-Att-MTL=AUC:0.6984/AP:0.0719/MCC:0.0438 | TransImb-MTL=AUC:0.7220/AP:0.1189/MCC:0.1212 | ESM2-650M-MTL=AUC:0.6581/AP:0.1279/MCC:0.1183 | PLM-Phys-CrossAttn=AUC:0.7611/AP:0.1338/MCC:0.1808 | HADR-AMP (w/o ICR)=AUC:0.7019/AP:0.1265/MCC:0.1944 | HADR-AMP=AUC:0.7571/AP:0.1820/MCC:0.1582 | RF-Orig245 (Full-Train)=AUC:0.7105/AP:0.1313/MCC:-0.0049 | 
+
+--- Table 4: Controlled Continuous Biophysical Encoding Study (Q-PLE vs Alternatives, 5 Seeds) ---
+  Linear-288 (w/o ICR)               (Params=1014.57K) | Macro-AUC=0.8205±0.0063 | Macro-AUPRC=0.6403±0.0109 | Macro-F1=0.6074±0.0164 | Macro-MCC=0.4663±0.0191
+  Domain-5 (w/o ICR)                 (Params=1611.30K) | Macro-AUC=0.8367±0.0055 | Macro-AUPRC=0.6558±0.0070 | Macro-F1=0.6093±0.0108 | Macro-MCC=0.4714±0.0157
+  Periodic-Fourier (w/o ICR)         (Params=1605.54K) | Macro-AUC=0.8167±0.0073 | Macro-AUPRC=0.6263±0.0114 | Macro-F1=0.5944±0.0096 | Macro-MCC=0.4501±0.0087
+  Uniform-PLE (w/o ICR)              (Params=1604.39K) | Macro-AUC=0.8224±0.0079 | Macro-AUPRC=0.6401±0.0072 | Macro-F1=0.6118±0.0142 | Macro-MCC=0.4682±0.0155
+  Quantile-PLE (Ours, w/o ICR)       (Params=1604.39K) | Macro-AUC=0.8187±0.0086 | Macro-AUPRC=0.6355±0.0107 | Macro-F1=0.6046±0.0122 | Macro-MCC=0.4535±0.0142
+  Linear-288 (w/ DM-ICR)             (Params=1014.57K) | Macro-AUC=0.8655±0.0042 | Macro-AUPRC=0.6954±0.0131 | Macro-F1=0.6351±0.0034 | Macro-MCC=0.5123±0.0040
+  Domain-5 (w/ DM-ICR)               (Params=1611.30K) | Macro-AUC=0.8664±0.0027 | Macro-AUPRC=0.6947±0.0116 | Macro-F1=0.6424±0.0176 | Macro-MCC=0.5214±0.0217
+  Periodic-Fourier (w/ DM-ICR)       (Params=1605.54K) | Macro-AUC=0.8593±0.0028 | Macro-AUPRC=0.6787±0.0084 | Macro-F1=0.6300±0.0141 | Macro-MCC=0.5050±0.0188
+  Uniform-PLE (w/ DM-ICR)            (Params=1604.39K) | Macro-AUC=0.8725±0.0060 | Macro-AUPRC=0.7090±0.0057 | Macro-F1=0.6446±0.0060 | Macro-MCC=0.5249±0.0075
+  Quantile-PLE (Ours, w/ DM-ICR)     (Params=1604.39K) | Macro-AUC=0.8724±0.0025 | Macro-AUPRC=0.7090±0.0062 | Macro-F1=0.6474±0.0063 | Macro-MCC=0.5297±0.0066
+
+--- Table 5: Controlled Retrieval Manifold & Multi-Label Propagation Study (5 Seeds) ---
+  Phys-kNN (Standalone)                      | Macro-AUC=0.8306±0.0042 | Macro-AUPRC=0.6808±0.0087 | Macro-F1=0.6167±0.0133 | Macro-MCC=0.4859±0.0167
+  ESM2-kNN (Standalone)                      | Macro-AUC=0.8236±0.0040 | Macro-AUPRC=0.6287±0.0040 | Macro-F1=0.5825±0.0041 | Macro-MCC=0.4291±0.0055
+  RF-STL + Phys-kNN                          | Macro-AUC=0.8464±0.0044 | Macro-AUPRC=0.6820±0.0054 | Macro-F1=0.6262±0.0156 | Macro-MCC=0.5039±0.0110
+  Parametric-Only (w/o Retrieval)            | Macro-AUC=0.8187±0.0086 | Macro-AUPRC=0.6355±0.0107 | Macro-F1=0.6046±0.0122 | Macro-MCC=0.4535±0.0142
+  Static-Label-GCN (LCGR-style)              | Macro-AUC=0.8325±0.0074 | Macro-AUPRC=0.6419±0.0105 | Macro-F1=0.6045±0.0122 | Macro-MCC=0.4569±0.0123
+  Post-hoc Fixed Phys-kNN                    | Macro-AUC=0.8610±0.0040 | Macro-AUPRC=0.6916±0.0104 | Macro-F1=0.6344±0.0141 | Macro-MCC=0.5106±0.0172
+  Single-Manifold Biophysical ICR            | Macro-AUC=0.8615±0.0020 | Macro-AUPRC=0.7011±0.0095 | Macro-F1=0.6370±0.0134 | Macro-MCC=0.5139±0.0125
+  Single-Manifold Evolutionary ESM-2 ICR     | Macro-AUC=0.8449±0.0040 | Macro-AUPRC=0.6614±0.0085 | Macro-F1=0.6073±0.0188 | Macro-MCC=0.4681±0.0178
+  DM-ICR (w/o Label-Context Emb)             | Macro-AUC=0.8688±0.0034 | Macro-AUPRC=0.6955±0.0092 | Macro-F1=0.6493±0.0142 | Macro-MCC=0.5268±0.0165
+  Dual-Manifold ICR + Label-Context (Ours)   | Macro-AUC=0.8724±0.0025 | Macro-AUPRC=0.7090±0.0062 | Macro-F1=0.6474±0.0063 | Macro-MCC=0.5297±0.0066
+
+--- Table 6: Controlled Homology-Density Gate Arbitration Study (5 Seeds) ---
+  Unweighted Naive Average (w/o PA-HD-Gate)  | Macro-AUC=0.8683±0.0038 | Macro-AUPRC=0.7070±0.0089 | Macro-F1=0.6487±0.0060 | Macro-MCC=0.5340±0.0084
+  Unconstrained MLP Gate (w/o Prior Anchor)  | Macro-AUC=0.8716±0.0030 | Macro-AUPRC=0.7106±0.0053 | Macro-F1=0.6484±0.0099 | Macro-MCC=0.5313±0.0133
+  Static Prior Anchor (w/o Density Mod)      | Macro-AUC=0.8689±0.0063 | Macro-AUPRC=0.7067±0.0085 | Macro-F1=0.6477±0.0115 | Macro-MCC=0.5271±0.0075
+  PA-HD-Gate (w/o Homology-Dropout)          | Macro-AUC=0.8722±0.0051 | Macro-AUPRC=0.7091±0.0048 | Macro-F1=0.6521±0.0148 | Macro-MCC=0.5337±0.0164
+  PA-HD-Gate + Homology-Dropout (Ours)       | Macro-AUC=0.8724±0.0025 | Macro-AUPRC=0.7090±0.0062 | Macro-F1=0.6474±0.0063 | Macro-MCC=0.5297±0.0066
+
+--- Table 7: Clean Decoupled 8-Step Ablation Study (5 Seeds) ---
+  HADR-AMP (Full)                            | Macro-AUC=0.8724±0.0025 | Macro-AUPRC=0.7090±0.0062 | Macro-F1=0.6474±0.0063 | Macro-MCC=0.5297±0.0066
+  w/o PA-HD-Gate (Unweighted Average)        | Macro-AUC=0.8683±0.0038 | Macro-AUPRC=0.7070±0.0089 | Macro-F1=0.6487±0.0060 | Macro-MCC=0.5340±0.0084
+  w/o Label-Context Value Embedding          | Macro-AUC=0.8688±0.0034 | Macro-AUPRC=0.6955±0.0092 | Macro-F1=0.6493±0.0142 | Macro-MCC=0.5268±0.0165
+  w/o UW-AFL (Standard BCE Loss)             | Macro-AUC=0.8706±0.0049 | Macro-AUPRC=0.7055±0.0080 | Macro-F1=0.6456±0.0065 | Macro-MCC=0.5350±0.0083
+  w/o ESM-2 Stream (Biophysical-Only)        | Macro-AUC=0.8517±0.0055 | Macro-AUPRC=0.6962±0.0101 | Macro-F1=0.6383±0.0146 | Macro-MCC=0.5143±0.0168
+  w/o Q-PLE (Linear Biophysical Encoder)     | Macro-AUC=0.8655±0.0042 | Macro-AUPRC=0.6954±0.0131 | Macro-F1=0.6351±0.0034 | Macro-MCC=0.5123±0.0040
+  w/o Biophysical Stream (ESM2-Only)         | Macro-AUC=0.8242±0.0080 | Macro-AUPRC=0.6318±0.0065 | Macro-F1=0.5921±0.0082 | Macro-MCC=0.4520±0.0089
+  w/o Dual-Manifold ICR (Parametric-Only)    | Macro-AUC=0.8187±0.0086 | Macro-AUPRC=0.6355±0.0107 | Macro-F1=0.6046±0.0122 | Macro-MCC=0.4535±0.0142
+
+--- Table 8a: 5-Seed Homology-Isolated Generalization Evaluation (Homology-80% & Homology-60% OOD) ---
+  [Homology_80] (Train=5134, Test=1711):
+    RF-STL                   -> PR-AUC=0.5743±0.0016 | ROC-AUC=0.8014±0.0030 | MCC=0.3686±0.0101 | F1=0.5328
+    RF-STL + Phys-kNN        -> PR-AUC=0.6002±0.0027 | ROC-AUC=0.8093±0.0013 | MCC=0.3983±0.0102 | F1=0.5479
+    TransImb-MTL             -> PR-AUC=0.5362±0.0067 | ROC-AUC=0.7737±0.0095 | MCC=0.3454±0.0165 | F1=0.5325
+    ESM2-650M-MTL            -> PR-AUC=0.5663±0.0016 | ROC-AUC=0.7880±0.0029 | MCC=0.3807±0.0055 | F1=0.5498
+    PLM-Phys-CrossAttn       -> PR-AUC=0.5652±0.0064 | ROC-AUC=0.7838±0.0069 | MCC=0.3779±0.0129 | F1=0.5413
+    HADR-AMP (w/o ICR)       -> PR-AUC=0.5699±0.0050 | ROC-AUC=0.7836±0.0059 | MCC=0.3824±0.0036 | F1=0.5465
+    HADR-AMP (Full)          -> PR-AUC=0.6156±0.0046 | ROC-AUC=0.8225±0.0022 | MCC=0.4322±0.0154 | F1=0.5771
+  [Homology_60] (Train=5134, Test=1711):
+    RF-STL                   -> PR-AUC=0.4733±0.0014 | ROC-AUC=0.7388±0.0037 | MCC=0.2760±0.0044 | F1=0.4502
+    RF-STL + Phys-kNN        -> PR-AUC=0.4893±0.0044 | ROC-AUC=0.7570±0.0077 | MCC=0.2972±0.0098 | F1=0.4607
+    TransImb-MTL             -> PR-AUC=0.4455±0.0069 | ROC-AUC=0.7123±0.0081 | MCC=0.2506±0.0091 | F1=0.4539
+    ESM2-650M-MTL            -> PR-AUC=0.4842±0.0060 | ROC-AUC=0.7456±0.0057 | MCC=0.2923±0.0055 | F1=0.4701
+    PLM-Phys-CrossAttn       -> PR-AUC=0.4822±0.0155 | ROC-AUC=0.7393±0.0081 | MCC=0.2830±0.0207 | F1=0.4720
+    HADR-AMP (w/o ICR)       -> PR-AUC=0.4678±0.0092 | ROC-AUC=0.7270±0.0073 | MCC=0.2677±0.0089 | F1=0.4503
+    HADR-AMP (Full)          -> PR-AUC=0.5155±0.0101 | ROC-AUC=0.7698±0.0048 | MCC=0.3312±0.0213 | F1=0.4941
+
+--- Table 8b: Homology-Regime Stratified Performance across Test-to-Train Max Identity ---
+  Remote (<50% ID)         (n=178): {'RF-STL': {'Macro_ROC_AUC': 0.7397, 'Macro_PR_AUC': 0.4915, 'Macro_MCC': 0.2252}, 'Phys-kNN': {'Macro_ROC_AUC': 0.7008, 'Macro_PR_AUC': 0.4961, 'Macro_MCC': 0.2592}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.7313, 'Macro_PR_AUC': 0.5057, 'Macro_MCC': 0.2639}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.7835, 'Macro_PR_AUC': 0.5409, 'Macro_MCC': 0.352}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8066, 'Macro_PR_AUC': 0.5502, 'Macro_MCC': 0.3474}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.7397, 'Macro_PR_AUC': 0.501, 'Macro_MCC': 0.2717}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8156, 'Macro_PR_AUC': 0.5704, 'Macro_MCC': 0.3529}}
+  Moderate (50-70% ID)     (n=154): {'RF-STL': {'Macro_ROC_AUC': 0.8217, 'Macro_PR_AUC': 0.67, 'Macro_MCC': 0.4172}, 'Phys-kNN': {'Macro_ROC_AUC': 0.8509, 'Macro_PR_AUC': 0.6864, 'Macro_MCC': 0.46}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8477, 'Macro_PR_AUC': 0.7203, 'Macro_MCC': 0.4278}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8156, 'Macro_PR_AUC': 0.6368, 'Macro_MCC': 0.4335}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8619, 'Macro_PR_AUC': 0.6889, 'Macro_MCC': 0.5359}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8487, 'Macro_PR_AUC': 0.6703, 'Macro_MCC': 0.4002}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8759, 'Macro_PR_AUC': 0.7168, 'Macro_MCC': 0.5827}}
+  High (70-85% ID)         (n=196): {'RF-STL': {'Macro_ROC_AUC': 0.8556, 'Macro_PR_AUC': 0.6677, 'Macro_MCC': 0.5061}, 'Phys-kNN': {'Macro_ROC_AUC': 0.8922, 'Macro_PR_AUC': 0.7799, 'Macro_MCC': 0.5988}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8877, 'Macro_PR_AUC': 0.735, 'Macro_MCC': 0.6142}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8722, 'Macro_PR_AUC': 0.7092, 'Macro_MCC': 0.5478}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8975, 'Macro_PR_AUC': 0.7647, 'Macro_MCC': 0.6295}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8795, 'Macro_PR_AUC': 0.6926, 'Macro_MCC': 0.5491}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9108, 'Macro_PR_AUC': 0.7948, 'Macro_MCC': 0.5931}}
+  Subfamily (>=85% ID)     (n=157): {'RF-STL': {'Macro_ROC_AUC': 0.9027, 'Macro_PR_AUC': 0.7281, 'Macro_MCC': 0.5241}, 'Phys-kNN': {'Macro_ROC_AUC': 0.9047, 'Macro_PR_AUC': 0.7728, 'Macro_MCC': 0.5968}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.9145, 'Macro_PR_AUC': 0.7711, 'Macro_MCC': 0.5919}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8624, 'Macro_PR_AUC': 0.6926, 'Macro_MCC': 0.5082}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.9007, 'Macro_PR_AUC': 0.7671, 'Macro_MCC': 0.6344}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.9057, 'Macro_PR_AUC': 0.7507, 'Macro_MCC': 0.5777}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9268, 'Macro_PR_AUC': 0.7892, 'Macro_MCC': 0.6028}}
+
+--- Table 10a: Peptide Length Stratification Analysis ---
+  Short (L <= 20 aa) (n=390): {'RF-STL': {'Macro_ROC_AUC': 0.8580481622238665, 'Macro_PR_AUC': 0.6931768611305255, 'Macro_F1': 0.5955934501090191, 'Macro_MCC': 0.48981037650502407, 'Micro_PR_AUC': 0.8820268228716439}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.8783690942413411, 'Macro_PR_AUC': 0.7374089342436454, 'Macro_F1': 0.6188980654148242, 'Macro_MCC': 0.5150488676738375, 'Micro_PR_AUC': 0.8990248634476787}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.8697053308634531, 'Macro_PR_AUC': 0.7541287003783502, 'Macro_F1': 0.5945821013979055, 'Macro_MCC': 0.48693552822997543, 'Micro_PR_AUC': 0.8777728279675187}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.8364290505726323, 'Macro_PR_AUC': 0.6673812977547743, 'Macro_F1': 0.6033426018284163, 'Macro_MCC': 0.46354974615343436, 'Micro_PR_AUC': 0.8467850772483786}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8495773209861142, 'Macro_PR_AUC': 0.6753492362718831, 'Macro_F1': 0.6126103948227734, 'Macro_MCC': 0.47775989476004477, 'Micro_PR_AUC': 0.8595486082719789}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8954385474061439, 'Macro_PR_AUC': 0.7316953475320599, 'Macro_F1': 0.7211484300416675, 'Macro_MCC': 0.6061674100393054, 'Micro_PR_AUC': 0.8942054200359771}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8593523828207709, 'Macro_PR_AUC': 0.6630798801798875, 'Macro_F1': 0.6298797811094298, 'Macro_MCC': 0.4920401419997989, 'Micro_PR_AUC': 0.8630188968580322}, 'HADR-AMP': {'Macro_ROC_AUC': 0.9033319223085473, 'Macro_PR_AUC': 0.7865009915995965, 'Macro_F1': 0.7066732283249633, 'Macro_MCC': 0.5971821691673874, 'Micro_PR_AUC': 0.9142375883235181}}
+  Medium (21 <= L <= 40 aa) (n=194): {'RF-STL': {'Macro_ROC_AUC': 0.7494173369145142, 'Macro_PR_AUC': 0.5562136732016807, 'Macro_F1': 0.4109865812096827, 'Macro_MCC': 0.2589590121337106, 'Micro_PR_AUC': 0.8080244799418893}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.7608134765085416, 'Macro_PR_AUC': 0.5769120894873989, 'Macro_F1': 0.44296842362033617, 'Macro_MCC': 0.31288095897667856, 'Micro_PR_AUC': 0.8245026178224981}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.768656629453067, 'Macro_PR_AUC': 0.588785223294306, 'Macro_F1': 0.4722242815133318, 'Macro_MCC': 0.32747212881663595, 'Micro_PR_AUC': 0.8173373030823106}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.7256459927457772, 'Macro_PR_AUC': 0.5349784483850234, 'Macro_F1': 0.5010061834887577, 'Macro_MCC': 0.2845432711509636, 'Micro_PR_AUC': 0.7777830604823244}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.7527301361343164, 'Macro_PR_AUC': 0.5659593485272897, 'Macro_F1': 0.5372355388873394, 'Macro_MCC': 0.3324156550403987, 'Micro_PR_AUC': 0.7985716892499186}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.7838965738497584, 'Macro_PR_AUC': 0.6052025699231395, 'Macro_F1': 0.5524655342799155, 'Macro_MCC': 0.38022651051328565, 'Micro_PR_AUC': 0.8274771832292513}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.7598717193953508, 'Macro_PR_AUC': 0.6016619905893072, 'Macro_F1': 0.5518822381554519, 'Macro_MCC': 0.33802719358310357, 'Micro_PR_AUC': 0.8021376915583096}, 'HADR-AMP': {'Macro_ROC_AUC': 0.802617530294106, 'Macro_PR_AUC': 0.6236182027519416, 'Macro_F1': 0.5537680199400876, 'Macro_MCC': 0.36438062602303045, 'Micro_PR_AUC': 0.8413161223280966}}
+  Long (L > 40 aa) (n=101): {'RF-STL': {'Macro_ROC_AUC': 0.7858469725509961, 'Macro_PR_AUC': 0.5462287155211697, 'Macro_F1': 0.38764766307139187, 'Macro_MCC': 0.33369781858877623, 'Micro_PR_AUC': 0.8259672367670369}, 'RF-STL + Phys-kNN': {'Macro_ROC_AUC': 0.7675930277269515, 'Macro_PR_AUC': 0.6050377804037217, 'Macro_F1': 0.534474171608224, 'Macro_MCC': 0.48944013128579433, 'Micro_PR_AUC': 0.8644428373322873}, 'MultiAMP-CNN': {'Macro_ROC_AUC': 0.6820134406198107, 'Macro_PR_AUC': 0.6090750331769521, 'Macro_F1': 0.4419996890063754, 'Macro_MCC': 0.38997620010049094, 'Micro_PR_AUC': 0.8765161685603851}, 'TransImb-MTL': {'Macro_ROC_AUC': 0.8396440352777627, 'Macro_PR_AUC': 0.6051875898102183, 'Macro_F1': 0.5554697099766028, 'Macro_MCC': 0.457964376531121, 'Micro_PR_AUC': 0.8409946930138789}, 'ESM2-650M-MTL': {'Macro_ROC_AUC': 0.8724369419203915, 'Macro_PR_AUC': 0.6334826829813918, 'Macro_F1': 0.588232074438971, 'Macro_MCC': 0.5255320835127593, 'Micro_PR_AUC': 0.8857411227689181}, 'PLM-Phys-CrossAttn': {'Macro_ROC_AUC': 0.8525639548298397, 'Macro_PR_AUC': 0.6071984669429238, 'Macro_F1': 0.5950135286254529, 'Macro_MCC': 0.5243386740576934, 'Micro_PR_AUC': 0.8794334540150662}, 'HADR-AMP (w/o ICR)': {'Macro_ROC_AUC': 0.8723735374109179, 'Macro_PR_AUC': 0.6191422053633594, 'Macro_F1': 0.5470723594215147, 'Macro_MCC': 0.45275803589692626, 'Micro_PR_AUC': 0.8781052581264415}, 'HADR-AMP': {'Macro_ROC_AUC': 0.8638008902569009, 'Macro_PR_AUC': 0.6228871242604005, 'Macro_F1': 0.5688784803538902, 'Macro_MCC': 0.5142211682519989, 'Micro_PR_AUC': 0.9085542186045011}}
+
+--- Table 11a: De Novo In-Silico Deep Mutational Scanning (Real ESM-2 650M + 288-D Biophysical Re-Inference) ---
+  Parent multiamp_TE377 (L=18, WT=WGRAFRRLVRRLARGLRR, mu_H=1.1049, Q=8.0) -> WT p(AB)=0.9264, WT p(MC)=0.8642
+    -> Mutant G2Q    (WQRAFRRLVRRLARGLRR): p(AB)=0.9752 (+0.0488), p(MC)=0.6928 (-0.1714), SelectivityGain=+0.2202, mu_H=1.0813, Q=8.0
+    -> Mutant G2E    (WERAFRRLVRRLARGLRR): p(AB)=0.9719 (+0.0455), p(MC)=0.7188 (-0.1455), SelectivityGain=+0.1910, mu_H=1.0831, Q=7.0
+    -> Mutant G2H    (WHRAFRRLVRRLARGLRR): p(AB)=0.9673 (+0.0410), p(MC)=0.7289 (-0.1354), SelectivityGain=+0.1763, mu_H=1.0888, Q=8.1
+  Parent multiamp_TE24 (L=15, WT=ARRARRRWRRRARRA, mu_H=0.829, Q=10.0) -> WT p(AB)=0.8855, WT p(MC)=0.6352
+    -> Mutant A15P   (ARRARRRWRRRARRP): p(AB)=0.9907 (+0.1051), p(MC)=0.4370 (-0.1981), SelectivityGain=+0.3033, mu_H=0.7977, Q=10.0
+    -> Mutant A15R   (ARRARRRWRRRARRR): p(AB)=0.9399 (+0.0543), p(MC)=0.4722 (-0.1630), SelectivityGain=+0.2174, mu_H=0.6357, Q=11.0
+    -> Mutant A15K   (ARRARRRWRRRARRK): p(AB)=0.9450 (+0.0595), p(MC)=0.4888 (-0.1464), SelectivityGain=+0.2059, mu_H=0.6979, Q=11.0
+  Parent multiamp_TE263 (L=18, WT=KLKKLLKKWLKLLKKLLK, mu_H=0.806, Q=9.0) -> WT p(AB)=0.9967, WT p(MC)=0.5102
+    -> Mutant L17P   (KLKKLLKKWLKLLKKLPK): p(AB)=0.9982 (+0.0015), p(MC)=0.2746 (-0.2355), SelectivityGain=+0.2370, mu_H=0.7809, Q=9.0
+    -> Mutant L16P   (KLKKLLKKWLKLLKKPLK): p(AB)=0.9992 (+0.0025), p(MC)=0.3119 (-0.1983), SelectivityGain=+0.2008, mu_H=0.7669, Q=9.0
+    -> Mutant K18C   (KLKKLLKKWLKLLKKLLC): p(AB)=0.9989 (+0.0022), p(MC)=0.3231 (-0.1871), SelectivityGain=+0.1893, mu_H=0.7136, Q=8.0
+  Parent multiamp_TE210 (L=23, WT=GIKKWPHKPKKFGKKFVKKIKNS, mu_H=0.6238, Q=10.1) -> WT p(AB)=0.9716, WT p(MC)=0.9500
+    -> Mutant F16D   (GIKKWPHKPKKFGKKDVKKIKNS): p(AB)=0.9789 (+0.0073), p(MC)=0.7229 (-0.2271), SelectivityGain=+0.2343, mu_H=0.5425, Q=9.1
+    -> Mutant I2Y    (GYKKWPHKPKKFGKKFVKKIKNS): p(AB)=0.9896 (+0.0180), p(MC)=0.7343 (-0.2157), SelectivityGain=+0.2337, mu_H=0.5770, Q=10.1
+    -> Mutant I20D   (GIKKWPHKPKKFGKKFVKKDKNS): p(AB)=0.9897 (+0.0181), p(MC)=0.7371 (-0.2129), SelectivityGain=+0.2309, mu_H=0.5288, Q=9.1
+  Parent multiamp_TE536 (L=17, WT=GLLKRIKKLLKKIKKLL, mu_H=0.7605, Q=8.0) -> WT p(AB)=0.8942, WT p(MC)=0.7176
+    -> Mutant I13K   (GLLKRIKKLLKKKKKLL): p(AB)=0.9862 (+0.0920), p(MC)=0.5930 (-0.1246), SelectivityGain=+0.2165, mu_H=0.5966, Q=9.0
+    -> Mutant I6H    (GLLKRHKKLLKKIKKLL): p(AB)=0.9822 (+0.0880), p(MC)=0.6045 (-0.1131), SelectivityGain=+0.2011, mu_H=0.6567, Q=8.1
+    -> Mutant L17H   (GLLKRIKKLLKKIKKLH): p(AB)=0.8842 (-0.0100), p(MC)=0.6129 (-0.1047), SelectivityGain=+0.0947, mu_H=0.6852, Q=8.1

@@ -1,0 +1,37 @@
+{
+  "note": "Post-hoc supplementary paired intact-row bootstrap (B=2,000, tie-aware) outside the unified 16-test Holm family (using exact checkpoint-replayed HADR-AMP predictions).",
+  "dataset": "multiamp",
+  "n_boot": 2000,
+  "all_6_tasks": {
+    "delta_PR_AUC": 0.0363,
+    "ci95_PR_AUC": [
+      0.0121,
+      0.0568
+    ],
+    "p_boot_PR_AUC": 0.004,
+    "delta_ROC_AUC": 0.0247,
+    "ci95_ROC_AUC": [
+      0.0073,
+      0.0417
+    ],
+    "p_boot_ROC_AUC": 0.005,
+    "p_boot_PR_AUC_holm": 0.004,
+    "p_boot_ROC_AUC_holm": 0.005
+  },
+  "major_5_tasks": {
+    "delta_PR_AUC": 0.031,
+    "ci95_PR_AUC": [
+      0.0138,
+      0.0485
+    ],
+    "p_boot_PR_AUC": 0.001,
+    "delta_ROC_AUC": 0.0167,
+    "ci95_ROC_AUC": [
+      0.0065,
+      0.0264
+    ],
+    "p_boot_ROC_AUC": 0.002,
+    "p_boot_PR_AUC_holm": 0.001,
+    "p_boot_ROC_AUC_holm": 0.002
+  }
+}

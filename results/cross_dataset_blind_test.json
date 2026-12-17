@@ -1,0 +1,456 @@
+{
+  "evaluation_type": "Cross-Dataset Deduplicated Evaluation (TransImbAMP locked checkpoints -> Dedup MultiAMP)",
+  "env_config": {
+    "python_version": "3.11.15",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch_version": "2.8.0+cu128",
+    "cuda_version": "12.8",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": false,
+    "cudnn_benchmark": false,
+    "float32_matmul_precision": "highest"
+  },
+  "n_multiamp_total": 6845,
+  "n_exact_dedup": 4128,
+  "n_lt80_id": 3306,
+  "n_lt60_id": 2447,
+  "regimes": {
+    "Exact_Dedup_All": {
+      "n_samples": 4128,
+      "HADR-AMP": {
+        "Macro_ROC_AUC": 0.6222,
+        "Macro_PR_AUC": 0.4583,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6976,
+            "PR_AUC": 0.945,
+            "n_pos": 3727,
+            "pos_rate": 0.9029
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5789,
+            "PR_AUC": 0.3379,
+            "n_pos": 1039,
+            "pos_rate": 0.2517
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.7151,
+            "PR_AUC": 0.3121,
+            "n_pos": 221,
+            "pos_rate": 0.0535
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.565,
+            "PR_AUC": 0.1645,
+            "n_pos": 595,
+            "pos_rate": 0.1441
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5546,
+            "PR_AUC": 0.5319,
+            "n_pos": 2043,
+            "pos_rate": 0.4949
+          }
+        }
+      },
+      "RF-STL+Phys-kNN": {
+        "Macro_ROC_AUC": 0.6053,
+        "Macro_PR_AUC": 0.4382,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6839,
+            "PR_AUC": 0.9404,
+            "n_pos": 3727,
+            "pos_rate": 0.9029
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5698,
+            "PR_AUC": 0.3123,
+            "n_pos": 1039,
+            "pos_rate": 0.2517
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.6628,
+            "PR_AUC": 0.2574,
+            "n_pos": 221,
+            "pos_rate": 0.0535
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5776,
+            "PR_AUC": 0.1696,
+            "n_pos": 595,
+            "pos_rate": 0.1441
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5323,
+            "PR_AUC": 0.5114,
+            "n_pos": 2043,
+            "pos_rate": 0.4949
+          }
+        }
+      },
+      "Phys+ESM-XGB": {
+        "Macro_ROC_AUC": 0.6018,
+        "Macro_PR_AUC": 0.4341,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6837,
+            "PR_AUC": 0.9404,
+            "n_pos": 3727,
+            "pos_rate": 0.9029
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5691,
+            "PR_AUC": 0.3004,
+            "n_pos": 1039,
+            "pos_rate": 0.2517
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.595,
+            "PR_AUC": 0.2183,
+            "n_pos": 221,
+            "pos_rate": 0.0535
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5755,
+            "PR_AUC": 0.1642,
+            "n_pos": 595,
+            "pos_rate": 0.1441
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5858,
+            "PR_AUC": 0.5471,
+            "n_pos": 2043,
+            "pos_rate": 0.4949
+          }
+        }
+      },
+      "paired_bootstrap_vs_hadr": {
+        "RF-STL+Phys-kNN": {
+          "delta_PR_AUC": 0.0201,
+          "ci95_PR_AUC": [
+            0.0133,
+            0.0275
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.017,
+          "ci95_ROC_AUC": [
+            0.0101,
+            0.0238
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.001,
+          "p_boot_ROC_AUC_holm": 0.001
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0242,
+          "ci95_PR_AUC": [
+            0.0154,
+            0.0331
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0204,
+          "ci95_ROC_AUC": [
+            0.0122,
+            0.0286
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.001,
+          "p_boot_ROC_AUC_holm": 0.001
+        }
+      }
+    },
+    "Low_Homology_lt80": {
+      "n_samples": 3306,
+      "HADR-AMP": {
+        "Macro_ROC_AUC": 0.5908,
+        "Macro_PR_AUC": 0.4223,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6624,
+            "PR_AUC": 0.9385,
+            "n_pos": 2984,
+            "pos_rate": 0.9026
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5418,
+            "PR_AUC": 0.2897,
+            "n_pos": 778,
+            "pos_rate": 0.2353
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.6612,
+            "PR_AUC": 0.213,
+            "n_pos": 168,
+            "pos_rate": 0.0508
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5595,
+            "PR_AUC": 0.1658,
+            "n_pos": 486,
+            "pos_rate": 0.147
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5292,
+            "PR_AUC": 0.5047,
+            "n_pos": 1597,
+            "pos_rate": 0.4831
+          }
+        }
+      },
+      "RF-STL+Phys-kNN": {
+        "Macro_ROC_AUC": 0.5704,
+        "Macro_PR_AUC": 0.4037,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6391,
+            "PR_AUC": 0.9312,
+            "n_pos": 2984,
+            "pos_rate": 0.9026
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5394,
+            "PR_AUC": 0.2655,
+            "n_pos": 778,
+            "pos_rate": 0.2353
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.5879,
+            "PR_AUC": 0.1687,
+            "n_pos": 168,
+            "pos_rate": 0.0508
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5733,
+            "PR_AUC": 0.1703,
+            "n_pos": 486,
+            "pos_rate": 0.147
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5124,
+            "PR_AUC": 0.4829,
+            "n_pos": 1597,
+            "pos_rate": 0.4831
+          }
+        }
+      },
+      "Phys+ESM-XGB": {
+        "Macro_ROC_AUC": 0.5724,
+        "Macro_PR_AUC": 0.4045,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6495,
+            "PR_AUC": 0.9351,
+            "n_pos": 2984,
+            "pos_rate": 0.9026
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5516,
+            "PR_AUC": 0.2655,
+            "n_pos": 778,
+            "pos_rate": 0.2353
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.517,
+            "PR_AUC": 0.1338,
+            "n_pos": 168,
+            "pos_rate": 0.0508
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5724,
+            "PR_AUC": 0.1637,
+            "n_pos": 486,
+            "pos_rate": 0.147
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5715,
+            "PR_AUC": 0.5245,
+            "n_pos": 1597,
+            "pos_rate": 0.4831
+          }
+        }
+      },
+      "paired_bootstrap_vs_hadr": {
+        "RF-STL+Phys-kNN": {
+          "delta_PR_AUC": 0.0186,
+          "ci95_PR_AUC": [
+            0.0105,
+            0.027
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0204,
+          "ci95_ROC_AUC": [
+            0.0113,
+            0.029
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.001,
+          "p_boot_ROC_AUC_holm": 0.001
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.0178,
+          "ci95_PR_AUC": [
+            0.0079,
+            0.0276
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0184,
+          "ci95_ROC_AUC": [
+            0.0077,
+            0.0286
+          ],
+          "p_boot_ROC_AUC": 0.002,
+          "p_boot_PR_AUC_holm": 0.001,
+          "p_boot_ROC_AUC_holm": 0.002
+        }
+      }
+    },
+    "Low_Homology_lt60": {
+      "n_samples": 2447,
+      "HADR-AMP": {
+        "Macro_ROC_AUC": 0.5693,
+        "Macro_PR_AUC": 0.3968,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6403,
+            "PR_AUC": 0.9372,
+            "n_pos": 2203,
+            "pos_rate": 0.9003
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5112,
+            "PR_AUC": 0.2651,
+            "n_pos": 577,
+            "pos_rate": 0.2358
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.5797,
+            "PR_AUC": 0.0973,
+            "n_pos": 119,
+            "pos_rate": 0.0486
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.5923,
+            "PR_AUC": 0.2021,
+            "n_pos": 387,
+            "pos_rate": 0.1582
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.523,
+            "PR_AUC": 0.4822,
+            "n_pos": 1131,
+            "pos_rate": 0.4622
+          }
+        }
+      },
+      "RF-STL+Phys-kNN": {
+        "Macro_ROC_AUC": 0.5495,
+        "Macro_PR_AUC": 0.3849,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6207,
+            "PR_AUC": 0.9279,
+            "n_pos": 2203,
+            "pos_rate": 0.9003
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5139,
+            "PR_AUC": 0.2454,
+            "n_pos": 577,
+            "pos_rate": 0.2358
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.4918,
+            "PR_AUC": 0.0863,
+            "n_pos": 119,
+            "pos_rate": 0.0486
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.608,
+            "PR_AUC": 0.2041,
+            "n_pos": 387,
+            "pos_rate": 0.1582
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5128,
+            "PR_AUC": 0.4608,
+            "n_pos": 1131,
+            "pos_rate": 0.4622
+          }
+        }
+      },
+      "Phys+ESM-XGB": {
+        "Macro_ROC_AUC": 0.5535,
+        "Macro_PR_AUC": 0.3918,
+        "per_task": {
+          "Antibacterial": {
+            "ROC_AUC": 0.6386,
+            "PR_AUC": 0.9353,
+            "n_pos": 2203,
+            "pos_rate": 0.9003
+          },
+          "Antifungal": {
+            "ROC_AUC": 0.5335,
+            "PR_AUC": 0.2541,
+            "n_pos": 577,
+            "pos_rate": 0.2358
+          },
+          "Antiviral": {
+            "ROC_AUC": 0.4092,
+            "PR_AUC": 0.0591,
+            "n_pos": 119,
+            "pos_rate": 0.0486
+          },
+          "Anticancer": {
+            "ROC_AUC": 0.6135,
+            "PR_AUC": 0.2009,
+            "n_pos": 387,
+            "pos_rate": 0.1582
+          },
+          "MammalianCells": {
+            "ROC_AUC": 0.5728,
+            "PR_AUC": 0.5097,
+            "n_pos": 1131,
+            "pos_rate": 0.4622
+          }
+        }
+      },
+      "paired_bootstrap_vs_hadr": {
+        "RF-STL+Phys-kNN": {
+          "delta_PR_AUC": 0.0119,
+          "ci95_PR_AUC": [
+            0.0048,
+            0.0191
+          ],
+          "p_boot_PR_AUC": 0.001,
+          "delta_ROC_AUC": 0.0199,
+          "ci95_ROC_AUC": [
+            0.0089,
+            0.0314
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.002,
+          "p_boot_ROC_AUC_holm": 0.001
+        },
+        "Phys+ESM-XGB": {
+          "delta_PR_AUC": 0.005,
+          "ci95_PR_AUC": [
+            -0.0034,
+            0.014
+          ],
+          "p_boot_PR_AUC": 0.255,
+          "delta_ROC_AUC": 0.0158,
+          "ci95_ROC_AUC": [
+            0.0029,
+            0.0282
+          ],
+          "p_boot_ROC_AUC": 0.018,
+          "p_boot_PR_AUC_holm": 0.255,
+          "p_boot_ROC_AUC_holm": 0.018
+        }
+      }
+    }
+  }
+}

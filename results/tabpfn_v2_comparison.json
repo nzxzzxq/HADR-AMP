@@ -1,0 +1,3156 @@
+{
+  "protocol": {
+    "model_version": "TabPFN v2 (ModelVersion.V2, Apache-2.0 official weights)",
+    "fit_mode": "fit_preprocessors",
+    "inference_precision": "float16",
+    "n_estimators_per_seed": 1,
+    "train_subsample_per_seed": 1500,
+    "subsampling_note": "Unbiased uniform random subsample without replacement per seed inside each fold's 85% train split (preserving true class priors within 8 GB RTX 5070 Laptop VRAM, <=4.75 GB peak); 5-seed ensemble aggregates 5 independent TabPFN v2 estimators covering >81-91% of training rows.",
+    "chain_design": "Descending-prevalence binary-thresholded Classifier Chain (threshold fit on in-fold Y_val to prevent train/test exposure bias)",
+    "lp_design": "10-class Label Powerset (Top-9 frequent label combinations + Other with empirical conditional label-mean marginalization)",
+    "seeds": [
+      42,
+      1024,
+      2024,
+      2025,
+      2026
+    ],
+    "split_alignment": "Exact train_indices / val_indices loaded from results/exported_hadr_seed_preds_{ds}.npz",
+    "in_fold_preprocessing": "StandardScaler (288-D), Coarse 34-D (AAC-20 + Macro-14), and PCA(32)+PCA(32) fit strictly on each seed's full train_indices",
+    "variants": [
+      "TabPFN-v2-LP (34-D Coarse)",
+      "TabPFN-v2-LP (64-D Phys+ESM)",
+      "TabPFN-v2-CC (64-D Phys+ESM)"
+    ]
+  },
+  "benchmarks": {
+    "transimbamp": {
+      "unique_train_rows_covered_across_5seeds": 3903,
+      "train_coverage_frac_across_5seeds": 0.8603,
+      "models": {
+        "TabPFN-v2-LP (34-D Coarse)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.8655,
+            "Macro_PR_AUC": 0.6187,
+            "Macro_F1": 0.5553,
+            "Macro_MCC": 0.4677,
+            "Micro_PR_AUC": 0.8242,
+            "Hamming_Loss": 0.1387,
+            "LRAP": 0.8615
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0054,
+            "Macro_PR_AUC": 0.0072,
+            "Macro_F1": 0.0114,
+            "Macro_MCC": 0.018,
+            "Micro_PR_AUC": 0.0045,
+            "Hamming_Loss": 0.0039,
+            "LRAP": 0.0055
+          },
+          "ensemble_Macro_ROC_AUC": 0.88239,
+          "ensemble_Macro_PR_AUC": 0.648
+        },
+        "TabPFN-v2-LP (64-D Phys+ESM)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.8727,
+            "Macro_PR_AUC": 0.6176,
+            "Macro_F1": 0.5709,
+            "Macro_MCC": 0.4813,
+            "Micro_PR_AUC": 0.8294,
+            "Hamming_Loss": 0.1384,
+            "LRAP": 0.8684
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0037,
+            "Macro_PR_AUC": 0.0082,
+            "Macro_F1": 0.0095,
+            "Macro_MCC": 0.0109,
+            "Micro_PR_AUC": 0.0053,
+            "Hamming_Loss": 0.0063,
+            "LRAP": 0.0029
+          },
+          "ensemble_Macro_ROC_AUC": 0.88594,
+          "ensemble_Macro_PR_AUC": 0.6402
+        },
+        "TabPFN-v2-CC (64-D Phys+ESM)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.8414,
+            "Macro_PR_AUC": 0.5934,
+            "Macro_F1": 0.5468,
+            "Macro_MCC": 0.4632,
+            "Micro_PR_AUC": 0.7916,
+            "Hamming_Loss": 0.1404,
+            "LRAP": 0.8536
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0069,
+            "Macro_PR_AUC": 0.0027,
+            "Macro_F1": 0.0079,
+            "Macro_MCC": 0.0095,
+            "Micro_PR_AUC": 0.003,
+            "Hamming_Loss": 0.0056,
+            "LRAP": 0.0033
+          },
+          "ensemble_Macro_ROC_AUC": 0.87009,
+          "ensemble_Macro_PR_AUC": 0.6301
+        }
+      },
+      "paired_bootstrap_vs_HADR": {
+        "TabPFN-v2-LP (34-D Coarse)": {
+          "delta_PR_AUC": 0.0486,
+          "ci95_PR_AUC": [
+            0.0294,
+            0.0711
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0296,
+          "ci95_ROC_AUC": [
+            0.0199,
+            0.0397
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-LP (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.0564,
+          "ci95_PR_AUC": [
+            0.0349,
+            0.0773
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.026,
+          "ci95_ROC_AUC": [
+            0.0171,
+            0.0344
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-CC (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.0665,
+          "ci95_PR_AUC": [
+            0.0457,
+            0.0873
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0419,
+          "ci95_ROC_AUC": [
+            0.0318,
+            0.0522
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        }
+      },
+      "paired_bootstrap_Major5_vs_HADR": null
+    },
+    "multiamp": {
+      "unique_train_rows_covered_across_5seeds": 4634,
+      "train_coverage_frac_across_5seeds": 0.7523,
+      "models": {
+        "TabPFN-v2-LP (34-D Coarse)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.7875,
+            "Macro_PR_AUC": 0.5726,
+            "Macro_F1": 0.5283,
+            "Macro_MCC": 0.3626,
+            "Micro_PR_AUC": 0.8185,
+            "Hamming_Loss": 0.1873,
+            "LRAP": 0.8939,
+            "Major5_Macro_ROC_AUC": 0.8144,
+            "Major5_Macro_PR_AUC": 0.6742
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0169,
+            "Macro_PR_AUC": 0.0182,
+            "Macro_F1": 0.0103,
+            "Macro_MCC": 0.0204,
+            "Micro_PR_AUC": 0.0135,
+            "Hamming_Loss": 0.0139,
+            "LRAP": 0.009,
+            "Major5_Macro_ROC_AUC": 0.0136,
+            "Major5_Macro_PR_AUC": 0.019
+          },
+          "ensemble_Macro_ROC_AUC": 0.83155,
+          "ensemble_Macro_PR_AUC": 0.61983
+        },
+        "TabPFN-v2-LP (64-D Phys+ESM)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.7837,
+            "Macro_PR_AUC": 0.5597,
+            "Macro_F1": 0.5308,
+            "Macro_MCC": 0.3644,
+            "Micro_PR_AUC": 0.8112,
+            "Hamming_Loss": 0.1915,
+            "LRAP": 0.8944,
+            "Major5_Macro_ROC_AUC": 0.8094,
+            "Major5_Macro_PR_AUC": 0.6595
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0117,
+            "Macro_PR_AUC": 0.0126,
+            "Macro_F1": 0.006,
+            "Macro_MCC": 0.0092,
+            "Micro_PR_AUC": 0.006,
+            "Hamming_Loss": 0.0155,
+            "LRAP": 0.004,
+            "Major5_Macro_ROC_AUC": 0.0063,
+            "Major5_Macro_PR_AUC": 0.0122
+          },
+          "ensemble_Macro_ROC_AUC": 0.81887,
+          "ensemble_Macro_PR_AUC": 0.59622
+        },
+        "TabPFN-v2-CC (64-D Phys+ESM)": {
+          "5seed_mean": {
+            "Macro_ROC_AUC": 0.7277,
+            "Macro_PR_AUC": 0.5108,
+            "Macro_F1": 0.5105,
+            "Macro_MCC": 0.3489,
+            "Micro_PR_AUC": 0.787,
+            "Hamming_Loss": 0.2012,
+            "LRAP": 0.8839,
+            "Major5_Macro_ROC_AUC": 0.7658,
+            "Major5_Macro_PR_AUC": 0.6063
+          },
+          "5seed_std": {
+            "Macro_ROC_AUC": 0.0052,
+            "Macro_PR_AUC": 0.0036,
+            "Macro_F1": 0.0051,
+            "Macro_MCC": 0.0102,
+            "Micro_PR_AUC": 0.0044,
+            "Hamming_Loss": 0.0223,
+            "LRAP": 0.0026,
+            "Major5_Macro_ROC_AUC": 0.0056,
+            "Major5_Macro_PR_AUC": 0.0066
+          },
+          "ensemble_Macro_ROC_AUC": 0.75795,
+          "ensemble_Macro_PR_AUC": 0.55354
+        }
+      },
+      "paired_bootstrap_vs_HADR": {
+        "TabPFN-v2-LP (34-D Coarse)": {
+          "delta_PR_AUC": 0.1019,
+          "ci95_PR_AUC": [
+            0.0688,
+            0.1393
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0508,
+          "ci95_ROC_AUC": [
+            0.0247,
+            0.0774
+          ],
+          "p_boot_ROC_AUC": 0.001,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-LP (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.1255,
+          "ci95_PR_AUC": [
+            0.0873,
+            0.1622
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0635,
+          "ci95_ROC_AUC": [
+            0.0368,
+            0.0894
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-CC (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.1682,
+          "ci95_PR_AUC": [
+            0.1337,
+            0.2075
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.1244,
+          "ci95_ROC_AUC": [
+            0.0956,
+            0.1549
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        }
+      },
+      "paired_bootstrap_Major5_vs_HADR": {
+        "TabPFN-v2-LP (34-D Coarse)": {
+          "delta_PR_AUC": 0.1014,
+          "ci95_PR_AUC": [
+            0.0763,
+            0.1249
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0589,
+          "ci95_ROC_AUC": [
+            0.0457,
+            0.0727
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-LP (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.1301,
+          "ci95_PR_AUC": [
+            0.1016,
+            0.1526
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.0684,
+          "ci95_ROC_AUC": [
+            0.0527,
+            0.0839
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        },
+        "TabPFN-v2-CC (64-D Phys+ESM)": {
+          "delta_PR_AUC": 0.1693,
+          "ci95_PR_AUC": [
+            0.1379,
+            0.195
+          ],
+          "p_boot_PR_AUC": 0.0005,
+          "delta_ROC_AUC": 0.097,
+          "ci95_ROC_AUC": [
+            0.0787,
+            0.1163
+          ],
+          "p_boot_ROC_AUC": 0.0005,
+          "p_boot_PR_AUC_holm": 0.0015,
+          "p_boot_ROC_AUC_holm": 0.0015
+        }
+      }
+    }
+  },
+  "escape_external": {
+    "multiamp": {
+      "Exact_Dedup_All": {
+        "n_samples": 2943,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7774,
+            "Macro3_PR_AUC": 0.5919,
+            "Macro4_ROC_AUC": 0.7058,
+            "Macro4_PR_AUC": 0.4512,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8206,
+                "PR_AUC": 0.9684
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.6427,
+                "PR_AUC": 0.3426
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8689,
+                "PR_AUC": 0.4646
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4909,
+                "PR_AUC": 0.0292
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7445,
+            "Macro3_PR_AUC": 0.5374,
+            "Macro4_ROC_AUC": 0.7023,
+            "Macro4_PR_AUC": 0.4057,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7984,
+                "PR_AUC": 0.9658
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5792,
+                "PR_AUC": 0.2663
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8559,
+                "PR_AUC": 0.3803
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5756,
+                "PR_AUC": 0.0103
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7468,
+            "Macro3_PR_AUC": 0.5285,
+            "Macro4_ROC_AUC": 0.6124,
+            "Macro4_PR_AUC": 0.4005,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8194,
+                "PR_AUC": 0.9696
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5591,
+                "PR_AUC": 0.2656
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8618,
+                "PR_AUC": 0.3503
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2091,
+                "PR_AUC": 0.0163
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.696,
+            "Macro3_PR_AUC": 0.5016,
+            "Macro4_ROC_AUC": 0.618,
+            "Macro4_PR_AUC": 0.3778,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8148,
+                "PR_AUC": 0.9693
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.568,
+                "PR_AUC": 0.2549
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.7052,
+                "PR_AUC": 0.2807
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3838,
+                "PR_AUC": 0.0063
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0544,
+            "ci95_PR_AUC": [
+              0.0337,
+              0.0737
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0329,
+            "ci95_ROC_AUC": [
+              0.0191,
+              0.0468
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0633,
+            "ci95_PR_AUC": [
+              0.0423,
+              0.0831
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0306,
+            "ci95_ROC_AUC": [
+              0.0194,
+              0.0429
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0902,
+            "ci95_PR_AUC": [
+              0.0664,
+              0.111
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0814,
+            "ci95_ROC_AUC": [
+              0.0646,
+              0.099
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0455,
+            "ci95_PR_AUC": [
+              0.0277,
+              0.0736
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0035,
+            "ci95_ROC_AUC": [
+              -0.022,
+              0.0291
+            ],
+            "p_boot_ROC_AUC": 0.783,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.783
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0507,
+            "ci95_PR_AUC": [
+              0.0314,
+              0.072
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0934,
+            "ci95_ROC_AUC": [
+              0.0707,
+              0.1172
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0734,
+            "ci95_PR_AUC": [
+              0.0539,
+              0.1025
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0878,
+            "ci95_ROC_AUC": [
+              0.058,
+              0.1184
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        }
+      },
+      "Low_Similarity_le80_gapless": {
+        "n_samples": 2203,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7406,
+            "Macro3_PR_AUC": 0.5115,
+            "Macro4_ROC_AUC": 0.6644,
+            "Macro4_PR_AUC": 0.3854,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8004,
+                "PR_AUC": 0.9654
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5768,
+                "PR_AUC": 0.253
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8448,
+                "PR_AUC": 0.316
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4357,
+                "PR_AUC": 0.0072
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7315,
+            "Macro3_PR_AUC": 0.4903,
+            "Macro4_ROC_AUC": 0.6864,
+            "Macro4_PR_AUC": 0.3699,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8008,
+                "PR_AUC": 0.9706
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5471,
+                "PR_AUC": 0.2307
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8466,
+                "PR_AUC": 0.2695
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5513,
+                "PR_AUC": 0.0089
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7294,
+            "Macro3_PR_AUC": 0.5003,
+            "Macro4_ROC_AUC": 0.5805,
+            "Macro4_PR_AUC": 0.3766,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8112,
+                "PR_AUC": 0.9695
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.521,
+                "PR_AUC": 0.2331
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.856,
+                "PR_AUC": 0.2983
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1338,
+                "PR_AUC": 0.0056
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6662,
+            "Macro3_PR_AUC": 0.4738,
+            "Macro4_ROC_AUC": 0.5705,
+            "Macro4_PR_AUC": 0.3567,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8023,
+                "PR_AUC": 0.9677
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5254,
+                "PR_AUC": 0.226
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6709,
+                "PR_AUC": 0.2277
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2837,
+                "PR_AUC": 0.0055
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0212,
+            "ci95_PR_AUC": [
+              0.0018,
+              0.0416
+            ],
+            "p_boot_PR_AUC": 0.028,
+            "delta_ROC_AUC": 0.0091,
+            "ci95_ROC_AUC": [
+              -0.007,
+              0.0259
+            ],
+            "p_boot_ROC_AUC": 0.272,
+            "p_boot_PR_AUC_holm": 0.056,
+            "p_boot_ROC_AUC_holm": 0.272
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0111,
+            "ci95_PR_AUC": [
+              -0.0094,
+              0.0307
+            ],
+            "p_boot_PR_AUC": 0.284,
+            "delta_ROC_AUC": 0.0112,
+            "ci95_ROC_AUC": [
+              -0.0034,
+              0.0255
+            ],
+            "p_boot_ROC_AUC": 0.13,
+            "p_boot_PR_AUC_holm": 0.284,
+            "p_boot_ROC_AUC_holm": 0.26
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0377,
+            "ci95_PR_AUC": [
+              0.0149,
+              0.0579
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0745,
+            "ci95_ROC_AUC": [
+              0.0543,
+              0.0956
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.003,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0155,
+            "ci95_PR_AUC": [
+              0.001,
+              0.0306
+            ],
+            "p_boot_PR_AUC": 0.032,
+            "delta_ROC_AUC": -0.022,
+            "ci95_ROC_AUC": [
+              -0.0519,
+              0.0069
+            ],
+            "p_boot_ROC_AUC": 0.14,
+            "p_boot_PR_AUC_holm": 0.064,
+            "p_boot_ROC_AUC_holm": 0.14
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0088,
+            "ci95_PR_AUC": [
+              -0.0067,
+              0.0235
+            ],
+            "p_boot_PR_AUC": 0.27,
+            "delta_ROC_AUC": 0.0839,
+            "ci95_ROC_AUC": [
+              0.0581,
+              0.1103
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.27,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0287,
+            "ci95_PR_AUC": [
+              0.0119,
+              0.0437
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0939,
+            "ci95_ROC_AUC": [
+              0.0562,
+              0.1312
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.003,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        }
+      },
+      "Low_Similarity_le60_gapless": {
+        "n_samples": 1491,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7138,
+            "Macro3_PR_AUC": 0.4928,
+            "Macro4_ROC_AUC": 0.6354,
+            "Macro4_PR_AUC": 0.3722,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7833,
+                "PR_AUC": 0.9526
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5507,
+                "PR_AUC": 0.2316
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8074,
+                "PR_AUC": 0.2943
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4003,
+                "PR_AUC": 0.0103
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7038,
+            "Macro3_PR_AUC": 0.4801,
+            "Macro4_ROC_AUC": 0.6613,
+            "Macro4_PR_AUC": 0.3632,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7694,
+                "PR_AUC": 0.9553
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5352,
+                "PR_AUC": 0.2257
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8069,
+                "PR_AUC": 0.2592
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5338,
+                "PR_AUC": 0.0127
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7015,
+            "Macro3_PR_AUC": 0.4911,
+            "Macro4_ROC_AUC": 0.5621,
+            "Macro4_PR_AUC": 0.3705,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7925,
+                "PR_AUC": 0.9592
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.4916,
+                "PR_AUC": 0.2201
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8203,
+                "PR_AUC": 0.294
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1438,
+                "PR_AUC": 0.0086
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6461,
+            "Macro3_PR_AUC": 0.4665,
+            "Macro4_ROC_AUC": 0.5679,
+            "Macro4_PR_AUC": 0.3521,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7862,
+                "PR_AUC": 0.957
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.4899,
+                "PR_AUC": 0.2043
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6621,
+                "PR_AUC": 0.2383
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3333,
+                "PR_AUC": 0.0088
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0128,
+            "ci95_PR_AUC": [
+              -0.0064,
+              0.0327
+            ],
+            "p_boot_PR_AUC": 0.205,
+            "delta_ROC_AUC": 0.01,
+            "ci95_ROC_AUC": [
+              -0.0108,
+              0.0295
+            ],
+            "p_boot_ROC_AUC": 0.341,
+            "p_boot_PR_AUC_holm": 0.41,
+            "p_boot_ROC_AUC_holm": 0.341
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0018,
+            "ci95_PR_AUC": [
+              -0.0191,
+              0.0228
+            ],
+            "p_boot_PR_AUC": 0.931,
+            "delta_ROC_AUC": 0.0123,
+            "ci95_ROC_AUC": [
+              -0.0038,
+              0.0285
+            ],
+            "p_boot_ROC_AUC": 0.145,
+            "p_boot_PR_AUC_holm": 0.931,
+            "p_boot_ROC_AUC_holm": 0.29
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0263,
+            "ci95_PR_AUC": [
+              0.0045,
+              0.0469
+            ],
+            "p_boot_PR_AUC": 0.018,
+            "delta_ROC_AUC": 0.0677,
+            "ci95_ROC_AUC": [
+              0.0457,
+              0.0907
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.054,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.009,
+            "ci95_PR_AUC": [
+              -0.0057,
+              0.0239
+            ],
+            "p_boot_PR_AUC": 0.232,
+            "delta_ROC_AUC": -0.0259,
+            "ci95_ROC_AUC": [
+              -0.06,
+              0.0068
+            ],
+            "p_boot_ROC_AUC": 0.123,
+            "p_boot_PR_AUC_holm": 0.464,
+            "p_boot_ROC_AUC_holm": 0.123
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0017,
+            "ci95_PR_AUC": [
+              -0.0142,
+              0.0173
+            ],
+            "p_boot_PR_AUC": 0.906,
+            "delta_ROC_AUC": 0.0734,
+            "ci95_ROC_AUC": [
+              0.0467,
+              0.1027
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.906,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0201,
+            "ci95_PR_AUC": [
+              0.0043,
+              0.0356
+            ],
+            "p_boot_PR_AUC": 0.017,
+            "delta_ROC_AUC": 0.0675,
+            "ci95_ROC_AUC": [
+              0.0263,
+              0.1084
+            ],
+            "p_boot_ROC_AUC": 0.001,
+            "p_boot_PR_AUC_holm": 0.051,
+            "p_boot_ROC_AUC_holm": 0.002
+          }
+        }
+      },
+      "Strict_Gapped_NW_global_le80": {
+        "n_samples": 2279,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.744,
+            "Macro3_PR_AUC": 0.52,
+            "Macro4_ROC_AUC": 0.6715,
+            "Macro4_PR_AUC": 0.3919,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8065,
+                "PR_AUC": 0.9668
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5755,
+                "PR_AUC": 0.242
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8501,
+                "PR_AUC": 0.3512
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.454,
+                "PR_AUC": 0.0076
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7356,
+            "Macro3_PR_AUC": 0.4945,
+            "Macro4_ROC_AUC": 0.6927,
+            "Macro4_PR_AUC": 0.3732,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8096,
+                "PR_AUC": 0.9722
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5459,
+                "PR_AUC": 0.2237
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8512,
+                "PR_AUC": 0.2877
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5639,
+                "PR_AUC": 0.0093
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7325,
+            "Macro3_PR_AUC": 0.5029,
+            "Macro4_ROC_AUC": 0.5849,
+            "Macro4_PR_AUC": 0.3787,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8174,
+                "PR_AUC": 0.9707
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5207,
+                "PR_AUC": 0.2281
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8595,
+                "PR_AUC": 0.31
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1418,
+                "PR_AUC": 0.0058
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6681,
+            "Macro3_PR_AUC": 0.475,
+            "Macro4_ROC_AUC": 0.5783,
+            "Macro4_PR_AUC": 0.3577,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8072,
+                "PR_AUC": 0.9686
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5253,
+                "PR_AUC": 0.2202
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6717,
+                "PR_AUC": 0.2363
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.309,
+                "PR_AUC": 0.0059
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0255,
+            "ci95_PR_AUC": [
+              0.0049,
+              0.0435
+            ],
+            "p_boot_PR_AUC": 0.017,
+            "delta_ROC_AUC": 0.0084,
+            "ci95_ROC_AUC": [
+              -0.0084,
+              0.0246
+            ],
+            "p_boot_ROC_AUC": 0.297,
+            "p_boot_PR_AUC_holm": 0.034,
+            "p_boot_ROC_AUC_holm": 0.297
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0171,
+            "ci95_PR_AUC": [
+              -0.0052,
+              0.0375
+            ],
+            "p_boot_PR_AUC": 0.125,
+            "delta_ROC_AUC": 0.0115,
+            "ci95_ROC_AUC": [
+              -0.0024,
+              0.0256
+            ],
+            "p_boot_ROC_AUC": 0.1,
+            "p_boot_PR_AUC_holm": 0.125,
+            "p_boot_ROC_AUC_holm": 0.2
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.045,
+            "ci95_PR_AUC": [
+              0.0225,
+              0.0657
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0759,
+            "ci95_ROC_AUC": [
+              0.0559,
+              0.0964
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.003,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0187,
+            "ci95_PR_AUC": [
+              0.0031,
+              0.0323
+            ],
+            "p_boot_PR_AUC": 0.02,
+            "delta_ROC_AUC": -0.0211,
+            "ci95_ROC_AUC": [
+              -0.0502,
+              0.0072
+            ],
+            "p_boot_ROC_AUC": 0.129,
+            "p_boot_PR_AUC_holm": 0.04,
+            "p_boot_ROC_AUC_holm": 0.129
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0132,
+            "ci95_PR_AUC": [
+              -0.0033,
+              0.0286
+            ],
+            "p_boot_PR_AUC": 0.116,
+            "delta_ROC_AUC": 0.0867,
+            "ci95_ROC_AUC": [
+              0.0613,
+              0.112
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.116,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0342,
+            "ci95_PR_AUC": [
+              0.0173,
+              0.0497
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0932,
+            "ci95_ROC_AUC": [
+              0.0551,
+              0.1294
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        }
+      },
+      "Strict_Gapped_NW_global_le60": {
+        "n_samples": 1523,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7193,
+            "Macro3_PR_AUC": 0.4917,
+            "Macro4_ROC_AUC": 0.6409,
+            "Macro4_PR_AUC": 0.3713,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.785,
+                "PR_AUC": 0.9555
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5572,
+                "PR_AUC": 0.239
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8157,
+                "PR_AUC": 0.2805
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4057,
+                "PR_AUC": 0.01
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7053,
+            "Macro3_PR_AUC": 0.4801,
+            "Macro4_ROC_AUC": 0.6634,
+            "Macro4_PR_AUC": 0.3632,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7704,
+                "PR_AUC": 0.9569
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5284,
+                "PR_AUC": 0.2273
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8172,
+                "PR_AUC": 0.256
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5375,
+                "PR_AUC": 0.0126
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7061,
+            "Macro3_PR_AUC": 0.4915,
+            "Macro4_ROC_AUC": 0.5658,
+            "Macro4_PR_AUC": 0.3707,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7904,
+                "PR_AUC": 0.9593
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.4971,
+                "PR_AUC": 0.227
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8308,
+                "PR_AUC": 0.2881
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.145,
+                "PR_AUC": 0.0085
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6485,
+            "Macro3_PR_AUC": 0.4641,
+            "Macro4_ROC_AUC": 0.5685,
+            "Macro4_PR_AUC": 0.3502,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7836,
+                "PR_AUC": 0.9577
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.4914,
+                "PR_AUC": 0.2072
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6706,
+                "PR_AUC": 0.2272
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3285,
+                "PR_AUC": 0.0086
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0116,
+            "ci95_PR_AUC": [
+              -0.0063,
+              0.0312
+            ],
+            "p_boot_PR_AUC": 0.251,
+            "delta_ROC_AUC": 0.014,
+            "ci95_ROC_AUC": [
+              -0.0071,
+              0.0346
+            ],
+            "p_boot_ROC_AUC": 0.194,
+            "p_boot_PR_AUC_holm": 0.502,
+            "p_boot_ROC_AUC_holm": 0.254
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0002,
+            "ci95_PR_AUC": [
+              -0.0188,
+              0.0191
+            ],
+            "p_boot_PR_AUC": 0.994,
+            "delta_ROC_AUC": 0.0132,
+            "ci95_ROC_AUC": [
+              -0.0035,
+              0.0294
+            ],
+            "p_boot_ROC_AUC": 0.127,
+            "p_boot_PR_AUC_holm": 0.994,
+            "p_boot_ROC_AUC_holm": 0.254
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0276,
+            "ci95_PR_AUC": [
+              0.007,
+              0.0467
+            ],
+            "p_boot_PR_AUC": 0.01,
+            "delta_ROC_AUC": 0.0708,
+            "ci95_ROC_AUC": [
+              0.0477,
+              0.0927
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.03,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0081,
+            "ci95_PR_AUC": [
+              -0.0057,
+              0.0225
+            ],
+            "p_boot_PR_AUC": 0.298,
+            "delta_ROC_AUC": -0.0225,
+            "ci95_ROC_AUC": [
+              -0.055,
+              0.0102
+            ],
+            "p_boot_ROC_AUC": 0.151,
+            "p_boot_PR_AUC_holm": 0.596,
+            "p_boot_ROC_AUC_holm": 0.151
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0006,
+            "ci95_PR_AUC": [
+              -0.0139,
+              0.0147
+            ],
+            "p_boot_PR_AUC": 0.983,
+            "delta_ROC_AUC": 0.0751,
+            "ci95_ROC_AUC": [
+              0.0487,
+              0.1036
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.983,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0211,
+            "ci95_PR_AUC": [
+              0.0059,
+              0.0355
+            ],
+            "p_boot_PR_AUC": 0.009,
+            "delta_ROC_AUC": 0.0724,
+            "ci95_ROC_AUC": [
+              0.0329,
+              0.1129
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.027,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        }
+      },
+      "Strict_Gapped_NW_cov80_le80": {
+        "n_samples": 2074,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7353,
+            "Macro3_PR_AUC": 0.5094,
+            "Macro4_ROC_AUC": 0.6587,
+            "Macro4_PR_AUC": 0.3839,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7947,
+                "PR_AUC": 0.9625
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5705,
+                "PR_AUC": 0.2498
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8408,
+                "PR_AUC": 0.3159
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4288,
+                "PR_AUC": 0.0076
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7263,
+            "Macro3_PR_AUC": 0.4892,
+            "Macro4_ROC_AUC": 0.6828,
+            "Macro4_PR_AUC": 0.3693,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7963,
+                "PR_AUC": 0.9686
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5407,
+                "PR_AUC": 0.2305
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8417,
+                "PR_AUC": 0.2686
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.5526,
+                "PR_AUC": 0.0095
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7255,
+            "Macro3_PR_AUC": 0.4999,
+            "Macro4_ROC_AUC": 0.5785,
+            "Macro4_PR_AUC": 0.3765,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.8088,
+                "PR_AUC": 0.9678
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5144,
+                "PR_AUC": 0.2328
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8533,
+                "PR_AUC": 0.2991
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1374,
+                "PR_AUC": 0.0062
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6622,
+            "Macro3_PR_AUC": 0.4729,
+            "Macro4_ROC_AUC": 0.5686,
+            "Macro4_PR_AUC": 0.3562,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7993,
+                "PR_AUC": 0.9658
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5166,
+                "PR_AUC": 0.2236
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6709,
+                "PR_AUC": 0.2294
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2878,
+                "PR_AUC": 0.0059
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0202,
+            "ci95_PR_AUC": [
+              0.0014,
+              0.0406
+            ],
+            "p_boot_PR_AUC": 0.038,
+            "delta_ROC_AUC": 0.0091,
+            "ci95_ROC_AUC": [
+              -0.0075,
+              0.0269
+            ],
+            "p_boot_ROC_AUC": 0.277,
+            "p_boot_PR_AUC_holm": 0.076,
+            "p_boot_ROC_AUC_holm": 0.35
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0095,
+            "ci95_PR_AUC": [
+              -0.0106,
+              0.0297
+            ],
+            "p_boot_PR_AUC": 0.358,
+            "delta_ROC_AUC": 0.0098,
+            "ci95_ROC_AUC": [
+              -0.0043,
+              0.0237
+            ],
+            "p_boot_ROC_AUC": 0.175,
+            "p_boot_PR_AUC_holm": 0.358,
+            "p_boot_ROC_AUC_holm": 0.35
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0365,
+            "ci95_PR_AUC": [
+              0.015,
+              0.0574
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0731,
+            "ci95_ROC_AUC": [
+              0.0531,
+              0.0936
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.003,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0146,
+            "ci95_PR_AUC": [
+              0.0004,
+              0.03
+            ],
+            "p_boot_PR_AUC": 0.045,
+            "delta_ROC_AUC": -0.0241,
+            "ci95_ROC_AUC": [
+              -0.0541,
+              0.0063
+            ],
+            "p_boot_ROC_AUC": 0.117,
+            "p_boot_PR_AUC_holm": 0.09,
+            "p_boot_ROC_AUC_holm": 0.117
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0075,
+            "ci95_PR_AUC": [
+              -0.0074,
+              0.0225
+            ],
+            "p_boot_PR_AUC": 0.345,
+            "delta_ROC_AUC": 0.0802,
+            "ci95_ROC_AUC": [
+              0.055,
+              0.1074
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.345,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0278,
+            "ci95_PR_AUC": [
+              0.0119,
+              0.0435
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0901,
+            "ci95_ROC_AUC": [
+              0.053,
+              0.1275
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        }
+      },
+      "Official_Test_tab": {
+        "n_samples": 581,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7729,
+            "Macro3_PR_AUC": 0.592,
+            "Macro4_ROC_AUC": 0.6492,
+            "Macro4_PR_AUC": 0.4448,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7717,
+                "PR_AUC": 0.9477
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.6489,
+                "PR_AUC": 0.3349
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8979,
+                "PR_AUC": 0.4932
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2781,
+                "PR_AUC": 0.0035
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7263,
+            "Macro3_PR_AUC": 0.5227,
+            "Macro4_ROC_AUC": 0.6265,
+            "Macro4_PR_AUC": 0.393,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7521,
+                "PR_AUC": 0.9494
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5775,
+                "PR_AUC": 0.2641
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8493,
+                "PR_AUC": 0.3545
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3273,
+                "PR_AUC": 0.0038
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7403,
+            "Macro3_PR_AUC": 0.5203,
+            "Macro4_ROC_AUC": 0.591,
+            "Macro4_PR_AUC": 0.3909,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7984,
+                "PR_AUC": 0.9625
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5473,
+                "PR_AUC": 0.261
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8751,
+                "PR_AUC": 0.3373
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1434,
+                "PR_AUC": 0.003
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.657,
+            "Macro3_PR_AUC": 0.4739,
+            "Macro4_ROC_AUC": 0.6093,
+            "Macro4_PR_AUC": 0.357,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7876,
+                "PR_AUC": 0.9596
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5279,
+                "PR_AUC": 0.2379
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.6554,
+                "PR_AUC": 0.2243
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4663,
+                "PR_AUC": 0.006
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0693,
+            "ci95_PR_AUC": [
+              0.0238,
+              0.11
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0466,
+            "ci95_ROC_AUC": [
+              0.0164,
+              0.0778
+            ],
+            "p_boot_ROC_AUC": 0.002,
+            "p_boot_PR_AUC_holm": 0.002,
+            "p_boot_ROC_AUC_holm": 0.004
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0717,
+            "ci95_PR_AUC": [
+              0.0207,
+              0.1124
+            ],
+            "p_boot_PR_AUC": 0.004,
+            "delta_ROC_AUC": 0.0326,
+            "ci95_ROC_AUC": [
+              0.0044,
+              0.0593
+            ],
+            "p_boot_ROC_AUC": 0.02,
+            "p_boot_PR_AUC_holm": 0.004,
+            "p_boot_ROC_AUC_holm": 0.02
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.118,
+            "ci95_PR_AUC": [
+              0.065,
+              0.1598
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.1159,
+            "ci95_ROC_AUC": [
+              0.0751,
+              0.1572
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0519,
+            "ci95_PR_AUC": [
+              0.0183,
+              0.0925
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0226,
+            "ci95_ROC_AUC": [
+              -0.0176,
+              0.066
+            ],
+            "p_boot_ROC_AUC": 0.318,
+            "p_boot_PR_AUC_holm": 0.002,
+            "p_boot_ROC_AUC_holm": 0.636
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0539,
+            "ci95_PR_AUC": [
+              0.0159,
+              0.0915
+            ],
+            "p_boot_PR_AUC": 0.003,
+            "delta_ROC_AUC": 0.0581,
+            "ci95_ROC_AUC": [
+              0.0196,
+              0.0933
+            ],
+            "p_boot_ROC_AUC": 0.004,
+            "p_boot_PR_AUC_holm": 0.003,
+            "p_boot_ROC_AUC_holm": 0.012
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0879,
+            "ci95_PR_AUC": [
+              0.0481,
+              0.1376
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0398,
+            "ci95_ROC_AUC": [
+              -0.0798,
+              0.1632
+            ],
+            "p_boot_ROC_AUC": 0.594,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.636
+          }
+        }
+      }
+    },
+    "transimbamp": {
+      "Exact_Dedup_All": {
+        "n_samples": 2943,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7371,
+            "Macro3_PR_AUC": 0.5569,
+            "Macro4_ROC_AUC": 0.6728,
+            "Macro4_PR_AUC": 0.4197,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7681,
+                "PR_AUC": 0.9602
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5875,
+                "PR_AUC": 0.2839
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8556,
+                "PR_AUC": 0.4267
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4801,
+                "PR_AUC": 0.0078
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.7076,
+            "Macro3_PR_AUC": 0.5408,
+            "Macro4_ROC_AUC": 0.6553,
+            "Macro4_PR_AUC": 0.4082,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7235,
+                "PR_AUC": 0.9509
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5689,
+                "PR_AUC": 0.263
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8303,
+                "PR_AUC": 0.4085
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4984,
+                "PR_AUC": 0.0104
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7063,
+            "Macro3_PR_AUC": 0.5129,
+            "Macro4_ROC_AUC": 0.6065,
+            "Macro4_PR_AUC": 0.3863,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7432,
+                "PR_AUC": 0.9555
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5499,
+                "PR_AUC": 0.2548
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8257,
+                "PR_AUC": 0.3285
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3071,
+                "PR_AUC": 0.0063
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7088,
+            "Macro3_PR_AUC": 0.5272,
+            "Macro4_ROC_AUC": 0.6423,
+            "Macro4_PR_AUC": 0.3972,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.73,
+                "PR_AUC": 0.9555
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5573,
+                "PR_AUC": 0.2559
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.839,
+                "PR_AUC": 0.3703
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4428,
+                "PR_AUC": 0.0071
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0161,
+            "ci95_PR_AUC": [
+              -0.0055,
+              0.0372
+            ],
+            "p_boot_PR_AUC": 0.131,
+            "delta_ROC_AUC": 0.0295,
+            "ci95_ROC_AUC": [
+              0.0151,
+              0.0437
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.131,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.044,
+            "ci95_PR_AUC": [
+              0.0266,
+              0.0622
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0308,
+            "ci95_ROC_AUC": [
+              0.0172,
+              0.0443
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0297,
+            "ci95_PR_AUC": [
+              0.0104,
+              0.0488
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0283,
+            "ci95_ROC_AUC": [
+              0.0153,
+              0.0414
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.002,
+            "p_boot_ROC_AUC_holm": 0.0015
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0115,
+            "ci95_PR_AUC": [
+              -0.0049,
+              0.0268
+            ],
+            "p_boot_PR_AUC": 0.184,
+            "delta_ROC_AUC": 0.0175,
+            "ci95_ROC_AUC": [
+              -0.0151,
+              0.051
+            ],
+            "p_boot_ROC_AUC": 0.308,
+            "p_boot_PR_AUC_holm": 0.184,
+            "p_boot_ROC_AUC_holm": 0.308
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0334,
+            "ci95_PR_AUC": [
+              0.0202,
+              0.047
+            ],
+            "p_boot_PR_AUC": 0.0005,
+            "delta_ROC_AUC": 0.0664,
+            "ci95_ROC_AUC": [
+              0.0345,
+              0.0998
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.0015,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0224,
+            "ci95_PR_AUC": [
+              0.0079,
+              0.0369
+            ],
+            "p_boot_PR_AUC": 0.001,
+            "delta_ROC_AUC": 0.0306,
+            "ci95_ROC_AUC": [
+              0.0064,
+              0.0561
+            ],
+            "p_boot_ROC_AUC": 0.015,
+            "p_boot_PR_AUC_holm": 0.002,
+            "p_boot_ROC_AUC_holm": 0.03
+          }
+        }
+      },
+      "Low_Similarity_le80_gapless": {
+        "n_samples": 2203,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7098,
+            "Macro3_PR_AUC": 0.5059,
+            "Macro4_ROC_AUC": 0.6404,
+            "Macro4_PR_AUC": 0.3813,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7419,
+                "PR_AUC": 0.9576
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5475,
+                "PR_AUC": 0.2442
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.84,
+                "PR_AUC": 0.3159
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.432,
+                "PR_AUC": 0.0074
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6907,
+            "Macro3_PR_AUC": 0.5064,
+            "Macro4_ROC_AUC": 0.6374,
+            "Macro4_PR_AUC": 0.3817,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6849,
+                "PR_AUC": 0.9449
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5672,
+                "PR_AUC": 0.2368
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8202,
+                "PR_AUC": 0.3374
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4773,
+                "PR_AUC": 0.0078
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7078,
+            "Macro3_PR_AUC": 0.4948,
+            "Macro4_ROC_AUC": 0.5789,
+            "Macro4_PR_AUC": 0.3724,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7318,
+                "PR_AUC": 0.955
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5561,
+                "PR_AUC": 0.2412
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8355,
+                "PR_AUC": 0.2883
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.192,
+                "PR_AUC": 0.0051
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6994,
+            "Macro3_PR_AUC": 0.5059,
+            "Macro4_ROC_AUC": 0.6251,
+            "Macro4_PR_AUC": 0.3811,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7122,
+                "PR_AUC": 0.9533
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5491,
+                "PR_AUC": 0.2363
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.837,
+                "PR_AUC": 0.3281
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4021,
+                "PR_AUC": 0.0067
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0005,
+            "ci95_PR_AUC": [
+              -0.0249,
+              0.0238
+            ],
+            "p_boot_PR_AUC": 1.0,
+            "delta_ROC_AUC": 0.0191,
+            "ci95_ROC_AUC": [
+              -0.0015,
+              0.0393
+            ],
+            "p_boot_ROC_AUC": 0.067,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.201
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0111,
+            "ci95_PR_AUC": [
+              -0.0057,
+              0.029
+            ],
+            "p_boot_PR_AUC": 0.221,
+            "delta_ROC_AUC": 0.002,
+            "ci95_ROC_AUC": [
+              -0.0133,
+              0.0164
+            ],
+            "p_boot_ROC_AUC": 0.778,
+            "p_boot_PR_AUC_holm": 0.663,
+            "p_boot_ROC_AUC_holm": 0.778
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0,
+            "ci95_PR_AUC": [
+              -0.0206,
+              0.0205
+            ],
+            "p_boot_PR_AUC": 0.99,
+            "delta_ROC_AUC": 0.0104,
+            "ci95_ROC_AUC": [
+              -0.0059,
+              0.0265
+            ],
+            "p_boot_ROC_AUC": 0.241,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.482
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0005,
+            "ci95_PR_AUC": [
+              -0.0187,
+              0.018
+            ],
+            "p_boot_PR_AUC": 0.988,
+            "delta_ROC_AUC": 0.003,
+            "ci95_ROC_AUC": [
+              -0.044,
+              0.0449
+            ],
+            "p_boot_ROC_AUC": 0.907,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.907
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0089,
+            "ci95_PR_AUC": [
+              -0.0035,
+              0.0223
+            ],
+            "p_boot_PR_AUC": 0.179,
+            "delta_ROC_AUC": 0.0615,
+            "ci95_ROC_AUC": [
+              0.0252,
+              0.0982
+            ],
+            "p_boot_ROC_AUC": 0.0005,
+            "p_boot_PR_AUC_holm": 0.537,
+            "p_boot_ROC_AUC_holm": 0.0015
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0002,
+            "ci95_PR_AUC": [
+              -0.0152,
+              0.0158
+            ],
+            "p_boot_PR_AUC": 0.958,
+            "delta_ROC_AUC": 0.0153,
+            "ci95_ROC_AUC": [
+              -0.0172,
+              0.0475
+            ],
+            "p_boot_ROC_AUC": 0.371,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.742
+          }
+        }
+      },
+      "Low_Similarity_le60_gapless": {
+        "n_samples": 1491,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.694,
+            "Macro3_PR_AUC": 0.4912,
+            "Macro4_ROC_AUC": 0.6334,
+            "Macro4_PR_AUC": 0.3712,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.748,
+                "PR_AUC": 0.9491
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5253,
+                "PR_AUC": 0.2225
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8087,
+                "PR_AUC": 0.3019
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4517,
+                "PR_AUC": 0.0113
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6683,
+            "Macro3_PR_AUC": 0.4932,
+            "Macro4_ROC_AUC": 0.624,
+            "Macro4_PR_AUC": 0.3729,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6897,
+                "PR_AUC": 0.9317
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5392,
+                "PR_AUC": 0.2167
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.7759,
+                "PR_AUC": 0.3311
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4911,
+                "PR_AUC": 0.012
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6891,
+            "Macro3_PR_AUC": 0.4824,
+            "Macro4_ROC_AUC": 0.5756,
+            "Macro4_PR_AUC": 0.3638,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7428,
+                "PR_AUC": 0.95
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5285,
+                "PR_AUC": 0.2238
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.796,
+                "PR_AUC": 0.2734
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2351,
+                "PR_AUC": 0.0081
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.676,
+            "Macro3_PR_AUC": 0.4954,
+            "Macro4_ROC_AUC": 0.6194,
+            "Macro4_PR_AUC": 0.3743,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7101,
+                "PR_AUC": 0.9443
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5162,
+                "PR_AUC": 0.2214
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8017,
+                "PR_AUC": 0.3206
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4496,
+                "PR_AUC": 0.0108
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.002,
+            "ci95_PR_AUC": [
+              -0.0259,
+              0.0245
+            ],
+            "p_boot_PR_AUC": 0.928,
+            "delta_ROC_AUC": 0.0257,
+            "ci95_ROC_AUC": [
+              0.0031,
+              0.0491
+            ],
+            "p_boot_ROC_AUC": 0.027,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.081
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0087,
+            "ci95_PR_AUC": [
+              -0.0076,
+              0.0269
+            ],
+            "p_boot_PR_AUC": 0.319,
+            "delta_ROC_AUC": 0.0049,
+            "ci95_ROC_AUC": [
+              -0.0124,
+              0.0237
+            ],
+            "p_boot_ROC_AUC": 0.622,
+            "p_boot_PR_AUC_holm": 0.957,
+            "p_boot_ROC_AUC_holm": 0.622
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": -0.0043,
+            "ci95_PR_AUC": [
+              -0.0253,
+              0.017
+            ],
+            "p_boot_PR_AUC": 0.659,
+            "delta_ROC_AUC": 0.018,
+            "ci95_ROC_AUC": [
+              -0.0011,
+              0.0379
+            ],
+            "p_boot_ROC_AUC": 0.067,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.134
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0017,
+            "ci95_PR_AUC": [
+              -0.0199,
+              0.0182
+            ],
+            "p_boot_PR_AUC": 0.901,
+            "delta_ROC_AUC": 0.0094,
+            "ci95_ROC_AUC": [
+              -0.0346,
+              0.0521
+            ],
+            "p_boot_ROC_AUC": 0.68,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.81
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0074,
+            "ci95_PR_AUC": [
+              -0.0049,
+              0.0212
+            ],
+            "p_boot_PR_AUC": 0.255,
+            "delta_ROC_AUC": 0.0578,
+            "ci95_ROC_AUC": [
+              0.0209,
+              0.0935
+            ],
+            "p_boot_ROC_AUC": 0.002,
+            "p_boot_PR_AUC_holm": 0.765,
+            "p_boot_ROC_AUC_holm": 0.006
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": -0.0031,
+            "ci95_PR_AUC": [
+              -0.0186,
+              0.013
+            ],
+            "p_boot_PR_AUC": 0.679,
+            "delta_ROC_AUC": 0.014,
+            "ci95_ROC_AUC": [
+              -0.0191,
+              0.0482
+            ],
+            "p_boot_ROC_AUC": 0.405,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.81
+          }
+        }
+      },
+      "Strict_Gapped_NW_global_le80": {
+        "n_samples": 2279,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7117,
+            "Macro3_PR_AUC": 0.5098,
+            "Macro4_ROC_AUC": 0.6408,
+            "Macro4_PR_AUC": 0.3842,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.743,
+                "PR_AUC": 0.9574
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5482,
+                "PR_AUC": 0.2374
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8438,
+                "PR_AUC": 0.3347
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4282,
+                "PR_AUC": 0.0074
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6897,
+            "Macro3_PR_AUC": 0.5089,
+            "Macro4_ROC_AUC": 0.6352,
+            "Macro4_PR_AUC": 0.3836,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6823,
+                "PR_AUC": 0.944
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5653,
+                "PR_AUC": 0.229
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8216,
+                "PR_AUC": 0.3537
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4716,
+                "PR_AUC": 0.0079
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7045,
+            "Macro3_PR_AUC": 0.4937,
+            "Macro4_ROC_AUC": 0.5831,
+            "Macro4_PR_AUC": 0.3716,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7266,
+                "PR_AUC": 0.9533
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5532,
+                "PR_AUC": 0.235
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8337,
+                "PR_AUC": 0.2927
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.2189,
+                "PR_AUC": 0.0054
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6981,
+            "Macro3_PR_AUC": 0.505,
+            "Macro4_ROC_AUC": 0.6206,
+            "Macro4_PR_AUC": 0.3804,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7092,
+                "PR_AUC": 0.9524
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5493,
+                "PR_AUC": 0.2316
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8359,
+                "PR_AUC": 0.3309
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3882,
+                "PR_AUC": 0.0066
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0009,
+            "ci95_PR_AUC": [
+              -0.0231,
+              0.0256
+            ],
+            "p_boot_PR_AUC": 0.886,
+            "delta_ROC_AUC": 0.0219,
+            "ci95_ROC_AUC": [
+              0.0013,
+              0.0418
+            ],
+            "p_boot_ROC_AUC": 0.032,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.096
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0162,
+            "ci95_PR_AUC": [
+              0.0004,
+              0.0336
+            ],
+            "p_boot_PR_AUC": 0.041,
+            "delta_ROC_AUC": 0.0072,
+            "ci95_ROC_AUC": [
+              -0.0076,
+              0.0219
+            ],
+            "p_boot_ROC_AUC": 0.329,
+            "p_boot_PR_AUC_holm": 0.123,
+            "p_boot_ROC_AUC_holm": 0.329
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0048,
+            "ci95_PR_AUC": [
+              -0.0155,
+              0.0255
+            ],
+            "p_boot_PR_AUC": 0.683,
+            "delta_ROC_AUC": 0.0135,
+            "ci95_ROC_AUC": [
+              -0.0025,
+              0.03
+            ],
+            "p_boot_ROC_AUC": 0.101,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.202
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0006,
+            "ci95_PR_AUC": [
+              -0.0173,
+              0.0192
+            ],
+            "p_boot_PR_AUC": 0.89,
+            "delta_ROC_AUC": 0.0056,
+            "ci95_ROC_AUC": [
+              -0.0344,
+              0.0456
+            ],
+            "p_boot_ROC_AUC": 0.768,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.768
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0126,
+            "ci95_PR_AUC": [
+              0.0008,
+              0.0259
+            ],
+            "p_boot_PR_AUC": 0.031,
+            "delta_ROC_AUC": 0.0577,
+            "ci95_ROC_AUC": [
+              0.0197,
+              0.0947
+            ],
+            "p_boot_ROC_AUC": 0.004,
+            "p_boot_PR_AUC_holm": 0.093,
+            "p_boot_ROC_AUC_holm": 0.012
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0038,
+            "ci95_PR_AUC": [
+              -0.0114,
+              0.0192
+            ],
+            "p_boot_PR_AUC": 0.647,
+            "delta_ROC_AUC": 0.0202,
+            "ci95_ROC_AUC": [
+              -0.0118,
+              0.0514
+            ],
+            "p_boot_ROC_AUC": 0.21,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.42
+          }
+        }
+      },
+      "Strict_Gapped_NW_global_le60": {
+        "n_samples": 1523,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.6946,
+            "Macro3_PR_AUC": 0.4878,
+            "Macro4_ROC_AUC": 0.6312,
+            "Macro4_PR_AUC": 0.3686,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7424,
+                "PR_AUC": 0.9484
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5276,
+                "PR_AUC": 0.224
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.814,
+                "PR_AUC": 0.291
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4408,
+                "PR_AUC": 0.0108
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6743,
+            "Macro3_PR_AUC": 0.4923,
+            "Macro4_ROC_AUC": 0.6263,
+            "Macro4_PR_AUC": 0.3721,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6914,
+                "PR_AUC": 0.934
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5442,
+                "PR_AUC": 0.2214
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.7872,
+                "PR_AUC": 0.3217
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4823,
+                "PR_AUC": 0.0115
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6908,
+            "Macro3_PR_AUC": 0.4796,
+            "Macro4_ROC_AUC": 0.5759,
+            "Macro4_PR_AUC": 0.3617,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7356,
+                "PR_AUC": 0.9491
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5333,
+                "PR_AUC": 0.2285
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8036,
+                "PR_AUC": 0.2613
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.231,
+                "PR_AUC": 0.0079
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6765,
+            "Macro3_PR_AUC": 0.4905,
+            "Macro4_ROC_AUC": 0.6183,
+            "Macro4_PR_AUC": 0.3705,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7066,
+                "PR_AUC": 0.9445
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5134,
+                "PR_AUC": 0.2205
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8095,
+                "PR_AUC": 0.3066
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4439,
+                "PR_AUC": 0.0105
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0045,
+            "ci95_PR_AUC": [
+              -0.0308,
+              0.0234
+            ],
+            "p_boot_PR_AUC": 0.783,
+            "delta_ROC_AUC": 0.0204,
+            "ci95_ROC_AUC": [
+              -0.0037,
+              0.0466
+            ],
+            "p_boot_ROC_AUC": 0.094,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.252
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0082,
+            "ci95_PR_AUC": [
+              -0.0086,
+              0.0268
+            ],
+            "p_boot_PR_AUC": 0.345,
+            "delta_ROC_AUC": 0.0038,
+            "ci95_ROC_AUC": [
+              -0.0144,
+              0.0221
+            ],
+            "p_boot_ROC_AUC": 0.665,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.665
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": -0.0027,
+            "ci95_PR_AUC": [
+              -0.0242,
+              0.0183
+            ],
+            "p_boot_PR_AUC": 0.81,
+            "delta_ROC_AUC": 0.0182,
+            "ci95_ROC_AUC": [
+              -0.0025,
+              0.038
+            ],
+            "p_boot_ROC_AUC": 0.084,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.252
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0036,
+            "ci95_PR_AUC": [
+              -0.0238,
+              0.0171
+            ],
+            "p_boot_PR_AUC": 0.779,
+            "delta_ROC_AUC": 0.0049,
+            "ci95_ROC_AUC": [
+              -0.0407,
+              0.049
+            ],
+            "p_boot_ROC_AUC": 0.807,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.902
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0069,
+            "ci95_PR_AUC": [
+              -0.0057,
+              0.0208
+            ],
+            "p_boot_PR_AUC": 0.29,
+            "delta_ROC_AUC": 0.0553,
+            "ci95_ROC_AUC": [
+              0.0218,
+              0.0901
+            ],
+            "p_boot_ROC_AUC": 0.004,
+            "p_boot_PR_AUC_holm": 0.87,
+            "p_boot_ROC_AUC_holm": 0.012
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": -0.0019,
+            "ci95_PR_AUC": [
+              -0.0179,
+              0.014
+            ],
+            "p_boot_PR_AUC": 0.834,
+            "delta_ROC_AUC": 0.0128,
+            "ci95_ROC_AUC": [
+              -0.0183,
+              0.0449
+            ],
+            "p_boot_ROC_AUC": 0.451,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.902
+          }
+        }
+      },
+      "Strict_Gapped_NW_cov80_le80": {
+        "n_samples": 2074,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7038,
+            "Macro3_PR_AUC": 0.5017,
+            "Macro4_ROC_AUC": 0.6354,
+            "Macro4_PR_AUC": 0.3782,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7372,
+                "PR_AUC": 0.9547
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5369,
+                "PR_AUC": 0.2394
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8372,
+                "PR_AUC": 0.311
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4303,
+                "PR_AUC": 0.0078
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6857,
+            "Macro3_PR_AUC": 0.5044,
+            "Macro4_ROC_AUC": 0.6337,
+            "Macro4_PR_AUC": 0.3804,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6825,
+                "PR_AUC": 0.9421
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5564,
+                "PR_AUC": 0.2335
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8182,
+                "PR_AUC": 0.3377
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4778,
+                "PR_AUC": 0.0083
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.7036,
+            "Macro3_PR_AUC": 0.4913,
+            "Macro4_ROC_AUC": 0.577,
+            "Macro4_PR_AUC": 0.3698,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7285,
+                "PR_AUC": 0.9527
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5493,
+                "PR_AUC": 0.24
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8329,
+                "PR_AUC": 0.2812
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1974,
+                "PR_AUC": 0.0055
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6937,
+            "Macro3_PR_AUC": 0.5018,
+            "Macro4_ROC_AUC": 0.6219,
+            "Macro4_PR_AUC": 0.3782,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7084,
+                "PR_AUC": 0.9508
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5387,
+                "PR_AUC": 0.2333
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8339,
+                "PR_AUC": 0.3213
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.4066,
+                "PR_AUC": 0.0072
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0027,
+            "ci95_PR_AUC": [
+              -0.026,
+              0.0224
+            ],
+            "p_boot_PR_AUC": 0.851,
+            "delta_ROC_AUC": 0.0181,
+            "ci95_ROC_AUC": [
+              -0.0029,
+              0.0396
+            ],
+            "p_boot_ROC_AUC": 0.093,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.279
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0104,
+            "ci95_PR_AUC": [
+              -0.0062,
+              0.0279
+            ],
+            "p_boot_PR_AUC": 0.229,
+            "delta_ROC_AUC": 0.0002,
+            "ci95_ROC_AUC": [
+              -0.0157,
+              0.0156
+            ],
+            "p_boot_ROC_AUC": 0.981,
+            "p_boot_PR_AUC_holm": 0.687,
+            "p_boot_ROC_AUC_holm": 0.981
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": -0.0001,
+            "ci95_PR_AUC": [
+              -0.0193,
+              0.0193
+            ],
+            "p_boot_PR_AUC": 0.954,
+            "delta_ROC_AUC": 0.0101,
+            "ci95_ROC_AUC": [
+              -0.0075,
+              0.0271
+            ],
+            "p_boot_ROC_AUC": 0.252,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.504
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": -0.0022,
+            "ci95_PR_AUC": [
+              -0.0196,
+              0.0167
+            ],
+            "p_boot_PR_AUC": 0.838,
+            "delta_ROC_AUC": 0.0017,
+            "ci95_ROC_AUC": [
+              -0.0437,
+              0.0438
+            ],
+            "p_boot_ROC_AUC": 0.895,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.895
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0084,
+            "ci95_PR_AUC": [
+              -0.0039,
+              0.0219
+            ],
+            "p_boot_PR_AUC": 0.195,
+            "delta_ROC_AUC": 0.0584,
+            "ci95_ROC_AUC": [
+              0.0224,
+              0.0953
+            ],
+            "p_boot_ROC_AUC": 0.003,
+            "p_boot_PR_AUC_holm": 0.585,
+            "p_boot_ROC_AUC_holm": 0.009
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0001,
+            "ci95_PR_AUC": [
+              -0.0142,
+              0.0148
+            ],
+            "p_boot_PR_AUC": 0.982,
+            "delta_ROC_AUC": 0.0135,
+            "ci95_ROC_AUC": [
+              -0.0208,
+              0.0476
+            ],
+            "p_boot_ROC_AUC": 0.434,
+            "p_boot_PR_AUC_holm": 1.0,
+            "p_boot_ROC_AUC_holm": 0.868
+          }
+        }
+      },
+      "Official_Test_tab": {
+        "n_samples": 581,
+        "models": {
+          "HADR-AMP (Full)": {
+            "Macro3_ROC_AUC": 0.7074,
+            "Macro3_PR_AUC": 0.5382,
+            "Macro4_ROC_AUC": 0.5361,
+            "Macro4_PR_AUC": 0.4043,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.7111,
+                "PR_AUC": 0.935
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5632,
+                "PR_AUC": 0.2705
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8478,
+                "PR_AUC": 0.4091
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.0225,
+                "PR_AUC": 0.0026
+              }
+            }
+          },
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "Macro3_ROC_AUC": 0.6621,
+            "Macro3_PR_AUC": 0.4861,
+            "Macro4_ROC_AUC": 0.6654,
+            "Macro4_PR_AUC": 0.3665,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6562,
+                "PR_AUC": 0.9209
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5385,
+                "PR_AUC": 0.2604
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.7916,
+                "PR_AUC": 0.2771
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.6753,
+                "PR_AUC": 0.0077
+              }
+            }
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6742,
+            "Macro3_PR_AUC": 0.4983,
+            "Macro4_ROC_AUC": 0.5307,
+            "Macro4_PR_AUC": 0.3744,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6977,
+                "PR_AUC": 0.9333
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5258,
+                "PR_AUC": 0.2614
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.7991,
+                "PR_AUC": 0.3
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.1002,
+                "PR_AUC": 0.0028
+              }
+            }
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "Macro3_ROC_AUC": 0.6701,
+            "Macro3_PR_AUC": 0.4984,
+            "Macro4_ROC_AUC": 0.5777,
+            "Macro4_PR_AUC": 0.3747,
+            "per_task": {
+              "Antibacterial": {
+                "ROC_AUC": 0.6791,
+                "PR_AUC": 0.9334
+              },
+              "Antifungal": {
+                "ROC_AUC": 0.5185,
+                "PR_AUC": 0.2476
+              },
+              "Antiviral": {
+                "ROC_AUC": 0.8127,
+                "PR_AUC": 0.3143
+              },
+              "Antiparasitic": {
+                "ROC_AUC": 0.3005,
+                "PR_AUC": 0.0036
+              }
+            }
+          }
+        },
+        "paired_bootstrap_3major_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0521,
+            "ci95_PR_AUC": [
+              0.0013,
+              0.099
+            ],
+            "p_boot_PR_AUC": 0.043,
+            "delta_ROC_AUC": 0.0453,
+            "ci95_ROC_AUC": [
+              0.0057,
+              0.084
+            ],
+            "p_boot_ROC_AUC": 0.02,
+            "p_boot_PR_AUC_holm": 0.096,
+            "p_boot_ROC_AUC_holm": 0.04
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0399,
+            "ci95_PR_AUC": [
+              0.0033,
+              0.0853
+            ],
+            "p_boot_PR_AUC": 0.032,
+            "delta_ROC_AUC": 0.0332,
+            "ci95_ROC_AUC": [
+              0.0032,
+              0.0662
+            ],
+            "p_boot_ROC_AUC": 0.028,
+            "p_boot_PR_AUC_holm": 0.096,
+            "p_boot_ROC_AUC_holm": 0.04
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0398,
+            "ci95_PR_AUC": [
+              0.0,
+              0.0864
+            ],
+            "p_boot_PR_AUC": 0.05,
+            "delta_ROC_AUC": 0.0373,
+            "ci95_ROC_AUC": [
+              0.009,
+              0.0682
+            ],
+            "p_boot_ROC_AUC": 0.008,
+            "p_boot_PR_AUC_holm": 0.096,
+            "p_boot_ROC_AUC_holm": 0.024
+          }
+        },
+        "paired_bootstrap_4task_vs_HADR": {
+          "TabPFN-v2-LP (34-D Coarse)": {
+            "delta_PR_AUC": 0.0378,
+            "ci95_PR_AUC": [
+              -0.001,
+              0.0788
+            ],
+            "p_boot_PR_AUC": 0.056,
+            "delta_ROC_AUC": -0.1293,
+            "ci95_ROC_AUC": [
+              -0.1621,
+              0.0604
+            ],
+            "p_boot_ROC_AUC": 0.241,
+            "p_boot_PR_AUC_holm": 0.108,
+            "p_boot_ROC_AUC_holm": 0.723
+          },
+          "TabPFN-v2-LP (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0299,
+            "ci95_PR_AUC": [
+              0.0024,
+              0.0685
+            ],
+            "p_boot_PR_AUC": 0.033,
+            "delta_ROC_AUC": 0.0054,
+            "ci95_ROC_AUC": [
+              -0.0194,
+              0.0449
+            ],
+            "p_boot_ROC_AUC": 0.631,
+            "p_boot_PR_AUC_holm": 0.099,
+            "p_boot_ROC_AUC_holm": 0.778
+          },
+          "TabPFN-v2-CC (64-D Phys+ESM)": {
+            "delta_PR_AUC": 0.0296,
+            "ci95_PR_AUC": [
+              -0.0004,
+              0.0685
+            ],
+            "p_boot_PR_AUC": 0.054,
+            "delta_ROC_AUC": -0.0416,
+            "ci95_ROC_AUC": [
+              -0.0918,
+              0.0462
+            ],
+            "p_boot_ROC_AUC": 0.389,
+            "p_boot_PR_AUC_holm": 0.108,
+            "p_boot_ROC_AUC_holm": 0.778
+          }
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 1294.39
+}

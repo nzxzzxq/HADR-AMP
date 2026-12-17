@@ -1,0 +1,518 @@
+{
+  "transimbamp": {
+    "HADR-AMP (w/o ICR)": {
+      "delta_PR_AUC": 0.0217,
+      "ci95_PR_AUC": [
+        0.0107,
+        0.0337
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0116,
+      "ci95_ROC_AUC": [
+        0.0063,
+        0.0167
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "PLM-Phys-CrossAttn": {
+      "delta_PR_AUC": 0.0187,
+      "ci95_PR_AUC": [
+        0.0072,
+        0.0285
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0078,
+      "ci95_ROC_AUC": [
+        0.0024,
+        0.0134
+      ],
+      "p_boot_ROC_AUC": 0.005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "ESM2-650M-MTL": {
+      "delta_PR_AUC": 0.0334,
+      "ci95_PR_AUC": [
+        0.0149,
+        0.0499
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0123,
+      "ci95_ROC_AUC": [
+        0.0052,
+        0.0191
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "RF-STL + Phys-kNN": {
+      "delta_PR_AUC": 0.019,
+      "ci95_PR_AUC": [
+        0.0044,
+        0.0318
+      ],
+      "p_boot_PR_AUC": 0.012,
+      "delta_ROC_AUC": 0.0221,
+      "ci95_ROC_AUC": [
+        0.0154,
+        0.0295
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.033,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "RF-STL": {
+      "delta_PR_AUC": 0.0403,
+      "ci95_PR_AUC": [
+        0.0228,
+        0.0569
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0266,
+      "ci95_ROC_AUC": [
+        0.0192,
+        0.0338
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "TransImb-MTL": {
+      "delta_PR_AUC": 0.0692,
+      "ci95_PR_AUC": [
+        0.05,
+        0.0878
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.036,
+      "ci95_ROC_AUC": [
+        0.0264,
+        0.0456
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "MultiAMP-CNN": {
+      "delta_PR_AUC": 0.0566,
+      "ci95_PR_AUC": [
+        0.0359,
+        0.0763
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.03,
+      "ci95_ROC_AUC": [
+        0.0203,
+        0.0396
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "BiLSTM-Att-MTL": {
+      "delta_PR_AUC": 0.0666,
+      "ci95_PR_AUC": [
+        0.0457,
+        0.0862
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0391,
+      "ci95_ROC_AUC": [
+        0.0298,
+        0.0491
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "MLP-Phys-MTL": {
+      "delta_PR_AUC": 0.0396,
+      "ci95_PR_AUC": [
+        0.0233,
+        0.0571
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0275,
+      "ci95_ROC_AUC": [
+        0.0196,
+        0.035
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "LGBM-CC": {
+      "delta_PR_AUC": 0.0241,
+      "ci95_PR_AUC": [
+        0.0093,
+        0.0398
+      ],
+      "p_boot_PR_AUC": 0.001,
+      "delta_ROC_AUC": 0.0217,
+      "ci95_ROC_AUC": [
+        0.0147,
+        0.0287
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "XGB-STL": {
+      "delta_PR_AUC": 0.0351,
+      "ci95_PR_AUC": [
+        0.0196,
+        0.0506
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.028,
+      "ci95_ROC_AUC": [
+        0.0204,
+        0.0354
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "ESM2-kNN": {
+      "delta_PR_AUC": 0.0389,
+      "ci95_PR_AUC": [
+        0.0216,
+        0.0552
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0278,
+      "ci95_ROC_AUC": [
+        0.0202,
+        0.0361
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys-kNN": {
+      "delta_PR_AUC": 0.0281,
+      "ci95_PR_AUC": [
+        0.0169,
+        0.0378
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0335,
+      "ci95_ROC_AUC": [
+        0.0254,
+        0.0421
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Fused-ML-kNN": {
+      "delta_PR_AUC": 0.0207,
+      "ci95_PR_AUC": [
+        0.0105,
+        0.0304
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0271,
+      "ci95_ROC_AUC": [
+        0.0196,
+        0.0356
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys+ESM-MLP": {
+      "delta_PR_AUC": 0.0149,
+      "ci95_PR_AUC": [
+        0.0036,
+        0.0278
+      ],
+      "p_boot_PR_AUC": 0.011,
+      "delta_ROC_AUC": 0.0113,
+      "ci95_ROC_AUC": [
+        0.0067,
+        0.0166
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.033,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys+ESM-XGB": {
+      "delta_PR_AUC": 0.0085,
+      "ci95_PR_AUC": [
+        -0.0077,
+        0.0236
+      ],
+      "p_boot_PR_AUC": 0.319,
+      "delta_ROC_AUC": 0.0138,
+      "ci95_ROC_AUC": [
+        0.0085,
+        0.0192
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.319,
+      "p_boot_ROC_AUC_holm": 0.008
+    }
+  },
+  "multiamp": {
+    "HADR-AMP (w/o ICR)": {
+      "delta_PR_AUC": 0.063,
+      "ci95_PR_AUC": [
+        0.0357,
+        0.0877
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0472,
+      "ci95_ROC_AUC": [
+        0.0303,
+        0.0667
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "PLM-Phys-CrossAttn": {
+      "delta_PR_AUC": 0.0335,
+      "ci95_PR_AUC": [
+        0.0135,
+        0.0536
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0187,
+      "ci95_ROC_AUC": [
+        0.0076,
+        0.0308
+      ],
+      "p_boot_ROC_AUC": 0.002,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "ESM2-650M-MTL": {
+      "delta_PR_AUC": 0.0812,
+      "ci95_PR_AUC": [
+        0.0588,
+        0.1055
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0546,
+      "ci95_ROC_AUC": [
+        0.0375,
+        0.0753
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "RF-STL + Phys-kNN": {
+      "delta_PR_AUC": 0.0352,
+      "ci95_PR_AUC": [
+        0.0167,
+        0.0533
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0304,
+      "ci95_ROC_AUC": [
+        0.0163,
+        0.0438
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "RF-STL": {
+      "delta_PR_AUC": 0.0688,
+      "ci95_PR_AUC": [
+        0.0366,
+        0.102
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0416,
+      "ci95_ROC_AUC": [
+        0.0242,
+        0.0572
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "TransImb-MTL": {
+      "delta_PR_AUC": 0.1007,
+      "ci95_PR_AUC": [
+        0.0698,
+        0.1299
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0608,
+      "ci95_ROC_AUC": [
+        0.0373,
+        0.0859
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "MultiAMP-CNN": {
+      "delta_PR_AUC": 0.0525,
+      "ci95_PR_AUC": [
+        0.0222,
+        0.082
+      ],
+      "p_boot_PR_AUC": 0.001,
+      "delta_ROC_AUC": 0.0431,
+      "ci95_ROC_AUC": [
+        0.0205,
+        0.0646
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "BiLSTM-Att-MTL": {
+      "delta_PR_AUC": 0.0885,
+      "ci95_PR_AUC": [
+        0.0599,
+        0.1143
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0498,
+      "ci95_ROC_AUC": [
+        0.03,
+        0.0687
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "MLP-Phys-MTL": {
+      "delta_PR_AUC": 0.0654,
+      "ci95_PR_AUC": [
+        0.0402,
+        0.0938
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0391,
+      "ci95_ROC_AUC": [
+        0.0244,
+        0.0535
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "LGBM-CC": {
+      "delta_PR_AUC": 0.0794,
+      "ci95_PR_AUC": [
+        0.0489,
+        0.1096
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0546,
+      "ci95_ROC_AUC": [
+        0.0396,
+        0.0694
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "XGB-STL": {
+      "delta_PR_AUC": 0.0785,
+      "ci95_PR_AUC": [
+        0.0504,
+        0.1064
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0526,
+      "ci95_ROC_AUC": [
+        0.0375,
+        0.0674
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "ESM2-kNN": {
+      "delta_PR_AUC": 0.0884,
+      "ci95_PR_AUC": [
+        0.0658,
+        0.1114
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0552,
+      "ci95_ROC_AUC": [
+        0.0362,
+        0.0748
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys-kNN": {
+      "delta_PR_AUC": 0.0318,
+      "ci95_PR_AUC": [
+        0.0188,
+        0.0447
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0438,
+      "ci95_ROC_AUC": [
+        0.0278,
+        0.0614
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Fused-ML-kNN": {
+      "delta_PR_AUC": 0.0284,
+      "ci95_PR_AUC": [
+        0.0153,
+        0.0413
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.039,
+      "ci95_ROC_AUC": [
+        0.0232,
+        0.0564
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys+ESM-MLP": {
+      "delta_PR_AUC": 0.0584,
+      "ci95_PR_AUC": [
+        0.0412,
+        0.0767
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0341,
+      "ci95_ROC_AUC": [
+        0.0242,
+        0.0443
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    },
+    "Phys+ESM-XGB": {
+      "delta_PR_AUC": 0.073,
+      "ci95_PR_AUC": [
+        0.0461,
+        0.0977
+      ],
+      "p_boot_PR_AUC": 0.0005,
+      "delta_ROC_AUC": 0.0402,
+      "ci95_ROC_AUC": [
+        0.0278,
+        0.0547
+      ],
+      "p_boot_ROC_AUC": 0.0005,
+      "p_boot_PR_AUC_holm": 0.008,
+      "p_boot_ROC_AUC_holm": 0.008
+    }
+  }
+}

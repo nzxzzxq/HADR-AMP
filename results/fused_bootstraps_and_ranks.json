@@ -1,0 +1,284 @@
+{
+  "transimbamp": {
+    "boot_fused": {
+      "Fused-ML-kNN (Phys+ESM)": {
+        "delta_PR_AUC": 0.0208,
+        "ci95_PR_AUC": [
+          0.0108,
+          0.031
+        ],
+        "p_boot_PR_AUC": 0.0005,
+        "delta_ROC_AUC": 0.0269,
+        "ci95_ROC_AUC": [
+          0.0185,
+          0.0363
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.0015,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 0.008,
+        "p_holm_16_auc": 0.008
+      },
+      "Phys+ESM-MLP (1568-D)": {
+        "delta_PR_AUC": 0.0147,
+        "ci95_PR_AUC": [
+          0.0035,
+          0.0274
+        ],
+        "p_boot_PR_AUC": 0.011,
+        "delta_ROC_AUC": 0.0109,
+        "ci95_ROC_AUC": [
+          0.0063,
+          0.016
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.022,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 0.176,
+        "p_holm_16_auc": 0.008
+      },
+      "Phys+ESM-XGB (1568-D)": {
+        "delta_PR_AUC": 0.0094,
+        "ci95_PR_AUC": [
+          -0.007,
+          0.0243
+        ],
+        "p_boot_PR_AUC": 0.262,
+        "delta_ROC_AUC": 0.0136,
+        "ci95_ROC_AUC": [
+          0.0083,
+          0.019
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.262,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 1.0,
+        "p_holm_16_auc": 0.008
+      }
+    },
+    "mut_percentiles": {
+      "transimbamp_TE581": [
+        {
+          "mutation": "P23E",
+          "wt_pct": 92.1,
+          "mut_pct": 76.3,
+          "pct_drop": 15.8
+        },
+        {
+          "mutation": "I27D",
+          "wt_pct": 92.1,
+          "mut_pct": 76.4,
+          "pct_drop": 15.7
+        },
+        {
+          "mutation": "V22E",
+          "wt_pct": 92.1,
+          "mut_pct": 77.2,
+          "pct_drop": 14.9
+        }
+      ],
+      "transimbamp_TE1791": [],
+      "transimbamp_TE1424": [],
+      "transimbamp_TE1392": [
+        {
+          "mutation": "W2H",
+          "wt_pct": 61.9,
+          "mut_pct": 56.8,
+          "pct_drop": 5.1
+        },
+        {
+          "mutation": "I10A",
+          "wt_pct": 61.9,
+          "mut_pct": 56.8,
+          "pct_drop": 5.1
+        },
+        {
+          "mutation": "R16A",
+          "wt_pct": 61.9,
+          "mut_pct": 57.0,
+          "pct_drop": 4.9
+        }
+      ],
+      "transimbamp_TE239": [
+        {
+          "mutation": "L20T",
+          "wt_pct": 62.5,
+          "mut_pct": 53.5,
+          "pct_drop": 9.0
+        },
+        {
+          "mutation": "L20S",
+          "wt_pct": 62.5,
+          "mut_pct": 54.9,
+          "pct_drop": 7.6
+        },
+        {
+          "mutation": "I2G",
+          "wt_pct": 62.5,
+          "mut_pct": 56.6,
+          "pct_drop": 5.9
+        }
+      ]
+    }
+  },
+  "multiamp": {
+    "boot_fused": {
+      "Fused-ML-kNN (Phys+ESM)": {
+        "delta_PR_AUC": 0.0291,
+        "ci95_PR_AUC": [
+          0.0149,
+          0.0416
+        ],
+        "p_boot_PR_AUC": 0.0005,
+        "delta_ROC_AUC": 0.0409,
+        "ci95_ROC_AUC": [
+          0.0182,
+          0.0592
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.0015,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 0.008,
+        "p_holm_16_auc": 0.008
+      },
+      "Phys+ESM-MLP (1568-D)": {
+        "delta_PR_AUC": 0.0596,
+        "ci95_PR_AUC": [
+          0.0411,
+          0.0788
+        ],
+        "p_boot_PR_AUC": 0.0005,
+        "delta_ROC_AUC": 0.0323,
+        "ci95_ROC_AUC": [
+          0.0209,
+          0.0439
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.0015,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 0.008,
+        "p_holm_16_auc": 0.008
+      },
+      "Phys+ESM-XGB (1568-D)": {
+        "delta_PR_AUC": 0.0738,
+        "ci95_PR_AUC": [
+          0.0472,
+          0.1007
+        ],
+        "p_boot_PR_AUC": 0.0005,
+        "delta_ROC_AUC": 0.039,
+        "ci95_ROC_AUC": [
+          0.0262,
+          0.0529
+        ],
+        "p_boot_ROC_AUC": 0.0005,
+        "p_boot_PR_AUC_holm": 0.0015,
+        "p_boot_ROC_AUC_holm": 0.0015,
+        "p_holm_16": 0.008,
+        "p_holm_16_auc": 0.008
+      }
+    },
+    "mut_percentiles": {
+      "multiamp_TE377": [
+        {
+          "mutation": "G2E",
+          "wt_pct": 86.9,
+          "mut_pct": 74.3,
+          "pct_drop": 12.6
+        },
+        {
+          "mutation": "G2Q",
+          "wt_pct": 86.9,
+          "mut_pct": 74.3,
+          "pct_drop": 12.6
+        },
+        {
+          "mutation": "W1D",
+          "wt_pct": 86.9,
+          "mut_pct": 75.5,
+          "pct_drop": 11.4
+        }
+      ],
+      "multiamp_TE24": [
+        {
+          "mutation": "W8P",
+          "wt_pct": 67.2,
+          "mut_pct": 54.3,
+          "pct_drop": 12.9
+        },
+        {
+          "mutation": "A15R",
+          "wt_pct": 67.2,
+          "mut_pct": 56.6,
+          "pct_drop": 10.6
+        },
+        {
+          "mutation": "A15K",
+          "wt_pct": 67.2,
+          "mut_pct": 56.8,
+          "pct_drop": 10.4
+        }
+      ],
+      "multiamp_TE263": [
+        {
+          "mutation": "K18C",
+          "wt_pct": 59.3,
+          "mut_pct": 33.6,
+          "pct_drop": 25.7
+        },
+        {
+          "mutation": "L17P",
+          "wt_pct": 59.3,
+          "mut_pct": 35.8,
+          "pct_drop": 23.5
+        },
+        {
+          "mutation": "L16P",
+          "wt_pct": 59.3,
+          "mut_pct": 36.9,
+          "pct_drop": 22.4
+        }
+      ],
+      "multiamp_TE210": [
+        {
+          "mutation": "F16D",
+          "wt_pct": 98.1,
+          "mut_pct": 74.5,
+          "pct_drop": 23.6
+        },
+        {
+          "mutation": "I20E",
+          "wt_pct": 98.1,
+          "mut_pct": 75.5,
+          "pct_drop": 22.6
+        },
+        {
+          "mutation": "I20D",
+          "wt_pct": 98.1,
+          "mut_pct": 75.5,
+          "pct_drop": 22.6
+        }
+      ],
+      "multiamp_TE536": [
+        {
+          "mutation": "L17H",
+          "wt_pct": 75.5,
+          "mut_pct": 62.0,
+          "pct_drop": 13.5
+        },
+        {
+          "mutation": "I13H",
+          "wt_pct": 75.5,
+          "mut_pct": 62.6,
+          "pct_drop": 12.9
+        },
+        {
+          "mutation": "I6H",
+          "wt_pct": 75.5,
+          "mut_pct": 62.8,
+          "pct_drop": 12.7
+        }
+      ]
+    }
+  }
+}
