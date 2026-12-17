@@ -58,15 +58,17 @@ For exact environment parity, see `requirements_lock.txt`.
 
 ## Reproduction and Verification Commands
 
-### 1. Statistical & Audit Verification (Runs Immediately on Included `results/`)
+### 1. Download Primary Public Datasets and Verify Statistical Audits
+Download the public TransImbAMP and MultiAMP CSV splits directly from their official GitHub repositories, build the raw feature caches, and reproduce the unified 16-comparator Holm--Bonferroni and homology-cluster bootstrap audits on the included `results/`:
 ```bash
+python scripts/download_data.py
+python -m src.preprocess
 python scripts/unified_16_holm_bootstrap.py
 python scripts/cluster_bootstrap_sensitivity.py
 ```
 
-### 2. Full Pipeline (After Placing Public Datasets in `data/raw/`)
+### 2. Full Training, External Transfer, and Gapped-NW Audit Pipeline
 ```bash
-python -m src.preprocess
 python -m src.extract_esm2_and_homology
 python src/extract_mutagenesis_esm2.py
 python src/run_experiments.py

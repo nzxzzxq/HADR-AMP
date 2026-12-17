@@ -9,13 +9,15 @@ scikit-learn>=1.5.0
 pandas>=2.2.0
 lightgbm>=4.3.0
 xgboost>=2.1.0
+biopython>=1.83
 matplotlib>=3.8.0
 seaborn>=0.13.0
-python-docx>=1.1.0
-lxml>=5.0.0
 transformers>=4.44.0
 accelerate>=0.34.0
 safetensors>=0.4.0
 tokenizers>=0.20.0
 huggingface_hub>=0.24.0
 tqdm>=4.66.0
+
+# Optional: required only to reproduce the Apache-2.0 TabPFN v2 control scripts
+# tabpfn==10.3.0

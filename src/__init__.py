@@ -1,0 +1,1 @@
+# HADR-AMP core package
