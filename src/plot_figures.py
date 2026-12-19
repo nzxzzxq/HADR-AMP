@@ -918,7 +918,7 @@ def plot_fig8_supplementary_analysis():
     ds2 = res["datasets"]["multiamp"]
     gpu_label = res.get("gpu_name", "NVIDIA GeForce RTX 5070 Laptop GPU").replace("NVIDIA GeForce ", "")
 
-    fig, axes = plt.subplots(2, 2, figsize=(9.4, 6.8))
+    fig, axes = plt.subplots(2, 2, figsize=(9.8, 7.2))
 
     # Panel (A)
     ax = axes[0, 0]
@@ -974,7 +974,7 @@ def plot_fig8_supplementary_analysis():
         ax.plot(xr, r_vals, marker="D" if m_k == "HADR-AMP" else "o", ms=5.5,
                 lw=2.5 if m_k == "HADR-AMP" else 1.7, color=PALETTE[m_k], label=sm)
     ax.set_xticks(xr)
-    ax.set_xticklabels([f"{rn}\n(n={reg_d[rn]['count']})" for rn in reg_names], fontweight="bold", fontsize=9.0)
+    ax.set_xticklabels([f"{rn.replace(' (', chr(10) + '(')}\n(n={reg_d[rn]['count']})" for rn in reg_names], fontweight="bold", fontsize=8.3)
     ax.set_ylabel("Macro-ROC-AUC", fontweight="bold")
     ax.set_ylim(0.66, 0.96)
     ax.set_title("(B) Identity-Regime Curves (MultiAMP)", fontweight="bold", loc="left")
@@ -1003,7 +1003,7 @@ def plot_fig8_supplementary_analysis():
             for i, v in enumerate(vals):
                 ax.text(xb[i] + offset, v + 0.01, f"{v:.3f}", ha="center", fontsize=8.8, fontweight="bold", color="#bd0026")
     ax.set_xticks(xb)
-    ax.set_xticklabels([f"{s}\n(n={len_d1[s]['count']})" for s in strata1], fontweight="bold", fontsize=9.2)
+    ax.set_xticklabels([f"{s.replace(' (', chr(10) + '(')}\n(n={len_d1[s]['count']})" for s in strata1], fontweight="bold", fontsize=8.6)
     ax.set_ylabel("Macro-AP", fontweight="bold")
     ax.set_ylim(0.45, 0.78)
     ax.set_title("(C) Length Stratification (TransImbAMP)", fontweight="bold", loc="left")
@@ -1014,14 +1014,14 @@ def plot_fig8_supplementary_analysis():
     ax = axes[1, 1]
     eff = ds1.get("efficiency", {})
     label_offsets = {
-        "MLP-Phys-MTL": (-0.18, -0.011),
-        "MultiAMP-CNN": (0.0, 0.005),
-        "BiLSTM-Att-MTL": (0.0, -0.011),
-        "TransImb-MTL": (0.20, -0.010),
-        "ESM2-650M-MTL": (-0.12, 0.006),
-        "PLM-Phys-CrossAttn": (-0.10, -0.011),
-        "HADR-AMP (w/o ICR)": (0.0, 0.005),
-        "HADR-AMP": (-0.15, 0.005)
+        "MLP-Phys-MTL": (-0.22, -0.012),
+        "MultiAMP-CNN": (0.04, 0.007),
+        "BiLSTM-Att-MTL": (0.68, -0.010),
+        "TransImb-MTL": (0.08, -0.012),
+        "ESM2-650M-MTL": (-0.26, 0.009),
+        "PLM-Phys-CrossAttn": (-0.24, -0.013),
+        "HADR-AMP (w/o ICR)": (0.18, -0.013),
+        "HADR-AMP": (0.0, 0.007)
     }
     for m_key, b_info in eff.items():
         if m_key.startswith("_"):
@@ -1045,14 +1045,14 @@ def plot_fig8_supplementary_analysis():
         ax.annotate(f"{short_lbl} ({tp_k:.0f}k)", (tp_k * (10 ** dx), auprc_val + dy),
                     ha="center", fontsize=8.6, fontweight="bold")
     ax.set_xscale("log")
-    ax.set_xlim(15, 28000)
+    ax.set_xlim(8, 35000)
     ax.set_xlabel(f"{gpu_label} Throughput ($\\times 10^3$ seq/s)", fontweight="bold")
     ax.set_ylabel("TransImbAMP Macro-AP", fontweight="bold")
-    ax.set_ylim(0.59, 0.706)
+    ax.set_ylim(0.588, 0.706)
     ax.set_title("(D) Throughput vs. Accuracy Frontier", fontweight="bold", loc="left")
     ax.grid(True, which="both", linestyle="--", alpha=0.32)
 
-    plt.tight_layout(pad=0.95)
+    plt.tight_layout(pad=1.05, h_pad=1.2, w_pad=1.1)
     plt.savefig("figures/fig8_supplementary_analysis.png", bbox_inches="tight")
     plt.savefig("figures/fig8_supplementary_analysis.pdf", bbox_inches="tight")
     plt.close()
