@@ -1,6 +1,6 @@
 # HADR-AMP
 
-Official implementation of **HADR-AMP: Homology-Density-Aware Dual-Manifold In-Context Retrieval With Quantile Piecewise-Linear Biophysical Encoding for Multi-Label Antimicrobial Peptide Functional Prediction** *(submitted to IEEE Transactions on Computational Biology and Bioinformatics)*.
+Official implementation of **HADR-AMP: Homology-Density-Aware Dual-Manifold Retrieval for Multi-Label Antimicrobial Peptide Prediction** *(submitted to IEEE Transactions on Computational Biology and Bioinformatics)*.
 
 **Authors:** Guiling Meng, Hongrui Zhao, and Ping Feng*  
 **Affiliation:** School of Information, Guizhou University of Finance and Economics, Guiyang 550025, China  
